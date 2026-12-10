@@ -16,6 +16,8 @@ the Railway hosting in November. They still want to work on the site as a
 hobby, at no cost. Commit `9fa6172` converted it, and it went live on
 2026-12-10. That day the deployed page loaded today's album with no console
 errors, no failed requests and no broken images. Day files were served.
+Nothing is in flight: no open PRs, no uncommitted work, and `master` is
+deployed.
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
 
@@ -73,12 +75,22 @@ errors, no failed requests and no broken images. Day files were served.
 - GitHub turns the daily cron off after 60 days without a commit. The 120
   days of files cover the gap. Re-enable it under Actions → Static copy.
 
-**Small open items for this phase:**
+**Workflow actions are current (2026-12-10, `4719518`).** They are on
+their Node 24 majors:
 
-- The workflows use `actions/checkout@v4`, `setup-node@v4` and
-  `upload-pages-artifact@v3`. These run on Node 20, which GitHub deprecated,
-  so every run gets a warning. Bumping their versions clears it. They still
-  work today.
+- `checkout@v7` and `setup-node@v7`;
+- `upload-pages-artifact@v5`, with `include-hidden-files: true`, because v4 on
+  drops dotfiles such as `out/.nojekyll`;
+- `deploy-pages@v5`;
+- `upload-artifact@v7`, in the backup job.
+
+Both the "Static copy" and the "Build" runs passed with no annotations, and
+the site, `/stats/`, the day files and Webamp all answered 200 afterwards.
+The backup job is manual-only and needs the Railway server, so its bump is
+untested. Its only change was the artifact action's version.
+
+**Open items for this phase:** none are required. The site runs by itself.
+
 - The daily YouTube refetch (open item 3) still works; it is free and uses
   the `.env` key. Applying its picks to the catalog now changes the static
   copy.
