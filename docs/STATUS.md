@@ -21,6 +21,10 @@ starts at `docs/restart.md`**, which covers:
 
 The daily backup job's schedule is off, so it is not failing every day.
 
+**A free static copy is live on GitHub Pages** (since 2026-12-10):
+https://ldonald067.github.io/album-club/. Every game and vote works, and each
+visitor's numbers are their own. See `docs/restart.md` → the static copy.
+
 Everything below is the state at the pause. The dated checks are past, and
 the open items and standing decisions still hold.
 

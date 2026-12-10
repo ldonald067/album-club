@@ -12,6 +12,8 @@
     "prebuild": "node scripts/copy-webamp.mjs",
     "build": "next build",
     "start": "next start",
+    "build-static": "node scripts/build-static.mjs",
+    "serve-static": "node scripts/serve-static.mjs",
     "fetch-albums": "node scripts/fetch-albums.mjs",
     "fetch-album-facts": "node scripts/fetch-album-facts.mjs",
     "fetch-covers": "node --env-file-if-exists=.env scripts/fetch-covers.mjs",

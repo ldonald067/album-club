@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { getListenUrl } from "@/lib/albums";
+import { withBase } from "@/lib/base-path";
 
 /* Webamp (captbaritone/webamp) — a real Winamp 2 reimplementation, MIT
    licensed, embedded as a third view of the album hero.
@@ -30,7 +31,7 @@ import { getListenUrl } from "@/lib/albums";
    way this site already loads the YouTube IFrame API. Nothing is fetched until
    this component mounts. */
 
-const WEBAMP_SRC = "/vendor/webamp.bundle.min.js";
+const WEBAMP_SRC = withBase("/vendor/webamp.bundle.min.js");
 
 /* One in-flight promise, cleared on failure. The first version looked for an
    existing <script> and, finding one, attached fresh load/error listeners to

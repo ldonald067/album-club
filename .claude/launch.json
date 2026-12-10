@@ -13,6 +13,13 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["node_modules/next/dist/bin/next", "start", "-p", "3100"],
       "port": 3100
+    },
+    {
+      "name": "static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-static.mjs", "/album-club"],
+      "port": 4173,
+      "url": "http://localhost:4173"
     }
   ]
 }

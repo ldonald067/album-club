@@ -26,6 +26,7 @@ import {
   scrambleArtist,
 } from "@/lib/albums";
 import { loadJson } from "@/lib/safe-fetch";
+import { withBase } from "@/lib/base-path";
 import { songBandGradient, trackBandsGradient } from "@/lib/vinyl-bands";
 import {
   albumToSong,
@@ -1947,7 +1948,7 @@ function VibeCheck({ albumKey }) {
         {submitted && topVibeData && roomHasOthers && (
           <div className="vibe-narrative">
             <img
-              src={topVibeData.icon}
+              src={withBase(topVibeData.icon)}
               alt=""
               className="vibe-narrative-icon"
               aria-hidden="true"
@@ -2005,7 +2006,7 @@ function VibeCheck({ albumKey }) {
                 aria-pressed={selected.includes(v.label)}
               >
                 <img
-                  src={v.icon}
+                  src={withBase(v.icon)}
                   alt=""
                   className="vibe-pixel-icon"
                   aria-hidden="true"
@@ -3846,6 +3847,14 @@ function StatsSection() {
           </h2>
         </div>
         <div className="panel-body">
+          {/* The static copy has no server adding up the room, so every
+              number here is this browser's own (lib/local-api.js) */}
+          {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? (
+            <ActivityStatusNote tone="subtle">
+              This copy of the club runs without a server, so these numbers are
+              yours alone: your ratings, your vibes, your puzzles.
+            </ActivityStatusNote>
+          ) : null}
           {stats.totalRatings === 0 ? (
             <ActivityStatusNote tone="subtle">
               Fresh sheet today. Be the first to rate the album and wake the
@@ -3899,9 +3908,10 @@ function StatsSection() {
                   <div key={v.vibe} className="top-vibe-row">
                     <span className="top-vibe-rank">#{i + 1}</span>
                     <img
-                      src={
-                        vibeData?.icon || "/pixel-icons/music-notes-music-1.svg"
-                      }
+                      src={withBase(
+                        vibeData?.icon ||
+                          "/pixel-icons/music-notes-music-1.svg",
+                      )}
                       alt=""
                       className="top-vibe-pixel-icon"
                       aria-hidden="true"
@@ -5751,7 +5761,7 @@ export default function ForumPage({
                     title={CAROUSEL_ICONS[i].title}
                   >
                     <img
-                      src={CAROUSEL_ICONS[i].src}
+                      src={withBase(CAROUSEL_ICONS[i].src)}
                       alt=""
                       width={24}
                       height={24}
@@ -5783,7 +5793,7 @@ export default function ForumPage({
                     title={CAROUSEL_ICONS[i].title}
                   >
                     <img
-                      src={CAROUSEL_ICONS[i].src}
+                      src={withBase(CAROUSEL_ICONS[i].src)}
                       alt=""
                       width={24}
                       height={24}

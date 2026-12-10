@@ -142,6 +142,12 @@ const forumSource = readText(forumPagePath);
 const homePageSource = readText(homePagePath);
 const soundtrackCornerSource = readText(soundtrackCornerPath);
 const sectionPageSource = readText(sectionPagePath);
+// The tab titles and the per-day props moved out of section-page.js so the
+// static copy can share them (app/section-copy.js, lib/page-props.js)
+const sectionCopySource = readText(
+  path.join(rootDir, "app", "section-copy.js"),
+);
+const pagePropsSource = readText(path.join(rootDir, "lib", "page-props.js"));
 const layoutSource = readText(path.join(rootDir, "app", "layout.js"));
 
 const recognizableAlbums = albums.filter((album) => album.recognizable);
@@ -583,10 +589,11 @@ failures += printGuardrail(
 
 failures += printGuardrail(
   homePageSource.includes("export function generateMetadata") &&
-    sectionPageSource.includes("album.title") &&
+    sectionCopySource.includes("album.title") &&
+    sectionPageSource.includes("sectionCopy(key, album)") &&
     sectionPageSource.includes("openGraph"),
   "A shared link names the day's album",
-  "app/page.js must export generateMetadata and app/section-page.js must build the title, description and card from today's album — a daily site whose metadata never changes is a static link.",
+  "app/page.js must export generateMetadata and app/section-page.js must build the title, description and card from today's album (copy in app/section-copy.js) — a daily site whose metadata never changes is a static link.",
 );
 /* Every tab in the nav is a route now, and this checks that each one is the
    route it claims to be — not merely that a folder exists.
@@ -1256,12 +1263,12 @@ const deckProblems = [
       `lib/full-album-videos.json lists ${key}, which the catalog no longer has`,
   ),
   ...songProblems,
-  ...(sectionPageSource.includes("playsWholeAlbum={playsWholeAlbum(")
+  ...(pagePropsSource.includes("playsWholeAlbum: playsWholeAlbum(")
     ? []
-    : ["app/section-page.js no longer passes playsWholeAlbum"]),
-  ...(sectionPageSource.includes("albumSong={songOnRecord(")
+    : ["lib/page-props.js no longer passes playsWholeAlbum"]),
+  ...(pagePropsSource.includes("albumSong: songOnRecord(")
     ? []
-    : ["app/section-page.js no longer passes albumSong"]),
+    : ["lib/page-props.js no longer passes albumSong"]),
   ...(/hasDeck \? " has-deck"/.test(forumSource)
     ? []
     : ["ForumPage's has-deck is no longer gated on hasDeck"]),

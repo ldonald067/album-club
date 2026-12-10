@@ -21,6 +21,46 @@ everything that lived **outside** git.
   Nothing is unfinished on a branch. `deadair-content-note` was merged as
   PR #6 and can be deleted.
 
+## The static copy, free, on GitHub Pages (since 2026-12-10)
+
+While the real site is down, a free static copy runs at
+**https://ldonald067.github.io/album-club/**. It is the same code, built into
+plain files by `scripts/build-static.mjs` and deployed by
+`.github/workflows/pages.yml` on every push to master and once a day just after
+midnight UTC.
+
+**What works:** everything a visitor does. Today's album, rating, vibes, every
+game, the record of past days, skins, Webamp, all tabs. The calls the page used to make to
+`/api/` are answered inside the browser from that visitor's own votes
+(`lib/local-api.js`, which uses the same tally code as the server,
+`lib/tallies.js`).
+
+**What does not:** anything across visitors. There is no "where the room
+landed", because the room is one person; the gates that hide it below two
+voters stay closed. The Stats tab says its numbers are the visitor's own.
+
+**How it knows the day.** The HTML is rendered at build time, so it goes
+stale at midnight UTC. The build also writes `days/<date>.json` for the next
+120 days, and `app/StaticDay.js` moves the page on to the visitor's day from
+them. Until that day's build runs, a visitor gets one recoverable React
+hydration warning in the console (the page computes some text from the clock
+as it renders); the page works. Those files do give away upcoming albums to anyone
+who reads them, which the server never did.
+
+**The cron switches itself off** after 60 days without a commit (GitHub's rule
+for public repos). The 120 days of day files cover that gap; re-enable it
+under Actions → Static copy when it happens.
+
+**To try it locally:** `BASE_PATH=/album-club npm run build-static`, then the
+`static` entry in `.claude/launch.json` (or
+`node scripts/serve-static.mjs /album-club`) and open
+http://localhost:4173/album-club/. The build works in a scratch copy of the
+repo and writes only `out/`, so it is safe in a shared checkout.
+
+**When the real site comes back**, nothing needs undoing: without
+`STATIC_EXPORT` the build is the server build. Turn Pages off (Settings →
+Pages) or keep it as a mirror. If you keep it, its numbers stay per-browser.
+
 ## The data, and where the copies are
 
 The community data (ratings, vibes, votes) lived only in the SQLite database

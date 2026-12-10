@@ -1,0 +1,64 @@
+name: Static copy
+
+# The free copy of the site on GitHub Pages (docs/restart.md → the static
+# copy). Rebuilt on every push to master and once a day, just after the album
+# turns over at midnight UTC. Each build also writes the page data for the
+# next 120 days, so a late or skipped run (GitHub's cron is often hours late,
+# and it switches itself off after 60 days without a commit) never leaves the
+# site on the wrong record. Re-enable it under Actions if that happens.
+
+on:
+  push:
+    branches:
+      - master
+  schedule:
+    - cron: "7 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer run replaces one still waiting
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static copy
+        run: npm run build-static
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
+      - name: Upload it
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

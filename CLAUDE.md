@@ -18,7 +18,8 @@ npm run eval-site        # data guardrails; also prints live pool counts
 ## Workflow
 
 **The site has been offline since 2026-11-03.** Before anything else, read `docs/restart.md`.
-While the site is down, pushing deploys nothing.
+While the site is down, pushing to `master` deploys only the free static copy on
+GitHub Pages (`.github/workflows/pages.yml`; `docs/restart.md` → the static copy).
 
 **Pushing to `master` deploys production** (Railway auto-deploys — see `docs/project.md`).
 

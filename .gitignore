@@ -14,3 +14,6 @@ data/
 
 # Vendored third-party bundles, copied by scripts/copy-webamp.mjs at build time
 public/vendor/
+
+# The static copy, written by scripts/build-static.mjs
+/out/
