@@ -1,34 +1,99 @@
 # Project Status & Handoff
 
 Living snapshot of where the site is and what's next. Start here in a new
-session. Last updated: 2026-11-03.
+session. Last updated: 2026-12-10.
 
 This file holds **current state, open items and standing decisions** only.
 How things work lives in the topic docs; what happened and when lives in git
 history (`git log`, and this file's own history for the long-form narrative
 it used to carry).
 
-## Paused — the site is offline (2026-11-03)
+## Handoff — read this first (2026-12-10)
 
-**The owner ended their subscriptions and the site is down.** Railway
-removed the deployment, and littlealbumclub.net answers 404. **Coming back
-starts at `docs/restart.md`**, which covers:
+**The site is a free static copy on GitHub Pages now:
+https://ldonald067.github.io/album-club/.** The owner ended Claude Pro and
+the Railway hosting in November. They still want to work on the site as a
+hobby, at no cost. Commit `9fa6172` converted it, and it went live on
+2026-12-10. That day the deployed page loaded today's album with no console
+errors, no failed requests and no broken images. Day files were served.
 
-- the final database copy, which is local and dated 10-31;
-- the secrets that are not in git;
-- the hosting, domain and backup steps;
-- what will have drifted.
+**How it works.** Details are in `docs/restart.md` → the static copy.
 
-The daily backup job's schedule is off, so it is not failing every day.
+- **Deploys.** Pushing to `master` runs `.github/workflows/pages.yml`
+  ("Static copy"). The same workflow rebuilds daily at 00:07 UTC, and it can
+  be run by hand. It sits beside the existing "Build" CI.
+  - Check a deploy with `gh run list`, then load the URL.
+  - `/api/health` and Railway are gone.
+- **No server.** `lib/local-api.js` patches `window.fetch` and answers every
+  `/api/…` call inside the browser, from that visitor's own votes. The votes
+  are kept in localStorage under `aotd_local_votes`.
+  - It uses the server's tally code, which is now shared in `lib/tallies.js`.
+  - Community gates (two or more voters) never open. The Stats tab says its
+    numbers are the visitor's own.
+- **Days.** The HTML is baked at build time. Each build also writes
+  `days/<date>.json` for 120 days ahead (through 2027-04-09 as of the first
+  build), plus `aired.json`. `app/StaticDay.js` moves the page on to the
+  visitor's UTC day.
+- **The build.** `npm run build-static` (`scripts/build-static.mjs`) runs in a
+  scratch copy of the repo and changes nothing in the checkout except `out/`.
+  In that copy it:
+  - deletes `app/api`;
+  - swaps `force-dynamic` for `force-static`;
+  - builds with `STATIC_EXPORT=1` (`next.config.mjs` adds `output: "export"`
+    and the `/album-club` basePath).
+- **The server build is unchanged.** `npm run build` still builds the Railway
+  site, so `docs/restart.md` still brings that back.
 
-**A free static copy is live on GitHub Pages** (since 2026-12-10):
-https://ldonald067.github.io/album-club/. Every game and vote works, and each
-visitor's numbers are their own. See `docs/restart.md` → the static copy.
+**Rules for new code, so both builds keep working:**
 
-Everything below is the state at the pause. The dated checks are past, and
-the open items and standing decisions still hold.
+- Load a file from `public/` (an image src, a script src, a fetch) through
+  `withBase()` from `lib/base-path.js`. A bare `"/x.svg"` breaks under
+  `/album-club/`. Links and `router.push` add the base path by themselves.
+- A new `/api/` route needs a matching branch in `answerLocal()` in
+  `lib/local-api.js`, plus a test in `test/local-api.test.mjs`. Without one,
+  the static copy answers 404. Client calls must start with `/api/`.
+- Page data comes from `dayProps()` in `lib/page-props.js`. Both the server
+  page and the day files use it. eval-site checks its `playsWholeAlbum` and
+  `albumSong` props there. Tab titles live in `app/section-copy.js`.
+- For anything touching pages, assets or the API, also try the static copy:
+  - Build it with `BASE_PATH=/album-club npm run build-static`.
+  - Serve it with the `static` entry in `.claude/launch.json` and open
+    http://localhost:4173/album-club/.
+  - The usual `npm test && npm run build` (plus `eval-site` for data) still
+    applies.
 
-## Handoff — read this first
+**Known, accepted:**
+
+- On a new UTC day, until that day's build has run, a visitor gets one React
+  #418 hydration warning in the console. Parts of the page, the marquee for
+  one, compute from the clock as they render. React redraws the page and it
+  works. Removing the warning would mean auditing every `new Date()` in
+  ForumPage's render.
+- The day files reveal upcoming albums to anyone who reads them.
+- GitHub turns the daily cron off after 60 days without a commit. The 120
+  days of files cover the gap. Re-enable it under Actions → Static copy.
+
+**Small open items for this phase:**
+
+- The workflows use `actions/checkout@v4`, `setup-node@v4` and
+  `upload-pages-artifact@v3`. These run on Node 20, which GitHub deprecated,
+  so every run gets a warning. Bumping their versions clears it. They still
+  work today.
+- The daily YouTube refetch (open item 3) still works; it is free and uses
+  the `.env` key. Applying its picks to the catalog now changes the static
+  copy.
+
+**Still offline:** littlealbumclub.net and the Railway project. The final
+database copy is local, dated 10-31; its GitHub artifact expires on
+2027-01-29. The backup job's schedule is off. Coming back to a real server
+starts at `docs/restart.md`.
+
+## State at the pause (2026-11-03)
+
+Everything below this section is the state when Railway went down. The dated
+checks are past, and the open items and standing decisions still hold.
+
+### The handoff written at the pause
 
 **Production is current: on 2026-10-29 `/api/health` reported `19db3e8`**,
 which is `origin/master`. **Halloween week is live:** on 10-29, at
@@ -285,6 +350,8 @@ localStorage for client state. Seven tab routes render one client component,
 ```bash
 npm run dev                 # local dev
 npm run build               # must pass before pushing
+BASE_PATH=/album-club npm run build-static  # the GitHub Pages copy, into out/
+node scripts/serve-static.mjs /album-club   # serve out/ at localhost:4173/album-club/
 npm test                    # node:test — rotation, sampler, guess validation
 npm run eval-site           # whole-site quality/guardrail pass
 npm run pin-schedule        # after ANY catalog/lyrics edit
@@ -298,8 +365,10 @@ npm run soundtrack-corner-report  # corner coverage + air-date queue + generator
 `npm run pin-schedule` and `lib/schedule.json` committed with it**
 (`docs/album-data.md` → "The pinned schedule").
 
-Deploy = push to `master`. Verify with `GET /api/health` (running commit SHA,
-`volumeMounted`, uptime). CI (`.github/workflows/build.yml`, Node 22) runs
+Deploy = push to `master`. That now publishes the GitHub Pages copy (the
+"Static copy" workflow): verify with `gh run list` and by loading the page.
+While Railway was live, it was verified with `GET /api/health` (running
+commit SHA, `volumeMounted`, uptime). CI (`.github/workflows/build.yml`, Node 22) runs
 `npm test`, `npm run eval-site`, then `npm run build`.
 
 ## Operational facts
