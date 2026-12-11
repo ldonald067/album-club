@@ -237,10 +237,13 @@ test("a night with no performer waits for the owner's ruling", () => {
 test("the title turns down a changed tracklist or a record with parts removed", () => {
   for (const title of [
     "Radiohead - OK Computer Full Album Vocals Only Accapella",
+    "Radiohead - OK Computer Full Album // Drums Only",
     "Radiohead - OK Computer (Full Album) - Dolby Atmos Backing Tracks",
     "Beck's Record Club - Radiohead - OK Computer (Full Album) 1997",
     "Radiohead - OK Computer (Test Pressing) (Full Album)",
     "Radiohead - OK Computer: Definitive Edition (Full Album)",
+    "RADIOHEAD - OK Computer *FULL ALBUM* (Includes cassette songs.)",
+    "Radiohead - OK Computer (Full Album + Bonus Tracks)",
   ]) {
     assert.equal(judge(video(title)).ok, false, title);
   }
@@ -311,8 +314,21 @@ test("an uploader's edit of the record is not the record", () => {
     "Radiohead - OK Computer - full album with enhanced female whispers",
     "Radiohead - OK Computer COLLECTORS EDITION. (Full Album)",
     "Radiohead - OK Computer (Collector's Edition) Full Album",
+    "RADIOHEAD: OK COMPUTER FULL ALBUM (Non - Stop Version)",
+    "Radiohead - OK Computer (Nonstop Full Album)",
   ])
     assert.equal(judge(video(title)).ok, false, title);
+});
+
+test("the record played under a game's sounds is not the record", () => {
+  for (const title of [
+    "OK Computer by Radiohead - Full Album FB Playthrough (Highest Band Score Ever)",
+    "OK Computer (Full Album) by Radiohead (5.77 star) on Osu!lazer",
+    "Radiohead - OK Computer Full Album Gameplay",
+    "Radiohead - OK Computer (Full Album) FC",
+    "Radiohead - OK Computer Full Album Clone Hero",
+  ])
+    assert.match(judge(video(title)).why, /title says/, title);
 });
 
 test("a title disguised with combining marks or styled letters is turned down; a real accent is not", () => {

@@ -1,4 +1,158 @@
 {
+  "070 Shake::Modus Vivendi": {
+    "searched": "2026-12-11",
+    "query": "070 Shake Modus Vivendi full album",
+    "albumMinutes": 44,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "GbrDQmXuKV4",
+        "title": "Modus Vivendi - 070 Shake | ALBUM REACTION",
+        "channel": "the trance cast",
+        "published": "2024-04-11",
+        "minutes": 42.8,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "fSOqXUD5G9A",
+        "title": "070 Shake - Modus Vivendi (FIRST REACTION/REVIEW)",
+        "channel": "Doug Araujo",
+        "published": "2020-01-20",
+        "minutes": 20.3,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "EbmZ3jC7ssk",
+        "title": "070 Shake - Modus Vivendi Album (Acapellas / Isolated Vocals) / Acapellings",
+        "channel": "Acapellings",
+        "published": "2024-11-14",
+        "minutes": 36.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "A73Qycex58U",
+        "title": "070 Shake - Live at Bonnaroo 2023 (Full Show)",
+        "channel": "Hip-Hop Lives On",
+        "published": "2023-10-22",
+        "minutes": 50.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Y04YdCeE9dI",
+        "title": "NautPsycho - Modus Vivendi (Full Instrumental Album)",
+        "channel": "Oi (OLD)",
+        "published": "2020-11-12",
+        "minutes": 27.3,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "__r9G3EP8Js",
+        "title": "070 Shake Interview | Breaks Down \"Modus Vivendi \"Album Song By Song | Plus Legacy Within The Music",
+        "channel": "Dan Blake TV",
+        "published": "2020-01-24",
+        "minutes": 29.8,
+        "why": "title says \"interview\""
+      },
+      {
+        "id": "Mie6mr_vBeE",
+        "title": "070 Shake - Modus Vivendi | Album Reaction",
+        "channel": "Kid Eezy",
+        "published": "2020-02-01",
+        "minutes": 20.1,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "HVS812_wHX4",
+        "title": "James Jams #1: 070 Shake - Mirrors",
+        "channel": "JamesJams24",
+        "published": "2020-03-25",
+        "minutes": 29.9,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "100 gecs::1000 gecs": {
+    "searched": "2026-12-11",
+    "query": "100 gecs 1000 gecs full album",
+    "albumMinutes": 23,
+    "previousId": null,
+    "pick": {
+      "id": "qgKWy4AnqqM",
+      "title": "100 gecs - 1000 gecs (Full Album)",
+      "channel": "music for the masses",
+      "published": "2019-06-10",
+      "minutes": 23.1,
+      "official": false,
+      "ratio": 1.006
+    },
+    "rejected": [
+      {
+        "id": "qOzpxx9ZbCI",
+        "title": "100 Gecs - 10,000 Gecs full album",
+        "channel": "Melody0201",
+        "published": "2023-04-12",
+        "minutes": 26.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "8DrjmTQVUoI",
+        "title": "1000 Gecs and the Tree of Clues by 100 Gecs",
+        "channel": "the sweet nobody",
+        "published": "2022-09-10",
+        "minutes": 51.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "HECQC-JSndc",
+        "title": "100 gecs - 1000 gecs (demos and unreleased version) [Full Album] *unofficial",
+        "channel": "Glitchcore Garage",
+        "published": "2023-03-13",
+        "minutes": 20.3,
+        "why": "title says \"demos\""
+      },
+      {
+        "id": "JZ34FDXXezY",
+        "title": "1000 gecs full album pitched down to original keys",
+        "channel": "ⓘ Official sources say this comment is false",
+        "published": "2022-06-24",
+        "minutes": 23.3,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "wOp8s-a5Ig0",
+        "title": "100 gecs - 10000 gecs (Full Album)",
+        "channel": "Album Hall Of Fame",
+        "published": "2023-11-22",
+        "minutes": 26.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "dP69XWz3ca8",
+        "title": "100 gecs live at HEAV3N goes 2 H3LL",
+        "channel": "flashmemories",
+        "published": "2020-11-01",
+        "minutes": 60.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "xndRNzj03MY",
+        "title": "I Danced to the Entire 1000 Gecs Album by 100 Gecs",
+        "channel": "MyRealNameIsCLARENCE",
+        "published": "2026-05-07",
+        "minutes": 23.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "QFkd9XxXFLM",
+        "title": "1000 Gecs Instrumental Album",
+        "channel": "JakubskiBangers",
+        "published": "2020-11-04",
+        "minutes": 23.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      }
+    ]
+  },
   "2Pac::All Eyez on Me": {
     "searched": "2026-10-20",
     "query": "2Pac All Eyez on Me full album",
@@ -354,6 +508,225 @@
       }
     ]
   },
+  "Anderson .Paak::Malibu": {
+    "searched": "2026-12-11",
+    "query": "Anderson .Paak Malibu full album",
+    "albumMinutes": 61,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "DgM8Itj_5ec",
+        "title": "Anderson .Paak Full Album Mix | The Best of Neo-Soul & Funk",
+        "channel": "Cloud Nine Audio",
+        "published": "2026-03-10",
+        "minutes": 62.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "meJuW1mkKDU",
+        "title": "Dad Reacts to Anderson .Paak - Malibu",
+        "channel": "turning the tables",
+        "published": "2023-02-20",
+        "minutes": 55.1,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "s0CmJYjRIEs",
+        "title": "Malibu - Vanities",
+        "channel": "theuppermostinlife",
+        "published": "2025-10-03",
+        "minutes": 48.6,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "pbGhdo6lBHk",
+        "title": "ANDERSON .PAAK - MALIBU - FULL ALBUM REACTION!!! (first time hearing)",
+        "channel": "Jon Denton",
+        "published": "2020-08-13",
+        "minutes": 21.2,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "29m54KcvMEQ",
+        "title": "Anderson Paak - Full Performance - Live on KCRW, 2016",
+        "channel": "KCRW",
+        "published": "2020-08-31",
+        "minutes": 28.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "AVYJWfjnEfA",
+        "title": "Anderson .Paak & The Free Nationals - Outside Lands 2025 Full Concert [1080p]",
+        "channel": "Jake",
+        "published": "2025-08-11",
+        "minutes": 73.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "8Nr3B9T2e20",
+        "title": "Anderson .Paak \"Malibu\" Reaction + Review (first time listener)",
+        "channel": "Shelby's Shuffle Mode",
+        "published": "2021-06-18",
+        "minutes": 41.2,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "-wVraXhkjMI",
+        "title": "Anderson .Paak & the Free Nationals Live Concert | GRAMMY Pro Music",
+        "channel": "Recording Academy Membership",
+        "published": "2016-06-24",
+        "minutes": 25.6,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Animal Collective::Merriweather Post Pavilion": {
+    "searched": "2026-12-11",
+    "query": "Animal Collective Merriweather Post Pavilion full album",
+    "albumMinutes": 55,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "QxYQCzj_6wo",
+        "title": "Animal Collective - Merriweather Post Pavilion: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-03-19",
+        "minutes": 73,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "T_KDfefqK6E",
+        "title": "Animal Collective - Merriweather Post Pavilion (Full Album Early Versions)",
+        "channel": "ellivasegag",
+        "published": "2023-10-19",
+        "minutes": 97.3,
+        "why": "97.3m against the album's 55m"
+      },
+      {
+        "id": "DJz1EA3WnOA",
+        "title": "Merriweather Post Pavilion  - Animal Collective  Full Album Vocals Only Accapella",
+        "channel": "Max Levinton",
+        "published": "2022-10-21",
+        "minutes": 54.7,
+        "why": "title says \"accapella\""
+      },
+      {
+        "id": "7eHhJXcIM_4",
+        "title": "Animal Collective Live @ Melt Festival, Germany July 18, 2009",
+        "channel": "Jack Kubizne",
+        "published": "2015-04-27",
+        "minutes": 63.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "KCup2fmAUuk",
+        "title": "Tangerine Reef - The Audiovisual Album by Animal Collective & Coral Morphologic (Official Film)",
+        "channel": "Animal Collective",
+        "published": "2018-08-17",
+        "minutes": 54.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "BkFzSaAx4tI",
+        "title": "Boards Of Canada - In A Beautiful Place Out In The Country / Full Album / HQ Audio",
+        "channel": "Thom Yorke",
+        "published": "2017-02-13",
+        "minutes": 24.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "pjb-nvF2_O4",
+        "title": "Grateful Dead - 6/30/85 - Merriweather Post Pavilion - Columbia, MD - mtx",
+        "channel": "Elaine Oliveira",
+        "published": "2025-06-29",
+        "minutes": 154.8,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "aaJCPKIB5gs",
+        "title": "ALBUM REVIEW: Animal Collective - \"Merriweather Post Pavilion\" [The Best Albums of All-Time]",
+        "channel": "The Music Hole",
+        "published": "2021-02-01",
+        "minutes": 33.3,
+        "why": "title says \"review\""
+      }
+    ]
+  },
+  "Animal Collective::Sung Tongs": {
+    "searched": "2026-12-11",
+    "query": "Animal Collective Sung Tongs full album",
+    "albumMinutes": 53,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "FMPWllOnRjQ",
+        "title": "Animal Collective - Sung Tongs - Live/Full Set",
+        "channel": "Pitchfork",
+        "published": "2018-01-03",
+        "minutes": 69.8,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "OA6oYqvz6c8",
+        "title": "Animal Collective - Sung Tongs (Full Album Early Versions)",
+        "channel": "ellivasegag",
+        "published": "2023-07-07",
+        "minutes": 111.9,
+        "why": "111.9m against the album's 53m"
+      },
+      {
+        "id": "MtBxWdP4IIk",
+        "title": "First Reaction to Animal Collective - Sung Tongs",
+        "channel": "DAVECHER",
+        "published": "2026-02-16",
+        "minutes": 30.8,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "gnLiW5NiEoQ",
+        "title": "Animal Collective - Sung Tongs Live FULL SET @ The Theatre at Ace Hotel DTLA 8/1/2018",
+        "channel": "Be",
+        "published": "2018-08-04",
+        "minutes": 101,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "Q-pumE8q2_E",
+        "title": "Sung Tongs - Animal Collective  Full Album Vocals Only Accapella",
+        "channel": "Max Levinton",
+        "published": "2022-10-17",
+        "minutes": 53,
+        "why": "title says \"accapella\""
+      },
+      {
+        "id": "KCup2fmAUuk",
+        "title": "Tangerine Reef - The Audiovisual Album by Animal Collective & Coral Morphologic (Official Film)",
+        "channel": "Animal Collective",
+        "published": "2018-08-17",
+        "minutes": 54.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "QxYQCzj_6wo",
+        "title": "Animal Collective - Merriweather Post Pavilion: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-03-19",
+        "minutes": 73,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Mnk9Kk-Fl0c",
+        "title": "ALBUM REACTION: Sung Tongs - Animal Collective",
+        "channel": "JACK101Star Z",
+        "published": "2026-02-18",
+        "minutes": 59.3,
+        "why": "title says \"reaction\""
+      }
+    ]
+  },
   "Aphex Twin::Selected Ambient Works 85-92": {
     "searched": "2026-10-22",
     "query": "Aphex Twin Selected Ambient Works 85-92 full album",
@@ -637,6 +1010,87 @@
       }
     ]
   },
+  "Architects::Holy Hell": {
+    "searched": "2026-12-11",
+    "query": "Architects Holy Hell full album",
+    "albumMinutes": 43,
+    "previousId": null,
+    "pick": {
+      "id": "F8UigbIKmt4",
+      "title": "Architects   Holy Hell Full Album",
+      "channel": "Metalcore Fan",
+      "published": "2021-03-09",
+      "minutes": 42.7,
+      "official": false,
+      "ratio": 0.993
+    },
+    "rejected": [
+      {
+        "id": "uCCSYEE-Skg",
+        "title": "HolyHell - HolyHell (FULL ALBUM)",
+        "channel": "Arthur Oliveira",
+        "published": "2022-06-26",
+        "minutes": 71.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "vO04WFTxFNw",
+        "title": "Rob Rock - Holy Hell (2005) (Full Album, with Bonus Tracks)",
+        "channel": "Krolis",
+        "published": "2020-06-16",
+        "minutes": 65.3,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "ybib-8lIycs",
+        "title": "Holy Ghost",
+        "channel": "Epitaph Records",
+        "published": "2018-10-17",
+        "minutes": 22.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "ZLS0uz6ybA0",
+        "title": "Architects – Holy Hell [2018]",
+        "channel": "ᴍᴜᴢɪᴋᴋᴇʀᴀᴢ⛓️",
+        "published": "2026-06-24",
+        "minutes": 42.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "vNO5chSwi_M",
+        "title": "Architects - Holy Hell | Entire Album REACTION!",
+        "channel": "Drew Fortune",
+        "published": "2022-09-28",
+        "minutes": 65.7,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "iurqF9KTzLQ",
+        "title": "Architects   All Our Gods Have Abandoned Us Full Album D E 2016",
+        "channel": "Metalcore Fan",
+        "published": "2021-03-08",
+        "minutes": 49.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "ATslFhuAMfA",
+        "title": "Architects - Holy Hell REACTION",
+        "channel": "OkayReno",
+        "published": "2025-07-29",
+        "minutes": 90.3,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "WRassqy7_YE",
+        "title": "Architects Full Álbum 2021",
+        "channel": "XBOX TV",
+        "published": "2021-06-05",
+        "minutes": 59,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Arctic Monkeys::AM": {
     "searched": "2026-10-20",
     "query": "Arctic Monkeys AM full album",
@@ -699,6 +1153,79 @@
         "channel": "Luilson Lucas",
         "minutes": 45.5,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "Ariana Grande::thank u, next": {
+    "searched": "2026-12-11",
+    "query": "Ariana Grande thank u, next full album",
+    "albumMinutes": 41,
+    "previousId": "EEhZAHZQyf4",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "XfHbPIx42uo",
+        "title": "Ariana Grande Best Hits Playlist | Full Album Mix Pop/R&B (Eternal Sunshine & All Major Singles)",
+        "channel": "WELDER STUDIO",
+        "published": "2025-10-11",
+        "minutes": 29.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "SvjmpzHADdY",
+        "title": "Ariana Grande - thank u, next [moody reboot] Full Album",
+        "channel": "TK&S",
+        "published": "2021-02-02",
+        "minutes": 38,
+        "why": "38.0m against the album's 41m"
+      },
+      {
+        "id": "A3t6gMhtjWQ",
+        "title": "Ariana Grande - thank u, next (full album) FIRST REACTION",
+        "channel": "JUKE JAMS",
+        "published": "2026-02-15",
+        "minutes": 100.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "878HpPQiw3w",
+        "title": "MERRY MERRY! thank u, next FULL ALBUM REACTION & REVIEW",
+        "channel": "jaxson",
+        "published": "2024-12-25",
+        "minutes": 55,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "VronettmNRI",
+        "title": "Ariana Grande - Positions Album Official Live Performances",
+        "channel": "ArianaGrandeVevo",
+        "published": "2021-10-30",
+        "minutes": 22,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "fm0BOmSb-e4",
+        "title": "#Thankunext #ArianaGrande ARIANA GRANDE × THANK U NEXT  [ FULL ALBUM ]",
+        "channel": "S3MM 1R",
+        "published": "2019-02-08",
+        "minutes": 23.5,
+        "why": "23.5m against the album's 41m"
+      },
+      {
+        "id": "vb3sSVX0aP8",
+        "title": "Top 5 Ariana remixes you haven’t heard 🔁",
+        "channel": "드플릭",
+        "published": "2025-07-13",
+        "minutes": 52,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "S_8XDMLqjLI",
+        "title": "ranking the songs on ariana grande's thank u next... *move around me*",
+        "channel": "amandabb",
+        "published": "2020-09-26",
+        "minutes": 40.3,
+        "why": "title does not name the artist, and the channel is not theirs"
       }
     ]
   },
@@ -836,6 +1363,87 @@
         "channel": "Holly Hotfoot",
         "minutes": 78.2,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "Bad Bunny::Debí Tirar Más Fotos": {
+    "searched": "2026-12-11",
+    "query": "Bad Bunny Debí Tirar Más Fotos full album",
+    "albumMinutes": 62,
+    "previousId": null,
+    "pick": {
+      "id": "pY43qXrxflY",
+      "title": "Bad Bunny - Debi Tirar Mas Fotos (Full Album 2025)",
+      "channel": "LatinMusicVibes",
+      "published": "2025-01-26",
+      "minutes": 62.2,
+      "official": false,
+      "ratio": 1.003
+    },
+    "rejected": [
+      {
+        "id": "Fm-GZkEZmz8",
+        "title": "BAD BUNNY- DTMF MIX | STACION",
+        "channel": "STACION",
+        "published": "2026-01-05",
+        "minutes": 58.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "9typG4JAzNo",
+        "title": "MIX DeBÍ TiRAR MáS FOToS - BAD BUNNY 📸 (ALBUM COMPLETO) 2025 Top Music x DjDannylife",
+        "channel": "Dj Dannylife El favorito",
+        "published": "2025-01-28",
+        "minutes": 29.3,
+        "why": "29.3m against the album's 62m"
+      },
+      {
+        "id": "CgHsOSq_M4c",
+        "title": "listening to my first bad bunny album DeBÍ TiRAR MáS FOToS! *Album Reaction & Review*",
+        "channel": "HTHAZE",
+        "published": "2026-03-10",
+        "minutes": 60.9,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "wkuT_VJbUrc",
+        "title": "BAD BUNNY MIX 2025 - 30 Las mejores canciones de Bad Bunny 2025 - BAD BUNNY BEST HITS IN 2025",
+        "channel": "Kazi Smrity",
+        "published": "2025-04-22",
+        "minutes": 148.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "ouuPSxE1hK4",
+        "title": "Bad Bunny: Tiny Desk Concert",
+        "channel": "NPR Music",
+        "published": "2025-04-07",
+        "minutes": 33.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "JLnNgh9QzM0",
+        "title": "BAD BUNNY BEST OF 2025 🔥 NEW ALBUM 📀 I Vaïbz Party #14 🎉 | By DJ T-Sia 🌶️",
+        "channel": "T-SIA",
+        "published": "2025-04-04",
+        "minutes": 24.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "5J6RoRHOBGk",
+        "title": "BAD BUNNY ALBUM 2025 DeBÍ TiRAR MáS FOToS - DtMF - MIX BY DJ SPICY",
+        "channel": "DJ SPICY",
+        "published": "2025-01-20",
+        "minutes": 36.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "TcALA39UEq8",
+        "title": "Debí Tirar Más Fotos - Bad Bunny / Dj Skills (Mix Álbum DTMF)",
+        "channel": "Skills Deejay",
+        "published": "2025-01-08",
+        "minutes": 61.9,
+        "why": "not the artist's channel, and the title does not say full album"
       }
     ]
   },
@@ -982,6 +1590,79 @@
         "channel": "Every Album Ever with Mike Mansour",
         "minutes": 30.8,
         "why": "title says \"review\""
+      }
+    ]
+  },
+  "Between the Buried and Me::Colors": {
+    "searched": "2026-12-11",
+    "query": "Between the Buried and Me Colors full album",
+    "albumMinutes": 64,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "SQw55V6btek",
+        "title": "Colors 2 full album - Between the Buried and Me",
+        "channel": "Zykelator",
+        "published": "2022-01-01",
+        "minutes": 78.8,
+        "why": "78.8m against the album's 64m"
+      },
+      {
+        "id": "5ZQHNUr7P3I",
+        "title": "Between The Buried And Me Cover - Colors Full Album- Michael&ODollgy",
+        "channel": "Punchy Dollgy Studio",
+        "published": "2013-08-24",
+        "minutes": 64.3,
+        "why": "title says \"cover\""
+      },
+      {
+        "id": "qcAJSTJcP3o",
+        "title": "Between the Buried and Me - Colors live",
+        "channel": "The Digital Camera ",
+        "published": "2023-01-18",
+        "minutes": 115.3,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "TY7LRo_jXrc",
+        "title": "Colors by Between the Buried and Me - Full Album FB Playthrough (Highest Band Score Ever)",
+        "channel": "Galhenig Guyshenig",
+        "published": "2021-09-21",
+        "minutes": 64.6,
+        "why": "title says \"playthrough\""
+      },
+      {
+        "id": "KBhb8_DqmO0",
+        "title": "Between the Buried and Me - Colors (Full Album) [8-bit]",
+        "channel": "The Leviathan's Music and Reactions",
+        "published": "2015-11-10",
+        "minutes": 63.9,
+        "why": "title says \"8 bit\""
+      },
+      {
+        "id": "wnDxyUrr_zA",
+        "title": "Between The Buried And Me - Colors | Full Album REACTION! ",
+        "channel": "Jacob Alexandria",
+        "published": "2026-03-11",
+        "minutes": 71.2,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "oboNgm_juQE",
+        "title": "Between the Buried and Me - Colors 2 Full Album (Live) Mar. 27, 2024",
+        "channel": "Pat’s Concerts",
+        "published": "2024-04-02",
+        "minutes": 79.5,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "j8yRIQfRXOQ",
+        "title": "This Album Is Phenomenal | BETWEEN THE BURIED & ME - Colors | Full Album REACTION!",
+        "channel": "Drew Fortune",
+        "published": "2022-03-15",
+        "minutes": 89.3,
+        "why": "title does not name the artist, and the channel is not theirs"
       }
     ]
   },
@@ -1456,6 +2137,79 @@
       }
     ]
   },
+  "Billie Eilish::When We All Fall Asleep, Where Do We Go?": {
+    "searched": "2026-12-11",
+    "query": "Billie Eilish When We All Fall Asleep, Where Do We Go? full album",
+    "albumMinutes": 43,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "yGrbRY9ojhU",
+        "title": "Billie Eilish_When We All Fall Asleep, Where Do We Go? Full album",
+        "channel": "Entertainment Here",
+        "published": "2019-05-02",
+        "minutes": 37.4,
+        "why": "37.4m against the album's 43m"
+      },
+      {
+        "id": "vLpRkedozkQ",
+        "title": "Весь альбом Билли Айлиш \"When We All Fall Asleep, Where Do We Go?\"",
+        "channel": "Орешек От Авакадо",
+        "published": "2020-07-29",
+        "minutes": 42.9,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "W5qkn5JA-NQ",
+        "title": "the lyrical cruelty of WHEN WE ALL FALL ASLEEP, WHERE DO WE GO? by billie eilish *Album Review*",
+        "channel": "HTHAZE",
+        "published": "2023-05-26",
+        "minutes": 38.2,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "gUw_ZCDLoEw",
+        "title": "i found out where we all go when we fall asleep...",
+        "channel": "jaxson",
+        "published": "2025-01-09",
+        "minutes": 79.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "_UsM2qvkxNc",
+        "title": "BILLIE EILISH When We All Fall Asleep, Where Do We Go? (full album reaction) 🤔",
+        "channel": "Metri",
+        "published": "2023-12-19",
+        "minutes": 38.8,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "Z-M6_sxBVKU",
+        "title": "Billie Eilish- When We All Fall Asleep, Where Do We Go? (2019) Full Album",
+        "channel": "Vlogger306",
+        "published": "2026-12-07",
+        "minutes": 49.9,
+        "why": "49.9m against the album's 43m"
+      },
+      {
+        "id": "OhOHei0crqk",
+        "title": "First Time EVER Listening To Billie Eilish - WHEN WE ALL FALL ASLEEP, WHERE DO WE GO REACTION",
+        "channel": "WesLinkz",
+        "published": "2023-11-07",
+        "minutes": 70.1,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "fo8gNt0zzoE",
+        "title": "Dad Reacts to Billie Eilish - WHEN WE FALL ASLEEP, WHERE DO WE GO?",
+        "channel": "turning the tables",
+        "published": "2023-09-05",
+        "minutes": 35.3,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "billy woods::GOLLIWOG": {
     "searched": "2026-10-20",
     "query": "billy woods GOLLIWOG full album",
@@ -1815,6 +2569,225 @@
         "published": "2023-05-15",
         "minutes": 27.6,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "black midi::Hellfire": {
+    "searched": "2026-12-11",
+    "query": "black midi Hellfire full album",
+    "albumMinutes": 39,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "6aF7bJsYs74",
+        "title": "black midi - Schlagenheim (full album)",
+        "channel": "black midi",
+        "published": "2019-09-06",
+        "minutes": 48.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "EakEe1E3nNE",
+        "title": "black midi - Hellfire: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-02-10",
+        "minutes": 38,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "tZZqwDx_xE0",
+        "title": "Black Midi - Hellfire Album Reaction",
+        "channel": "Walterooski",
+        "published": "2025-05-08",
+        "minutes": 70.2,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "ejMllpszypM",
+        "title": "black midi - Hellfire Show at Village Underground, 08/03/2023",
+        "channel": "roustghoti",
+        "published": "2023-03-10",
+        "minutes": 96,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "ebrpRKUMcss",
+        "title": "black midi - Full Performance (Live on KEXP at Home)",
+        "channel": "KEXP",
+        "published": "2021-04-29",
+        "minutes": 24,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "lXgmALnmyYg",
+        "title": "The Stories of Sin told through black midi's hellfire",
+        "channel": "EvanStu",
+        "published": "2026-01-21",
+        "minutes": 21.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "jC5v04rPjHM",
+        "title": "black midi - hellfire leaked version (real HD 4K 2022)",
+        "channel": "salad",
+        "published": "2022-07-13",
+        "minutes": 37.9,
+        "why": "title says \"leaked\""
+      },
+      {
+        "id": "avIEkQfZObI",
+        "title": "Black Midi - Hellfire Album Launch Set 1, Live at the Brudenell, Full Gig",
+        "channel": "Black Country New Roadie",
+        "published": "2022-11-27",
+        "minutes": 58.9,
+        "why": "title says \"live\""
+      }
+    ]
+  },
+  "black midi::Schlagenheim": {
+    "searched": "2026-12-11",
+    "query": "black midi Schlagenheim full album",
+    "albumMinutes": 43,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "6aF7bJsYs74",
+        "title": "black midi - Schlagenheim (full album)",
+        "channel": "black midi",
+        "published": "2019-09-06",
+        "minutes": 48.1,
+        "why": "48.1m against the album's 43m"
+      },
+      {
+        "id": "TMn1UuEIVvA",
+        "title": "black midi - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2019-01-28",
+        "minutes": 26,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "f4ngdAlFF-Y",
+        "title": "black midi - Schlagenheim Album Reaction",
+        "channel": "Walterooski",
+        "published": "2025-02-15",
+        "minutes": 66.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "DCBNEdXK83M",
+        "title": "black midi - Schlagenheim: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-01-31",
+        "minutes": 60.7,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "ebrpRKUMcss",
+        "title": "black midi - Full Performance (Live on KEXP at Home)",
+        "channel": "KEXP",
+        "published": "2021-04-29",
+        "minutes": 24,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "lPjZQVRucCE",
+        "title": "black midi - Schlagenheim (Earliest Known Performances and Bonus/Singles)",
+        "channel": "Carter's Archives",
+        "published": "2025-10-17",
+        "minutes": 60.6,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "SKB7UzfXjWU",
+        "title": "Black Midi - Schlagenheim REACTION/REVIEW",
+        "channel": "Smags",
+        "published": "2023-08-16",
+        "minutes": 26.9,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "OtJ26hzrxqI",
+        "title": "Schlagenheim (full album) - Dankest Cover",
+        "channel": "Dankest Band",
+        "published": "2023-04-07",
+        "minutes": 40.3,
+        "why": "title does not name the artist, and the channel is not theirs"
+      }
+    ]
+  },
+  "Blood Orange::Essex Honey": {
+    "searched": "2026-12-11",
+    "query": "Blood Orange Essex Honey full album",
+    "albumMinutes": 47,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "T7yC87amoqA",
+        "title": "Blood Orange - Essex Honey (Full Album + Seamless Transition)",
+        "channel": "Csik Verseci",
+        "published": "2025-08-28",
+        "minutes": 46.6,
+        "why": "title says \"transition\""
+      },
+      {
+        "id": "X24gR0q1Z90",
+        "title": "Dad Reacts to Blood Orange - Essex Honey",
+        "channel": "turning the tables",
+        "published": "2025-09-16",
+        "minutes": 35.1,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "jtwPHHmOSVs",
+        "title": "Blood Orange: Live Concert | CBC Music Live",
+        "channel": "CBC Music",
+        "published": "2026-03-17",
+        "minutes": 72.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "-CzL2r8Q0PA",
+        "title": "Digging with Blood Orange and Flo",
+        "channel": "NTS",
+        "published": "2025-11-20",
+        "minutes": 39.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "S1OxGyj5vBE",
+        "title": " GoatOnAux Reacts to Blood Orange - Essex Honey (Full Album Reaction)",
+        "channel": "GoatOnAux",
+        "published": "2025-10-07",
+        "minutes": 57,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "1TVM9xD2pgM",
+        "title": "Critic Cee listens to ESSEX HONEY BY Blood Orange",
+        "channel": "Shawnathon Ceehee",
+        "published": "2026-03-20",
+        "minutes": 27.2,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "zJIh_ivfM5Y",
+        "title": "Blood Orange- Essex Honey Tour (Dallas, TX)",
+        "channel": "ThatboiEC",
+        "published": "2026-03-14",
+        "minutes": 28.8,
+        "why": "title says \"tour\""
+      },
+      {
+        "id": "5YuPRgThMGU",
+        "title": "First Listen to Blood Orange... | DELI Reacts to Essex Honey (Album)",
+        "channel": "DELI",
+        "published": "2025-09-04",
+        "minutes": 76.8,
+        "why": "title says \"reacts\""
       }
     ]
   },
@@ -2486,6 +3459,79 @@
       }
     ]
   },
+  "boygenius::Boygenius": {
+    "searched": "2026-12-11",
+    "query": "boygenius Boygenius full album",
+    "albumMinutes": 22,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "aZW64KCsIag",
+        "title": "boygenius - the record (Full Album)",
+        "channel": "rivertine",
+        "published": "2023-12-15",
+        "minutes": 42.1,
+        "why": "42.1m against the album's 22m"
+      },
+      {
+        "id": "61dxizUq0Ow",
+        "title": "boygenius - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2019-03-05",
+        "minutes": 27.9,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "etxSAsEunrI",
+        "title": "fighting for my life on THE RECORD by boygenius *Album Reaction & Review*",
+        "channel": "HTHAZE",
+        "published": "2023-04-23",
+        "minutes": 39.8,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "JJsfyc4wt-M",
+        "title": "Phoebe Bridgers - Lost Weekend (Full Album)",
+        "channel": "diskits",
+        "published": "2026-08-14",
+        "minutes": 52.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "BLNAmzAzNiM",
+        "title": "boygenius - The Record Album Reaction",
+        "channel": "Walterooski",
+        "published": "2025-12-04",
+        "minutes": 72.9,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "faJSZGg3xgY",
+        "title": "boygenius - Live From Brooklyn Steel",
+        "channel": "boygenius",
+        "published": "2023-02-02",
+        "minutes": 28,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "joA7OB_QgRg",
+        "title": "Album Reaction: THE RECORD - Boygenius (...omg)",
+        "channel": "Chats & Reacts",
+        "published": "2023-05-17",
+        "minutes": 84.8,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "JfVovLxrVhE",
+        "title": "boygenius - The Record | FULL Album REACTION",
+        "channel": "King Of The Pit Media",
+        "published": "2026-08-02",
+        "minutes": 83.8,
+        "why": "title says \"reaction\""
+      }
+    ]
+  },
   "boygenius::the record": {
     "searched": "2026-10-30",
     "query": "boygenius the record full album",
@@ -2637,6 +3683,160 @@
         "published": "2020-12-07",
         "minutes": 41.1,
         "why": "title says \"alternate\""
+      }
+    ]
+  },
+  "BTS::Arirang": {
+    "searched": "2026-12-11",
+    "query": "BTS Arirang full album",
+    "albumMinutes": 41,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "JZs6KCvqxKg",
+        "title": "BTS ARIRANG PLAYLIST (ALL SONGS)",
+        "channel": "Winter Bear",
+        "published": "2026-12-07",
+        "minutes": 39.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "JCfQpVPgqR4",
+        "title": "BTS - ARIRANG(아리랑) 앨범 전곡듣기 (Full Album)",
+        "channel": "음악왕",
+        "published": "2026-03-20",
+        "minutes": 420.1,
+        "why": "420.1m against the album's 41m"
+      },
+      {
+        "id": "AXUmM4dXfZg",
+        "title": "BTS 방탄소년단 - ARIRANG All Songs",
+        "channel": "Seoul Vibes Hits",
+        "published": "2026-08-20",
+        "minutes": 380,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "DLfRLEPy0rU",
+        "title": "BTS 방탄소년단 | 'BTS ARIRANG & Greatest Hits' DJ Mix 2026 | Just S",
+        "channel": "Just S",
+        "published": "2026-08-08",
+        "minutes": 103.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "WeB-KHi9kwo",
+        "title": "BTS ARIRANG SETLIST PLAYLIST 2026",
+        "channel": "Carly",
+        "published": "2026-04-11",
+        "minutes": 75.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "-v4Cm-N4WB8",
+        "title": "BTS: ARIRANG | Full Album Reaction (First Time Listening)",
+        "channel": "Musically Malnourished",
+        "published": "2026-11-19",
+        "minutes": 161.6,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "SsZuNHQLBeQ",
+        "title": "BTS : ARIRANG ALBUM REACTION | THIS IS THE BEST ALBUM OF ALL TIME! BTS IS BACK!",
+        "channel": "TheKTwins",
+        "published": "2026-03-20",
+        "minutes": 69.2,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "lt1x5PoyznI",
+        "title": "BTS Arirang Live Setlist",
+        "channel": "Seoul Vibes Hits",
+        "published": "2026-08-20",
+        "minutes": 67.9,
+        "why": "title says \"live\""
+      }
+    ]
+  },
+  "Buena Vista Social Club::Buena Vista Social Club": {
+    "searched": "2026-12-11",
+    "query": "Buena Vista Social Club Buena Vista Social Club full album",
+    "albumMinutes": 59,
+    "previousId": "8TdC59g-u1U",
+    "pick": {
+      "id": "Xlcuu3bFP68",
+      "title": "Buena Vista Social Club-Buena Vista Social Club(Full Album)",
+      "channel": "𝓢𝓲𝓮𝓶𝓹𝓻𝓮 𝓛𝔂𝓻𝓲𝓬𝓼",
+      "published": "2025-11-12",
+      "minutes": 59.8,
+      "official": false,
+      "ratio": 1.013
+    },
+    "rejected": [
+      {
+        "id": "X1bx9_TL20A",
+        "title": "The Cast of Buena Vista Social Club: Tiny Desk Concert",
+        "channel": "NPR Music",
+        "published": "2025-05-27",
+        "minutes": 20.3,
+        "why": "title says \"concert\""
+      },
+      {
+        "id": "Tgnsp6Ub6qY",
+        "title": "Orquesta Buena Vista Social Club® - ZomerArchief",
+        "channel": "Het Concertgebouw",
+        "published": "2020-07-22",
+        "minutes": 142,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "dkGnWUfweUQ",
+        "title": "Cuban Background Music – Son Cubano Classics - Buena Vista Social Club Inspired Vintage Vibes",
+        "channel": "Cafe Ritmo Cubano",
+        "published": "2025-07-21",
+        "minutes": 74,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "-bQXQIB751E",
+        "title": "Buena Vista Social Club - Full Concert [HD] | Live at North Sea Jazz Festival 2001",
+        "channel": "North Sea Jazz Archive",
+        "published": "2024-11-08",
+        "minutes": 74.8,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "a9RmhRUab7g",
+        "title": "Buena Vista Social Club presents Ibrahim Ferrer - Full Concert [HD] | Live at North Sea Jazz 2005",
+        "channel": "North Sea Jazz Archive",
+        "published": "2025-04-25",
+        "minutes": 73.6,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "KRzA8_uGIbw",
+        "title": "Buena Vista Social Club - Buena Vista Social Club (Full Album) ~ Grandes Exitos",
+        "channel": "VICTO",
+        "published": "2023-10-30",
+        "minutes": 53.6,
+        "why": "53.6m against the album's 59m"
+      },
+      {
+        "id": "zHZ0etUPsdo",
+        "title": "Concert Buena Vista Social Club @ Festival Suds a Arles",
+        "channel": "El Son de Juan ",
+        "published": "2016-11-13",
+        "minutes": 61.4,
+        "why": "title says \"concert\""
+      },
+      {
+        "id": "hzf_9cxd4NM",
+        "title": "Buena Vista Social Club FULL MOVIE",
+        "channel": "Rebajado",
+        "published": "2023-07-20",
+        "minutes": 100.5,
+        "why": "not the artist's channel, and the title does not say full album"
       }
     ]
   },
@@ -3624,6 +4824,79 @@
       }
     ]
   },
+  "Clairo::Sling": {
+    "searched": "2026-12-11",
+    "query": "Clairo Sling full album",
+    "albumMinutes": 44,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "mQc16FbvJeE",
+        "title": "Clairo - Sling (Full Album) - Dolby Atmos Backing Tracks",
+        "channel": "Elijah's Audio Archive",
+        "published": "2026-02-03",
+        "minutes": 44.6,
+        "why": "title says \"backing tracks\""
+      },
+      {
+        "id": "BwX9eTMDkPg",
+        "title": "Clairo - Charm (Album) 2024",
+        "channel": "iTunesFree",
+        "published": "2024-07-12",
+        "minutes": 38.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "lIl8lF_hqq0",
+        "title": "☆┆A Clairo playlist┆☆",
+        "channel": "aubrie",
+        "published": "2025-01-24",
+        "minutes": 22.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "CWQFxz_6ts8",
+        "title": "Clairo - Immunity [Full Album]",
+        "channel": "indie culture",
+        "published": "2019-08-03",
+        "minutes": 40.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "gDNaAENqvpo",
+        "title": "clairo playlist bc i love her",
+        "channel": "clairo bb",
+        "published": "2024-02-24",
+        "minutes": 21,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "3hb0ub1I-Xg",
+        "title": "Clairo - Sling (Instrumental Album Mix)",
+        "channel": "Tenor Automatica",
+        "published": "2026-11-22",
+        "minutes": 44.4,
+        "why": "title says \"instrumental\""
+      },
+      {
+        "id": "u7nk1hfU-kU",
+        "title": "Clairo Full Concert [HD] LIVE 4/9/2022",
+        "channel": "JYeahJasonJude",
+        "published": "2022-04-16",
+        "minutes": 78.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "dYMMrQ-3qfg",
+        "title": "clairo love songs playlist",
+        "channel": "clairo bb",
+        "published": "2025-12-15",
+        "minutes": 25.6,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Clazziquai::Instant Pig": {
     "searched": "2026-10-20",
     "query": "Clazziquai Instant Pig full album",
@@ -4340,6 +5613,160 @@
         "channel": "Key to the Geyt",
         "published": "2022-11-04",
         "minutes": 61.6,
+        "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
+  "De La Soul::3 Feet High and Rising": {
+    "searched": "2026-12-11",
+    "query": "De La Soul 3 Feet High and Rising full album",
+    "albumMinutes": 67,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "rken68c1SM0",
+        "title": "De La Soul (1989) — 3 Feet High and Rising Era | Jazz-Infused Creativity • Alternative Hip-Hop",
+        "channel": "90s Rap Legacy",
+        "published": "2026-04-26",
+        "minutes": 48.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "pzTecbGFRGs",
+        "title": "De La Soul '3 Feet High and Rising' with Joe Lapan at Classic Albums at Home",
+        "channel": "ClassicAlbumSundays",
+        "published": "2020-06-10",
+        "minutes": 22.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "hnPw41vwP5w",
+        "title": "De La Soul (Best Of Mix)",
+        "channel": "Live From The Groove",
+        "published": "2025-05-18",
+        "minutes": 41.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Vvi77655I4I",
+        "title": "De La Soul Tier List",
+        "channel": "fantano",
+        "published": "2023-03-20",
+        "minutes": 23.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Q7swrFm0pCI",
+        "title": "History Teacher vs De La Soul - '3 Feet High and Rising' | Reaction & Discussion",
+        "channel": "Ear Candy",
+        "published": "2026-04-08",
+        "minutes": 32.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "5AVYDHTOixU",
+        "title": "De La Soul: Tiny Desk Concert",
+        "channel": "NPR Music",
+        "published": "2026-03-03",
+        "minutes": 23.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "XuBgHMvvuHQ",
+        "title": "DJ Yoda on De La Soul '3 Feet High and Rising' at Classic Album Sundays",
+        "channel": "ClassicAlbumSundays",
+        "published": "2019-03-28",
+        "minutes": 28.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "BDRERVKtkiQ",
+        "title": "De La Soul Is DOOM - Full Album │ a remix project by dj tripitaka",
+        "channel": "DJ Tripitaka",
+        "published": "2026-10-27",
+        "minutes": 53.6,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "De La Soul::De La Soul Is Dead": {
+    "searched": "2026-12-11",
+    "query": "De La Soul De La Soul Is Dead full album",
+    "albumMinutes": 74,
+    "previousId": null,
+    "pick": {
+      "id": "S4dLwK1foFQ",
+      "title": "De La Soul - De La Soul is Dead | Full Album HD [1991]",
+      "channel": "Neechy",
+      "published": "2022-01-07",
+      "minutes": 74,
+      "official": false,
+      "ratio": 0.999
+    },
+    "rejected": [
+      {
+        "id": "cGHk0XRfHaU",
+        "title": "DE LA SOUL IS DEAD - FULL ALBUM with NO SKITS",
+        "channel": "THANKS4LIFE",
+        "published": "2025-03-29",
+        "minutes": 55.4,
+        "why": "55.4m against the album's 74m"
+      },
+      {
+        "id": "j5OkKxRSkPE",
+        "title": "De La Soul - De La Soul Is Dead",
+        "channel": "Wayne Stevens",
+        "published": "2024-07-04",
+        "minutes": 73,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "J4BnVXwMg_Y",
+        "title": "CAPTAIN'S ALBUM COLLECTION: DE LA SOUL IS DEAD",
+        "channel": "Freezknotable/Metal Bunny Records",
+        "published": "2021-12-29",
+        "minutes": 46.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "HU10jW7nEhM",
+        "title": "De La Soul - Buhloone Mindstate (EE.UU. 1993) - Full Album",
+        "channel": "Desayuno Psicodélico",
+        "published": "2021-12-26",
+        "minutes": 48.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "SlNgHkpLFDg",
+        "title": "D — De La Soul – De La Soul Is Dead (1991)",
+        "channel": "Slow Vinyl",
+        "published": "2026-09-16",
+        "minutes": 74.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "NaCUHzMcZBo",
+        "title": "Von Pea on De La Soul’s “De La Soul Is Dead\" | BEST ALBUMS | Episode 76 | #Rap #HipHop #BestAlbums",
+        "channel": "Unique Access Ent.",
+        "published": "2023-03-09",
+        "minutes": 35.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "iFnI1nwMOzY",
+        "title": "De La Soul - Mixtape (feat. Q-Tip, Mos Def, Redman, Busta Rhymes, J Dilla, The Jungle Brothers...)",
+        "channel": "HeadBanga Boogie",
+        "published": "2024-05-23",
+        "minutes": 77.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "7cTuzGwGPt8",
+        "title": "De La Soul: De La Soul Is Dead (1991) Ep. 228",
+        "channel": "Beck Did It Better",
+        "published": "2025-06-22",
+        "minutes": 102,
         "why": "not the artist's channel, and the title does not say full album"
       }
     ]
@@ -5627,6 +7054,87 @@
       }
     ]
   },
+  "Fontaines D.C.::Skinty Fia": {
+    "searched": "2026-12-11",
+    "query": "Fontaines D.C. Skinty Fia full album",
+    "albumMinutes": 45,
+    "previousId": null,
+    "pick": {
+      "id": "rwKzmVRaKUY",
+      "title": "Fontaines D.C. - Skinty Fia (Full Album)",
+      "channel": "Fontaines DC",
+      "published": "2022-04-21",
+      "minutes": 44.7,
+      "official": true,
+      "ratio": 0.993
+    },
+    "rejected": [
+      {
+        "id": "ojqouWU_Qdc",
+        "title": "Dad Reacts to Fontaines D.C. - Skinty Fia",
+        "channel": "turning the tables",
+        "published": "2022-12-02",
+        "minutes": 33,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "qEFk5RiGf9A",
+        "title": "Fontaines D.C. - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2022-06-03",
+        "minutes": 25.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "9v0HDE0XYcg",
+        "title": "A YN reacts to Skinty Fia by Fontaines D.C. for the first time! (full album)",
+        "channel": "SpillasBurner",
+        "published": "2025-06-17",
+        "minutes": 52.2,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "4cFaNQ1bJG4",
+        "title": "Fontaines D.C. Live in Dublin, St Patrick's Day concert | Jameson Unplugged",
+        "channel": "Jameson Irish Whiskey",
+        "published": "2022-03-17",
+        "minutes": 58.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "6RtE2zG2Sew",
+        "title": "FONTAINES D.C. - 'SKINTY FIA' ALBUM REACTION 🤯🔥 THIS BAND IS DIFFERENT!",
+        "channel": "Phil Reacts 🎧",
+        "published": "2026-10-29",
+        "minutes": 77,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "aogoo90kiA0",
+        "title": "Fontaines D.C. - Live at TRNSMT 2025",
+        "channel": "Isaac",
+        "published": "2025-07-17",
+        "minutes": 50.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "l3oA_DW2wm0",
+        "title": "Fontaines D.C.: KCRW Live from HQ",
+        "channel": "KCRW",
+        "published": "2023-11-02",
+        "minutes": 22.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "kT4RZ9hmIq4",
+        "title": "Fontaines D.C. - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2019-01-25",
+        "minutes": 24.3,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Four Tet::New Energy": {
     "searched": "2026-10-22",
     "query": "Four Tet New Energy full album",
@@ -6061,6 +7569,79 @@
         "published": "2018-10-22",
         "minutes": 98.8,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "Glass Animals::Zaba": {
+    "searched": "2026-12-11",
+    "query": "Glass Animals Zaba full album",
+    "albumMinutes": 46,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "I0Q4U5nOqwE",
+        "title": "Glass Animals - ZABA (Album Reaction)",
+        "channel": "UnknownEmperor",
+        "published": "2026-10-20",
+        "minutes": 56.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "R_x2B-ULrCk",
+        "title": "Glass Animals - Full Performance - Live on KCRW, 2014",
+        "channel": "KCRW",
+        "published": "2020-08-21",
+        "minutes": 27,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "71MO-9nl-rw",
+        "title": "Glass Animals on Audiotree Live (Full Session)",
+        "channel": "Audiotree",
+        "published": "2016-12-02",
+        "minutes": 29,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "yZoP5ENoXKA",
+        "title": "Glass Animals | Windows Media Player Theme Vibe Mix",
+        "channel": "BowserJrFan98",
+        "published": "2026-08-17",
+        "minutes": 37.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "s1FFLPaXeoM",
+        "title": "Glass Animals - How To Be A Human Being",
+        "channel": "veruzetak",
+        "published": "2017-12-31",
+        "minutes": 43.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "YLfEgU16H5U",
+        "title": "Ranking Glass Animals Songs From EPs to ILYSFM!",
+        "channel": "Demmy Danger",
+        "published": "2025-02-08",
+        "minutes": 42.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "U3AE_oyefpw",
+        "title": "MRfurks reaction to glass animals \"ZABA\" Album",
+        "channel": "MRfurk_TTV",
+        "published": "2026-08-28",
+        "minutes": 49.6,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "fVLwAnqEM4c",
+        "title": "Totally Biased EP 90: ZABA (2014) / FLOW (2024)",
+        "channel": "Totally Biased Music ",
+        "published": "2025-01-16",
+        "minutes": 74.6,
+        "why": "title does not name the artist, and the channel is not theirs"
       }
     ]
   },
@@ -6897,6 +8478,87 @@
       }
     ]
   },
+  "Have a Nice Life::Deathconsciousness": {
+    "searched": "2026-12-11",
+    "query": "Have a Nice Life Deathconsciousness full album",
+    "albumMinutes": 85,
+    "previousId": null,
+    "pick": {
+      "id": "9Pp9DC56hh8",
+      "title": "Have A Nice Life - Deathconsciousness [FULL ALBUM]",
+      "channel": "PlanetTristan",
+      "published": "2012-05-29",
+      "minutes": 85,
+      "official": false,
+      "ratio": 1.001
+    },
+    "rejected": [
+      {
+        "id": "izRianXtd0U",
+        "title": "Deathconciousness • Have a Nice Life [ Full Album ] • Lyrics",
+        "channel": "nαrcise",
+        "published": "2022-11-18",
+        "minutes": 83.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "lJcxtOWyQ1I",
+        "title": "Philosophical Analysis of Deathconsciousness",
+        "channel": "Duncan Clarke",
+        "published": "2023-02-18",
+        "minutes": 38.6,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "I1szqmdrMpY",
+        "title": "deathconsciousness - HAVE A NICE LIFE",
+        "channel": "internetdeer",
+        "published": "2023-06-04",
+        "minutes": 88.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "JCm1cLYt_8s",
+        "title": "Have a Nice Life - Voids [Full Album]",
+        "channel": "bojangles",
+        "published": "2017-10-11",
+        "minutes": 78,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "J7jkFDs6Gr0",
+        "title": "The Unnatural World • Have a Nice Life [ Full Album ] • Lyrics",
+        "channel": "nαrcise",
+        "published": "2022-12-01",
+        "minutes": 47.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "_qTiGNGHOpU",
+        "title": "HAVE A NICE LIFE | deathconsciousness | documentary",
+        "channel": "NOISE. 0S",
+        "published": "2020-06-16",
+        "minutes": 36.3,
+        "why": "title says \"documentary\""
+      },
+      {
+        "id": "YmSWUWhapeA",
+        "title": "Is Deathconsciousness the Most DEPRESSING Album Ever? | FULL ALBUM REACTION",
+        "channel": "Jerry Bees",
+        "published": "2025-01-19",
+        "minutes": 81.8,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "6WkNGvfgNOs",
+        "title": "Have A Nice Life - Unofficial Drowning In Consciousness Mix",
+        "channel": "RadianceAliceOnly",
+        "published": "2021-09-12",
+        "minutes": 128.8,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Hayley Williams::Ego Death at a Bachelorette Party": {
     "searched": "2026-10-30",
     "query": "Hayley Williams Ego Death at a Bachelorette Party full album",
@@ -7461,6 +9123,79 @@
         "published": "2020-12-03",
         "minutes": 22.1,
         "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
+  "IDLES::TANGK": {
+    "searched": "2026-12-11",
+    "query": "IDLES TANGK full album",
+    "albumMinutes": 40,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "7rdSlshLV9U",
+        "title": "IDLES Full Set | From The Basement",
+        "channel": "From The Basement",
+        "published": "2022-06-01",
+        "minutes": 29.2,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "F901emh112U",
+        "title": "IDLES - BRUTALISM (FULL ALBUM)",
+        "channel": "IDLES",
+        "published": "2017-11-07",
+        "minutes": 41.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "wQzzxvpEUkc",
+        "title": "IDLES LIVE AT STUDIO BRUSSEL | Studio Brussel LIVE LIVE",
+        "channel": "Studio Brussel",
+        "published": "2024-02-06",
+        "minutes": 55.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "mZ7dxPunQvc",
+        "title": "IDLES at Primavera Sound Barcelona 2025",
+        "channel": "Primavera Sound",
+        "published": "2025-07-01",
+        "minutes": 75.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "msjTtnjI7ME",
+        "title": "That Album - IDLES, TANGK",
+        "channel": "Adam Gray",
+        "published": "2026-11-21",
+        "minutes": 63.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "1HdRnl2McFM",
+        "title": "Idles made the happiest album  “Tangk” Analysis",
+        "channel": "Professor Skye's Record Review",
+        "published": "2024-02-22",
+        "minutes": 47.5,
+        "why": "title says \"analysis\""
+      },
+      {
+        "id": "JmXE0Za3-EU",
+        "title": "TANGK by IDLES | Album Review",
+        "channel": "Every Album Ever with Mike Mansour",
+        "published": "2024-02-13",
+        "minutes": 39.4,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "_zK06qNovfM",
+        "title": "IDLES - 'TANGK\" - ALBUM REVIEW",
+        "channel": "I Quit My Band",
+        "published": "2024-02-18",
+        "minutes": 49.2,
+        "why": "title says \"review\""
       }
     ]
   },
@@ -8434,6 +10169,152 @@
       }
     ]
   },
+  "Kali Uchis::Isolation": {
+    "searched": "2026-12-11",
+    "query": "Kali Uchis Isolation full album",
+    "albumMinutes": 47,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "GFlVhTvLyvA",
+        "title": "Kali uchis playlist [vibe/groov/relax]",
+        "channel": "Undertone",
+        "published": "2025-01-23",
+        "minutes": 23.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "fQtLN4Qk7mE",
+        "title": "LISTENING TO KALI UCHIS FOR THE FIRST TIME! | Isolation Album Reaction",
+        "channel": "jesly barely listens",
+        "published": "2025-02-07",
+        "minutes": 30,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "75HXYQvLRDQ",
+        "title": "Ranking the Kali Uchis Isolation Album | Noah Ahmon |",
+        "channel": "Noah Ahmon",
+        "published": "2021-04-10",
+        "minutes": 31.6,
+        "why": "title says \"ranking\""
+      },
+      {
+        "id": "FtlO8nv_Ppo",
+        "title": "𝐊𝐚𝐥𝐢 𝐔𝐜𝐡𝐢𝐬 𝐩𝐥𝐚𝐲𝐥𝐢𝐬𝐭 🪽",
+        "channel": "롤로 Lolo",
+        "published": "2026-03-15",
+        "minutes": 28.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Qqv7ss7vEtA",
+        "title": "Isolation by Kali Uchis ASMR Full Album (whispering, singing, triggers)",
+        "channel": "ASMR Star",
+        "published": "2021-03-27",
+        "minutes": 56,
+        "why": "56.0m against the album's 47m"
+      },
+      {
+        "id": "gK9GwUWgMhU",
+        "title": "Blind Music | Kali Uchis \"Isolation\" | Album Reaction",
+        "channel": "Blind Music",
+        "published": "2025-12-10",
+        "minutes": 72.6,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "QbCfuggorxg",
+        "title": "Kali Uchis - LIVE // EN VIVO (Call Me If You Get Lost Tour)",
+        "channel": "KALI UCHIS",
+        "published": "2022-04-29",
+        "minutes": 42.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "FcS1jQZu2BY",
+        "title": "Kali Uchis - UNRELEASED |FULL COMPILATION|",
+        "channel": "iftraga",
+        "published": "2018-03-27",
+        "minutes": 21.9,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Kate Bush::Hounds of Love": {
+    "searched": "2026-12-11",
+    "query": "Kate Bush Hounds of Love full album",
+    "albumMinutes": 47,
+    "previousId": "cnJO_vPxutk",
+    "pick": {
+      "id": "Q9ky4ODa6Pc",
+      "title": "Kate Bush - Hounds Of Love (2018 Remastered) (1985) (Full Album)",
+      "channel": "LANA DEL SLAY💋",
+      "published": "2024-08-17",
+      "minutes": 47.2,
+      "official": false,
+      "ratio": 1.005
+    },
+    "rejected": [
+      {
+        "id": "GeRU91Mk5hE",
+        "title": "Kate Bush / Hounds of Love [Full Album + Bonus Tracks]",
+        "channel": "Romain",
+        "published": "2018-04-24",
+        "minutes": 87.8,
+        "why": "87.8m against the album's 47m"
+      },
+      {
+        "id": "YmN9w_r4J_4",
+        "title": "Kate Bush Greatest Hits Full Album ▶️ Full Album ▶️ Top 10 Hits of All Time",
+        "channel": "MUSIC STUDIO",
+        "published": "2023-08-29",
+        "minutes": 29.2,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "vVpUkXB4Ng8",
+        "title": "Kаte Вush ‎\"  Hоunds Оf Lоvе \" Rеissue, Rеmаstered Full Album HD",
+        "channel": "Michael M Stager ",
+        "published": "2017-07-31",
+        "minutes": 73.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "8phCv78JvWw",
+        "title": "Kate Bush  ‎ \"Aеriаl \" A Sеa Of Hоnеy CD1/2 Full Album HD",
+        "channel": "Michael M Stager ",
+        "published": "2017-08-17",
+        "minutes": 38,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "I3K4zjee6Ys",
+        "title": "Kate Bush - Hounds of Love",
+        "channel": "The Archive",
+        "published": "2026-10-09",
+        "minutes": 47.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "tT9JZNG3a2A",
+        "title": "Exploring the Legacy of Kate Bush's 'Hounds of Love' Album | The Hounds Run Up The Hill | Amplified",
+        "channel": "Amplified - Classic Rock & Music History",
+        "published": "2023-04-23",
+        "minutes": 92.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "Y7I9_-tJ_b8",
+        "title": "Kate Bush - Hounds of Love (Vinyl LP)",
+        "channel": "Music Best Hits Collection ",
+        "published": "2025-11-08",
+        "minutes": 47.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
   "Keith Jarrett::The Köln Concert": {
     "searched": "2026-10-30",
     "query": "Keith Jarrett The Köln Concert full album",
@@ -8726,6 +10607,79 @@
       }
     ]
   },
+  "Kendrick Lamar::Mr. Morale & The Big Steppers": {
+    "searched": "2026-12-11",
+    "query": "Kendrick Lamar Mr. Morale & The Big Steppers full album",
+    "albumMinutes": 73,
+    "previousId": "SdwEIPD1bEw",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "0nHzru1bJGE",
+        "title": "Mr. Morale and the Big Steppers Album Mix",
+        "channel": "Publix Gems💎",
+        "published": "2022-10-13",
+        "minutes": 64,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "xfZ0QeibtKM",
+        "title": "【DJ MIX】【BestMix】Kendrick Lamar  Best Mix Greatest Hits 2023 #KendrickLamar #DJMix",
+        "channel": "DJ Big Mouse",
+        "published": "2023-11-10",
+        "minutes": 68.2,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "jbqVb8sBn04",
+        "title": "A Deep Dive into Kendrick Lamar's Mr. Morale & The Big Steppers",
+        "channel": "TennisThom",
+        "published": "2025-04-24",
+        "minutes": 92.4,
+        "why": "age-restricted, which will not play embedded"
+      },
+      {
+        "id": "d4rmvOFre3w",
+        "title": "Kendrick Lamar -  Mr. Morale & The Big Steppers (Album REACTION!!!)",
+        "channel": "No Life Shaq",
+        "published": "2022-05-13",
+        "minutes": 109.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "gHQE7tULx6c",
+        "title": "Kendrick Lamar - Mr. Morale & The Big Steppers ALBUM REVIEW",
+        "channel": "theneedledrop",
+        "published": "2022-05-17",
+        "minutes": 26.8,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "Q4VQ_hkJtNQ",
+        "title": "A Arte de Mr. Morale & The Big Steppers (Kendrick Lamar)",
+        "channel": "lucasburn",
+        "published": "2025-08-17",
+        "minutes": 41.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "9U-pDXmOqYY",
+        "title": "My Wife Reacts To Kendrick Lamar — Mr Morale & The Big Steppers",
+        "channel": "f11",
+        "published": "2024-08-10",
+        "minutes": 70.8,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "nhWwLKKhp24",
+        "title": "Kendrick Lamar - Mr. Morale & the Big Steppers (Türkçe Altyazılı)",
+        "channel": "Mustafa Alaca",
+        "published": "2024-04-12",
+        "minutes": 73.2,
+        "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
   "Kendrick Lamar::To Pimp a Butterfly": {
     "searched": "2026-10-22",
     "query": "Kendrick Lamar To Pimp a Butterfly full album",
@@ -8939,6 +10893,79 @@
         "channel": "Michelberger Hotel",
         "minutes": 55.5,
         "why": "not the series' own upload of the whole set"
+      }
+    ]
+  },
+  "Lady Gaga::Mayhem": {
+    "searched": "2026-12-11",
+    "query": "Lady Gaga Mayhem full album",
+    "albumMinutes": 53,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "f1A_bnsB8R8",
+        "title": "LADY GAGA: MAYHEM FULL ALBUM (Non - Stop Version)",
+        "channel": "J.Sebastian",
+        "published": "2025-03-07",
+        "minutes": 56.6,
+        "why": "title says \"non stop\""
+      },
+      {
+        "id": "sFyvZ8pcH0c",
+        "title": "Lady Gaga - MAYHEM (Deluxe Version) [Full Album with transitions]",
+        "channel": "MDRIΛN",
+        "published": "2025-03-07",
+        "minutes": 59.8,
+        "why": "title says \"transitions\""
+      },
+      {
+        "id": "SuU9sUMGWiQ",
+        "title": "LADY GAGA: MAYHEM - FULL ALBUM DELUXE (Non - Stop Version)",
+        "channel": "J.Sebastian",
+        "published": "2025-03-07",
+        "minutes": 60.1,
+        "why": "title says \"non stop\""
+      },
+      {
+        "id": "OJ79usa_K5U",
+        "title": "[Playlist] Lady Gaga - Mayhem (Full Album. deluxe version)",
+        "channel": "사운드스케이프 [ASMR] - Ambience & Music",
+        "published": "2026-03-07",
+        "minutes": 64.3,
+        "why": "64.3m against the album's 53m"
+      },
+      {
+        "id": "xoL0MjAhZyk",
+        "title": "LADY GAGA - MAYHEM ALBUM MIX | 2025",
+        "channel": "VARDAROV’s MUSiC",
+        "published": "2025-11-02",
+        "minutes": 41.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "SfziDPPsnKk",
+        "title": "MAYHEM by Lady Gaga - First Listen",
+        "channel": "AJay Deluxe",
+        "published": "2025-03-10",
+        "minutes": 56.6,
+        "why": "title says \"first listen\""
+      },
+      {
+        "id": "R9EjIB6tFME",
+        "title": "2025 Lady Gaga Megamix (3 Hours)",
+        "channel": "bruhbama",
+        "published": "2025-02-17",
+        "minutes": 180,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "eIlJkWI8wnM",
+        "title": "Lady Gaga - The Mayhem Ball Concert Full Live Studio Version (BlacKyanite Mix)",
+        "channel": "BlacKyanite",
+        "published": "2025-08-09",
+        "minutes": 117.8,
+        "why": "title says \"live\""
       }
     ]
   },
@@ -9277,6 +11304,79 @@
         "title": "L E   S S E R A F I M  Full Album 2024 ~ Nonstop ~ Popular Songs",
         "channel": "Pop Music",
         "minutes": 61.2,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Lido Pimienta::Miss Colombia": {
+    "searched": "2026-12-11",
+    "query": "Lido Pimienta Miss Colombia full album",
+    "albumMinutes": 44,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "wB4rSQmtgeo",
+        "title": "Lido Pimienta - Miss Colombia Live",
+        "channel": "Lido Pimienta",
+        "published": "2020-12-15",
+        "minutes": 69.2,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "YEnY43csEG0",
+        "title": "Lido Pimienta: Tiny Desk (Home) Concert",
+        "channel": "NPR Music",
+        "published": "2020-10-13",
+        "minutes": 24.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "mYGP07nLnUY",
+        "title": "Lido Pimienta: Tiny Desk Concert",
+        "channel": "NPR Music",
+        "published": "2025-09-19",
+        "minutes": 21.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "dwIoqPao9R8",
+        "title": "Lido Pimienta: Winds of Miss Colombia (Live at the Music Gallery - Oct 18, 2019)",
+        "channel": "Lido Pimienta",
+        "published": "2020-11-03",
+        "minutes": 49,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "kOLLMt2Fln4",
+        "title": "Lido Pimienta - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2022-03-22",
+        "minutes": 36,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "tJxU45SioMQ",
+        "title": "Lido Pimienta on Identity, Tradition and Miss Colombia | Red Bull Music Academy",
+        "channel": "Red Bull Music Academy",
+        "published": "2019-05-31",
+        "minutes": 106.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "TkLx1foWxQA",
+        "title": "Lido Pimienta INTERVIEW",
+        "channel": "fantano",
+        "published": "2020-07-11",
+        "minutes": 65.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "aAxMMylTuWU",
+        "title": "Ep. #537: Lido Pimienta",
+        "channel": "Kreative Kontrol",
+        "published": "2020-04-15",
+        "minutes": 63.6,
         "why": "title does not name the album"
       }
     ]
@@ -9776,6 +11876,87 @@
       }
     ]
   },
+  "Mac DeMarco::Salad Days": {
+    "searched": "2026-12-11",
+    "query": "Mac DeMarco Salad Days full album",
+    "albumMinutes": 35,
+    "previousId": null,
+    "pick": {
+      "id": "ubULfLl22mU",
+      "title": "Mac DeMarco Salad Days (FULL ALBUM)",
+      "channel": "Derrick Hooker",
+      "published": "2014-03-31",
+      "minutes": 34.7,
+      "official": false,
+      "ratio": 0.99
+    },
+    "rejected": [
+      {
+        "id": "0HQqXllXpfQ",
+        "title": "Mac Demarco - Salad Days (Full album)",
+        "channel": "Danita Scully",
+        "published": "2014-03-23",
+        "minutes": 31.4,
+        "why": "31.4m against the album's 35m"
+      },
+      {
+        "id": "fG0-KjLfV6I",
+        "title": "Mac DeMarco   Full Album Salad Days",
+        "channel": "Zoe",
+        "published": "2022-02-27",
+        "minutes": 31.4,
+        "why": "31.4m against the album's 35m"
+      },
+      {
+        "id": "XMvtnl4H3CM",
+        "title": "mac demarco - salad days, full album (vinyl rip) 2014",
+        "channel": "totto",
+        "published": "2026-03-12",
+        "minutes": 34.7,
+        "why": "a vinyl rip that skips on the title track"
+      },
+      {
+        "id": "TgkoSyC--oM",
+        "title": "(432 HERTZ) Mac Demarco - Salad Days || Full Album@432Hz || High Quality Audio ||",
+        "channel": "432Soul",
+        "published": "2021-06-22",
+        "minutes": 34.9,
+        "why": "a retuned copy (hertz in the title)"
+      },
+      {
+        "id": "G7meuskV1nw",
+        "title": "Salad Days FULL MOVIE Album - Mac DeMarco",
+        "channel": "Asteroid Magnet",
+        "published": "2022-05-31",
+        "minutes": 33.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "7q_1woGBPoU",
+        "title": "Mac DeMarco- Salad Days (Full Album) 2014",
+        "channel": "BasisZebre",
+        "published": "2014-03-01",
+        "minutes": 31.4,
+        "why": "31.4m against the album's 35m"
+      },
+      {
+        "id": "R-nXCvf2-n8",
+        "title": "Mac Demarco - Another One FULL ALBUM",
+        "channel": "Will (Fulamendris)",
+        "published": "2015-07-13",
+        "minutes": 24.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "FjhVSPQrj0U",
+        "title": "Mac DeMarco - Salad Days [ FULL ALBUM ]",
+        "channel": "When It Hits You Feel No Pain",
+        "published": "2017-09-17",
+        "minutes": 31.4,
+        "why": "31.4m against the album's 35m"
+      }
+    ]
+  },
   "Mac Miller::Circles": {
     "searched": "2026-10-20",
     "query": "Mac Miller Circles full album",
@@ -9848,6 +12029,79 @@
       }
     ]
   },
+  "Macintosh Plus::Floral Shoppe": {
+    "searched": "2026-12-11",
+    "query": "Macintosh Plus Floral Shoppe full album",
+    "albumMinutes": 48,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "K0bE4ObhDQA",
+        "title": "macintosh plus - floral shoppe [full album]",
+        "channel": "sk's music",
+        "published": "2023-07-26",
+        "minutes": 38.3,
+        "why": "38.3m against the album's 48m"
+      },
+      {
+        "id": "rR4uEcTbUW8",
+        "title": "Macintosh Plus - Floral Shoppe: Definitive Edition (Full Album)",
+        "channel": "p",
+        "published": "2020-09-09",
+        "minutes": 47.8,
+        "why": "title says \"definitive edition\""
+      },
+      {
+        "id": "k2fF3pW_qZA",
+        "title": "Macintosh Plus   Floral Shoppe  Complete Edition FULL ALBUM Track List & Lyrics",
+        "channel": "🌈🥧 SATELLITE NETWORKS 999",
+        "published": "2025-06-18",
+        "minutes": 63.2,
+        "why": "63.2m against the album's 48m"
+      },
+      {
+        "id": "qkrnOpd-ykY",
+        "title": "MACINTOSH PLUS - Floral Shoppe 'リサフランク420° (Full Album)",
+        "channel": "NIMBUS4000 ニンバス",
+        "published": "2025-11-10",
+        "minutes": 43.1,
+        "why": "43.1m against the album's 48m"
+      },
+      {
+        "id": "k4dU3uO2I3M",
+        "title": "Macintosh Plus- Floral Shoppe/MACプラス- フローラルの専門店 (Complete Version)",
+        "channel": "Vaporwave Reuploader",
+        "published": "2026-06-29",
+        "minutes": 56.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "fAkA9OkHpVY",
+        "title": "The Story of the Internet's Most Iconic Album",
+        "channel": "Pad Chennington",
+        "published": "2026-07-03",
+        "minutes": 42.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "cnG484ggSEQ",
+        "title": "MACINTOSH PLUS - FLORAL SHOPPE 2 (FULL ALBUM)",
+        "channel": "VvporTV",
+        "published": "2015-03-23",
+        "minutes": 20.7,
+        "why": "20.7m against the album's 48m"
+      },
+      {
+        "id": "FMjYVrqpHoQ",
+        "title": "MACINTOSH PLUS - Floral Shoppe *FULL ALBUM* (Includes cassette songs.)",
+        "channel": "MrVermilion",
+        "published": "2017-03-11",
+        "minutes": 50.7,
+        "why": "title says \"cassette songs\""
+      }
+    ]
+  },
   "Madeon::Adventure": {
     "searched": "2026-10-20",
     "query": "Madeon Adventure full album",
@@ -9910,6 +12164,79 @@
         "channel": "Proximity",
         "minutes": 35.4,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "Madeon::Good Faith": {
+    "searched": "2026-12-11",
+    "query": "Madeon Good Faith full album",
+    "albumMinutes": 35,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "n5dq3vZnqDs",
+        "title": "Madeon - GOOD FAITH FOREVER: THE SUPERCUT (FANMADE MOVIE)",
+        "channel": "Mr. Orbit",
+        "published": "2022-12-03",
+        "minutes": 88.6,
+        "why": "title says \"fanmade\""
+      },
+      {
+        "id": "dYKU26Pt_HI",
+        "title": "Madeon - Good Faith [Album Mix]",
+        "channel": "Proximity",
+        "published": "2019-11-15",
+        "minutes": 35.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "cmxhYd30zxU",
+        "title": "Madeon - Live at Red Rocks 2023 (Live Stream)",
+        "channel": "Madeon",
+        "published": "2023-11-10",
+        "minutes": 97,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "N1-I1JQmmSQ",
+        "title": "Madeon - Good Faith | Full Album",
+        "channel": "Infrasub",
+        "published": "2021-03-08",
+        "minutes": 37.1,
+        "why": "an uploader's \"album mix\", with an extended Hypermania"
+      },
+      {
+        "id": "dC_q3w6eee8",
+        "title": "Madeon - Good Faith Remixes (Full Album)",
+        "channel": "WIMO Music",
+        "published": "2023-05-31",
+        "minutes": 40.9,
+        "why": "title says \"remixes\""
+      },
+      {
+        "id": "d_i-2WklPNY",
+        "title": "Madeon Good Faith Live at Concord Music Hall (Full Set)",
+        "channel": "ohmseven",
+        "published": "2019-11-27",
+        "minutes": 69,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "MwX876EuvS0",
+        "title": "Madeon - Good Faith Forever: The Live Album",
+        "channel": "mpfthprblmtq",
+        "published": "2025-11-01",
+        "minutes": 83.2,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "Ap01KI95UBk",
+        "title": "Madeon - Good Faith | Brad Taste Uncut Reaction",
+        "channel": "Brad Taste Uncut Reactions [ARCHIVED]",
+        "published": "2023-05-17",
+        "minutes": 52.6,
+        "why": "title says \"reaction\""
       }
     ]
   },
@@ -10892,6 +13219,87 @@
       }
     ]
   },
+  "Mitski::Be the Cowboy": {
+    "searched": "2026-12-11",
+    "query": "Mitski Be the Cowboy full album",
+    "albumMinutes": 33,
+    "previousId": null,
+    "pick": {
+      "id": "fk0EQNNXFSU",
+      "title": "MITSKI - Be The Cowboy Full Album",
+      "channel": "lem",
+      "published": "2021-12-17",
+      "minutes": 32.7,
+      "official": false,
+      "ratio": 0.99
+    },
+    "rejected": [
+      {
+        "id": "0KH6nm0s3Wo",
+        "title": "Be The Cowboy Full Album (Deluxe Edition)",
+        "channel": "Heat lightning ",
+        "published": "2025-05-23",
+        "minutes": 38.9,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "A-vDdNUkocI",
+        "title": "Mitski - Be the Cowboy (Full Instrumental Album)",
+        "channel": "iamnotmitski",
+        "published": "2025-07-29",
+        "minutes": 32.6,
+        "why": "title says \"instrumental\""
+      },
+      {
+        "id": "rbsj2Q979Tc",
+        "title": "Bury Me At Makeout Creek Full Album - Mitski (Transition)",
+        "channel": "Kevin",
+        "published": "2023-04-08",
+        "minutes": 29.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "-f-kV581AhA",
+        "title": "Mitski- Be the Cowboy Reaction- mid or lit?",
+        "channel": "Rico&Primo",
+        "published": "2024-01-14",
+        "minutes": 44,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "pWg9in9n6kU",
+        "title": "Mitski - Be The Cowboy Tour 2019 Live At Fuji (Full Set)",
+        "channel": "Heat lightning ",
+        "published": "2025-12-14",
+        "minutes": 59.9,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "C3UKBA3_4Hc",
+        "title": "POET REACTS to BE THE COWBOY by MITSKI | Reaction & FIRST Interpretations",
+        "channel": "Sher The Truth",
+        "published": "2021-09-08",
+        "minutes": 55.7,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "eAgjSApHlTk",
+        "title": "MITSKI - Lush [Full Album]",
+        "channel": "yoki ♡",
+        "published": "2026-02-01",
+        "minutes": 25.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "rdwinzzgXUk",
+        "title": "mitski - be the cowboy | full album (sped up + reverb)",
+        "channel": "miyoko",
+        "published": "2022-01-26",
+        "minutes": 27.9,
+        "why": "title says \"reverb\""
+      }
+    ]
+  },
   "Mitski::Bury Me at Makeout Creek": {
     "searched": "2026-10-22",
     "query": "Mitski Bury Me at Makeout Creek full album",
@@ -11653,6 +14061,79 @@
       }
     ]
   },
+  "Noah Kahan::The Great Divide": {
+    "searched": "2026-12-11",
+    "query": "Noah Kahan The Great Divide full album",
+    "albumMinutes": 78,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "brKJkHdxwG4",
+        "title": "noah kahan | the great divide | 1 hour of calm piano ♪",
+        "channel": "Minnz Piano",
+        "published": "2026-05-27",
+        "minutes": 66.9,
+        "why": "title says \"piano\""
+      },
+      {
+        "id": "yjgwlvkCn5o",
+        "title": "THE GREAT DIVIDE by noah kahan toys with my emotions for an hour *Album Reaction & Review*",
+        "channel": "HTHAZE",
+        "published": "2026-07-21",
+        "minutes": 68.5,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "B0XORgJVwMg",
+        "title": "Noah Kahan - The Great Divide Tour - Sandy UT - 8/25/2026 - Full Show - 4K",
+        "channel": "U2INXS",
+        "published": "2026-08-26",
+        "minutes": 145.7,
+        "why": "title says \"tour\""
+      },
+      {
+        "id": "M34D3Ktovfw",
+        "title": "Noah Kahan: Tiny Desk Concert",
+        "channel": "NPR Music",
+        "published": "2026-04-21",
+        "minutes": 23.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "1NJMoanPDuc",
+        "title": "Dad Reacts to Noah Kahan - The Great Divide",
+        "channel": "turning the tables",
+        "published": "2026-04-30",
+        "minutes": 53,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "q5E2M0Kyieo",
+        "title": "the great divide by noah kahan divided my heart...",
+        "channel": "jaxson",
+        "published": "2026-06-30",
+        "minutes": 114.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "0-p9yCtZACs",
+        "title": "Noah Kahan Left Us Gutted & Speechless – The Great Divide (Deluxe Reaction)",
+        "channel": "The Beige Barn",
+        "published": "2026-04-26",
+        "minutes": 232.9,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "_3_uwlgbAXc",
+        "title": "Noah Kahan - 'The Great Divide' left me emotionally floored",
+        "channel": "Jon Denton",
+        "published": "2026-04-24",
+        "minutes": 85.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
   "Noname::Room 25": {
     "searched": "2026-10-20",
     "query": "Noname Room 25 full album",
@@ -12216,6 +14697,79 @@
       }
     ]
   },
+  "Oneohtrix Point Never::R Plus Seven": {
+    "searched": "2026-12-11",
+    "query": "Oneohtrix Point Never R Plus Seven full album",
+    "albumMinutes": 43,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "R7XcAaVumgc",
+        "title": "Oneohtrix Point Never -   R Plus Seven (Full Album)",
+        "channel": "Sebastian Rico",
+        "published": "2018-05-03",
+        "minutes": 44.9,
+        "why": "adds \"Gone\", a bonus track, to the ten songs of the album"
+      },
+      {
+        "id": "gPOPrbygPeg",
+        "title": "Oneohtrix Point Never - R Plus Seven [Album Visualizer]",
+        "channel": "Abrogate Need",
+        "published": "2022-01-01",
+        "minutes": 36.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "_7Rhcvq5owE",
+        "title": "ONEOHTRIX POINT NEVER - R Plus Seven // HOUSEMANCER VISUALS",
+        "channel": "f618",
+        "published": "2014-01-26",
+        "minutes": 38.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "jWXs80yTUik",
+        "title": "ONEOHTRIX POINT NEVER - R Plus Seven [Vinyl Rip]",
+        "channel": "calico calico",
+        "published": "2026-09-06",
+        "minutes": 42.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "cq5jtRc4Fhc",
+        "title": "사운드의 연금술사ㅣ원오트릭스 포인트 네버 [Oneohtrix Point Never]",
+        "channel": "Jelectro Media",
+        "published": "2026-01-06",
+        "minutes": 31.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "l3ozgaxbUWc",
+        "title": "An Incompetent Guide to Oneohtrix Point Never",
+        "channel": "108 Mics",
+        "published": "2022-05-31",
+        "minutes": 26.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "3ZMzLZJu6Qg",
+        "title": "Oneohtrix Point Never - Tranquilizer (Full Album Visualiser)",
+        "channel": "Oneohtrix Point Never",
+        "published": "2025-11-26",
+        "minutes": 59.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "kcCWAqoiSXI",
+        "title": "Oneohtrix Point Never - Again (Full Album)",
+        "channel": "Oneohtrix Point Never",
+        "published": "2023-09-29",
+        "minutes": 56.9,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Oneohtrix Point Never::Returnal": {
     "searched": "2026-10-20",
     "query": "Oneohtrix Point Never Returnal full album",
@@ -12504,6 +15058,79 @@
         "published": "2024-07-09",
         "minutes": 80,
         "why": "title says \"reacts\""
+      }
+    ]
+  },
+  "OutKast::ATLiens": {
+    "searched": "2026-12-11",
+    "query": "OutKast ATLiens full album",
+    "albumMinutes": 56,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "dadkTv79J2Y",
+        "title": "Outkast - ATLiens (FULL ALBUM) [25th Anniversary Mix by DJ Filthy Rich] (Original Samples)",
+        "channel": "djfilthyrich1",
+        "published": "2021-09-13",
+        "minutes": 66.6,
+        "why": "66.6m against the album's 56m"
+      },
+      {
+        "id": "JRCiDNfiKbc",
+        "title": "O̲u̲tkast - ATLiens (Full Album)",
+        "channel": "Irish O'African",
+        "published": "2021-04-25",
+        "minutes": 57.5,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "iosmLb824Gc",
+        "title": "0UTKΛ$T  - ATLiens FULLALBUM",
+        "channel": "ΛÐЯΞNΛŁłNΛ",
+        "published": "2020-10-01",
+        "minutes": 57.5,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "JESPtq5kZ5U",
+        "title": "Outkast - ATLiens FULL ALBUM REACTION!! (first time hearing)",
+        "channel": "Jon Denton",
+        "published": "2020-05-18",
+        "minutes": 25.5,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "Rvq0M30fZ28",
+        "title": "FIRST TIME HEARING Outkast - ATLiens ALBUM REVIEW",
+        "channel": "KingAhmadTV",
+        "published": "2022-04-27",
+        "minutes": 59.8,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "S8ZkVGBRHVU",
+        "title": "Rap Album Update Pt.83: OutKast - ATLiens",
+        "channel": "KRD 1999",
+        "published": "2020-02-23",
+        "minutes": 27.6,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "2T0SQGmGYk4",
+        "title": "Outkast, the Aliens from the South | ATLiens",
+        "channel": "6ixteen Barz",
+        "published": "2019-06-11",
+        "minutes": 45.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "t_32yVYAZOo",
+        "title": "OutKast: ATLiens at 30 — The Album That Changed Southern Hip-Hop",
+        "channel": "Vibe Theory",
+        "published": "2026-09-24",
+        "minutes": 36.4,
+        "why": "not the artist's channel, and the title does not say full album"
       }
     ]
   },
@@ -12798,6 +15425,87 @@
       }
     ]
   },
+  "Phoebe Bridgers::Punisher": {
+    "searched": "2026-12-11",
+    "query": "Phoebe Bridgers Punisher full album",
+    "albumMinutes": 41,
+    "previousId": "ncSf8Nk3aq4",
+    "pick": {
+      "id": "82Eq76ChX5U",
+      "title": "Phoebe Bridgers - Punisher (Full Album)",
+      "channel": "rivertine",
+      "published": "2020-12-22",
+      "minutes": 40.7,
+      "official": false,
+      "ratio": 0.992
+    },
+    "rejected": [
+      {
+        "id": "JJsfyc4wt-M",
+        "title": "Phoebe Bridgers - Lost Weekend (Full Album)",
+        "channel": "diskits",
+        "published": "2026-08-14",
+        "minutes": 52.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "CdWylPhXiOk",
+        "title": "Phoebe Bridgers - Punisher (2020)",
+        "channel": "Garage_Productions",
+        "published": "2023-03-27",
+        "minutes": 41.1,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "FPqxICpo-O0",
+        "title": "Phoebe Bridgers : Punisher | Full Lyrics",
+        "channel": "thelastgreatamericandynasty",
+        "published": "2025-05-07",
+        "minutes": 40.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "7ybvO6602qI",
+        "title": "PUNISHER by PHOEBE BRIDGERS gives me emotional damage",
+        "channel": "HTHAZE",
+        "published": "2022-01-24",
+        "minutes": 43.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "fw9ml2KsFJU",
+        "title": "Stranger in the Alps - Phoebe Bridgers (Full Album)",
+        "channel": "trevon piggs",
+        "published": "2021-03-07",
+        "minutes": 44.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "LDFNp6gOi_c",
+        "title": "Dad Reacts to Phoebe Bridgers - Punisher",
+        "channel": "turning the tables",
+        "published": "2022-01-24",
+        "minutes": 29.5,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "0TugwOLkPmY",
+        "title": "ALBUM REACTION: Punisher - Phoebe Bridgers + Deep Lyrical Analysis (Phoebe breaks our brain)",
+        "channel": "Chats & Reacts",
+        "published": "2022-12-10",
+        "minutes": 103.2,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "fauxnAUc-c4",
+        "title": "Phoebe Bridgers - Outside Lands full set 2022",
+        "channel": "Ryuze",
+        "published": "2022-08-08",
+        "minutes": 70.2,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Phoebe Bridgers::Stranger in the Alps": {
     "searched": "2026-10-30",
     "query": "Phoebe Bridgers Stranger in the Alps full album",
@@ -13022,6 +15730,87 @@
         "channel": "Trash Theory",
         "minutes": 29.1,
         "why": "age-restricted, which will not play embedded"
+      }
+    ]
+  },
+  "Porter Robinson::Nurture": {
+    "searched": "2026-12-11",
+    "query": "Porter Robinson Nurture full album",
+    "albumMinutes": 59,
+    "previousId": null,
+    "pick": {
+      "id": "HdZwNEU_7hQ",
+      "title": "PORTER ROBINSON - NURTURE (FULL ALBUM) [TRACKLIST IN THE DESCRIPTION]",
+      "channel": "Amaders Music",
+      "published": "2021-04-23",
+      "minutes": 58.3,
+      "official": false,
+      "ratio": 0.988
+    },
+    "rejected": [
+      {
+        "id": "2Gm5Gs8x73Q",
+        "title": "Porter Robinson - Nurture (Album) 2021",
+        "channel": "dale pala chiche ",
+        "published": "2025-11-28",
+        "minutes": 59.3,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "THjekE5p2aw",
+        "title": "PORTER ROBINSON NURTURE LIVE @ SECRET SKY 2021",
+        "channel": "Porter Robinson",
+        "published": "2021-04-25",
+        "minutes": 68,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "8etFhVQ_FOk",
+        "title": "\"LOOK AT THE SKY I'M STILL HERE\"  ~ Producer Listens to Porter Robinson's Nurture (FULL ALBUM)",
+        "channel": "Max Anthony",
+        "published": "2026-05-16",
+        "minutes": 97.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "YNyqUqhzMX4",
+        "title": "this album made us cry",
+        "channel": "turning the tables",
+        "published": "2025-10-09",
+        "minutes": 45.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "_2w6kI8JskQ",
+        "title": "Nurture (Full Album) by Porter Robinson (5.77 star) on Osu!lazer",
+        "channel": "Iceikron",
+        "published": "2024-10-13",
+        "minutes": 59.1,
+        "why": "title says \"osu\""
+      },
+      {
+        "id": "vAQ3ojZt2rk",
+        "title": "당신의 인생을 바꿀지도 모르는 앨범 / Porter Robinson - Nurture [앨범 가사 해석]",
+        "channel": "최씨의 얼터너티브 세상",
+        "published": "2025-02-10",
+        "minutes": 59,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "iuBdQf345Qo",
+        "title": "Porter Robinson - Nurture (Album Mix)",
+        "channel": "Wandering Music",
+        "published": "2021-04-23",
+        "minutes": 57.3,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "M0EHzH4L5wY",
+        "title": "Porter Robinson - Nurture Full Album (slowed + reverb)",
+        "channel": "de_lion",
+        "published": "2021-05-04",
+        "minutes": 62.9,
+        "why": "title says \"slowed\""
       }
     ]
   },
@@ -13309,6 +16098,233 @@
       }
     ]
   },
+  "Prince::Purple Rain": {
+    "searched": "2026-12-11",
+    "query": "Prince Purple Rain full album",
+    "albumMinutes": 44,
+    "previousId": "TvnYmWpD_T8",
+    "pick": {
+      "id": "81jraQDTJJk",
+      "title": "Prince - Purple Rain (2015 Paisley Park Remaster) [Full Album]",
+      "channel": "Prince",
+      "published": "2020-06-25",
+      "minutes": 43.8,
+      "official": true,
+      "ratio": 0.996
+    },
+    "rejected": [
+      {
+        "id": "4BQx0p1nVzg",
+        "title": "Prince - 1999 (Remastered) [Full Album]",
+        "channel": "Prince",
+        "published": "2019-11-29",
+        "minutes": 70.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "tTwyVNnfjzU",
+        "title": "Prince - 4EVER | Prince - Greatest Hits [Full Album]",
+        "channel": "Prince",
+        "published": "2020-06-12",
+        "minutes": 155.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "DfTkjbkrMy0",
+        "title": "I wasn't allowed to listen to Prince growing up, so I'm listening now.",
+        "channel": "Walterooski",
+        "published": "2025-02-23",
+        "minutes": 80.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "C-OZyrJ6Vsw",
+        "title": "Future - Purple Reign (Full Mixtape)",
+        "channel": "New Music Friday",
+        "published": "2016-01-17",
+        "minutes": 38.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "1nmt3tVmTLs",
+        "title": "Purple Rain (Extended Version) - Prince",
+        "channel": "Versao Estendida",
+        "published": "2019-08-11",
+        "minutes": 20.6,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "uP-qGl3OSXU",
+        "title": "Prince Purple Rain Full Album",
+        "channel": "Vintage Vinyl Live From Dennis House",
+        "published": "2016-05-08",
+        "minutes": 28.2,
+        "why": "28.2m against the album's 44m"
+      },
+      {
+        "id": "344YP-esDoA",
+        "title": "Prince - Around the World in a Day (Full Album)",
+        "channel": "Warner Records Vault",
+        "published": "2025-07-28",
+        "minutes": 41.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "jAJnNv74oq0",
+        "title": "Prince Greatest Hits Playlist Full Album - Best Songs Of Prince Collection",
+        "channel": "Replay Music",
+        "published": "2022-07-27",
+        "minutes": 90,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Pulp::Different Class": {
+    "searched": "2026-12-11",
+    "query": "Pulp Different Class full album",
+    "albumMinutes": 52,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "dO-Ok4RgGVs",
+        "title": "Pulp- Different Class (Side One)",
+        "channel": "Dan Pollock & The Pretensions Music  ",
+        "published": "2025-01-17",
+        "minutes": 23.3,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "rnFxUqC4rZc",
+        "title": "P̲u̲l̲p̲ | D̲i̲f̲f̲e̲r̲e̲n̲t̲ C̲l̲a̲s̲s̲",
+        "channel": "M̲A̲9'S",
+        "published": "2022-11-28",
+        "minutes": 52.1,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "FWkSd2wbzDQ",
+        "title": "Pulp Greatest Hits Full Album 2022 | Pulp Collection New songs🏕️Best Of Pulp all Time",
+        "channel": "Rock Music",
+        "published": "2022-07-31",
+        "minutes": 74.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "7L2v0RXH4E4",
+        "title": "52/1995 Music - Pulp - Different Class",
+        "channel": "52 Slash",
+        "published": "2025-04-16",
+        "minutes": 77.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "FpC97sbBlRI",
+        "title": "01 Different Class by Pulp",
+        "channel": "ann.escarmchair",
+        "published": "2024-07-01",
+        "minutes": 43.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "9DfqYyx-gkQ",
+        "title": "Pulp Reaction - Different Class Full Album Reaction! First Time Hearing!",
+        "channel": "Reactions To The Classics",
+        "published": "2022-01-10",
+        "minutes": 29.6,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "DP-o0SiERxI",
+        "title": "Pulp | Different Class | CafeConcerto | Disco | Sound&Vision",
+        "channel": "Sound & Vision",
+        "published": "2018-06-30",
+        "minutes": 34.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "M_-Ui2jZUiM",
+        "title": "ALBUM REACTION: Pulp — Different Class",
+        "channel": "Alex Haitz",
+        "published": "2019-06-07",
+        "minutes": 45.3,
+        "why": "title says \"reaction\""
+      }
+    ]
+  },
+  "Purity Ring::Another Eternity": {
+    "searched": "2026-12-11",
+    "query": "Purity Ring Another Eternity full album",
+    "albumMinutes": 35,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "uAamPHPkiLU",
+        "title": "Purity Ring [Full Set, Live at The Observatory, Santa Ana, CA, 2016.04.13]",
+        "channel": "Sparkwolf",
+        "published": "2016-04-15",
+        "minutes": 64.2,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "vduG5yqCtY4",
+        "title": "Purity Ring: Another Eternity [Discussion]",
+        "channel": "Vyratik",
+        "published": "2015-04-03",
+        "minutes": 24.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "vD1N-S3bblM",
+        "title": "P u r i t y R i n g Greatest Hits ~ Top 100 Artists To Listen in 2022 & 2023",
+        "channel": "Pop Collection",
+        "published": "2023-03-24",
+        "minutes": 31.3,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "NrfiaMDiTO8",
+        "title": "Purity Ring - Full Live Show (Remastered) | Globe Iron, Cleveland OH - Place of My Own Tour 10.26.25",
+        "channel": "OV Media Lab",
+        "published": "2026-07-11",
+        "minutes": 73,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "SrK0YLjBWTs",
+        "title": "Comaduster - Hollow Worlds (Full Album Continuous Mix)",
+        "channel": "Cador",
+        "published": "2017-03-23",
+        "minutes": 60.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "mJs7-OQh3Uw",
+        "title": "Purity Ring - Part 2",
+        "channel": "J",
+        "published": "2015-07-21",
+        "minutes": 27.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "ZR5XeDOH2o8",
+        "title": "That's Legit 11: Our Top 10 Albums of 2015 (with Jackson McGraw)",
+        "channel": "Emil Woerner",
+        "published": "2016-02-04",
+        "minutes": 63.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "BZKemv0nUxM",
+        "title": "Chaos Ascending - Chaos Ascending (Full EP 2012)",
+        "channel": "The Slamming Nazgul",
+        "published": "2015-09-23",
+        "minutes": 26.4,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Quasimoto::The Unseen": {
     "searched": "2026-10-30",
     "query": "Quasimoto The Unseen full album",
@@ -13451,6 +16467,152 @@
         "title": "Short Hate Temper - Fast Food - 1993 (Full Album)",
         "channel": "El Paso & Las Cruces Music Archive",
         "minutes": 29.5,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Radiohead::Kid A": {
+    "searched": "2026-12-11",
+    "query": "Radiohead Kid A full album",
+    "albumMinutes": 50,
+    "previousId": "MXNbfU0Ww_E",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "xsKBxb4tWcY",
+        "title": "Radiohead - The ULTIMATE KID A MNESIA Extended Album",
+        "channel": "engineerisdead1",
+        "published": "2024-10-08",
+        "minutes": 220.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "OtQak43f5Wc",
+        "title": "Radiohead - KID A MNESIA | The Full Exhibition",
+        "channel": "Kein Hein",
+        "published": "2025-05-01",
+        "minutes": 80.2,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "XIe_7heDfX4",
+        "title": "Radiohead - Kid A: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-04-23",
+        "minutes": 46.5,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "hJdgQG1Mze8",
+        "title": "Kid A - The Reinvention of Radiohead",
+        "channel": "GizmoCh",
+        "published": "2020-10-02",
+        "minutes": 43.3,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "fDNe4aXnLx4",
+        "title": "Radiohead - Kid A (Remix Album)",
+        "channel": "Sonic More Music",
+        "published": "2020-08-25",
+        "minutes": 45.9,
+        "why": "title says \"remix\""
+      },
+      {
+        "id": "QzehvHyYpR4",
+        "title": "Listening to KID A For the First Time (depression)",
+        "channel": "ChompTooReal",
+        "published": "2025-10-21",
+        "minutes": 84.2,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "H9YtElaxLos",
+        "title": "YOU'RE GONNA HATE THIS ALBUM!!! | Radiohead - Kid A (Full Album) | Reaction/Review",
+        "channel": "yourfavoritedxrkskin",
+        "published": "2026-01-13",
+        "minutes": 53,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "YFoeaD5kPqY",
+        "title": "A YN reacts to KID A for the first time! - Radiohead (full album) LEGENDARY UNC CRASHOUT",
+        "channel": "SpillasBurner",
+        "published": "2025-04-12",
+        "minutes": 60.3,
+        "why": "title says \"reacts\""
+      }
+    ]
+  },
+  "Radiohead::The Bends": {
+    "searched": "2026-12-11",
+    "query": "Radiohead The Bends full album",
+    "albumMinutes": 49,
+    "previousId": "K8z8hLvjb_U",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "W_lgYMHhe6M",
+        "title": "Radiohead - The Bends (1995) [ FULL ALBUM LIVE ]",
+        "channel": "Best Alternative Lives",
+        "published": "2021-07-02",
+        "minutes": 50.7,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "shtkxcJwctI",
+        "title": "Radiohead - The Bends: Full Album Live",
+        "channel": "The Rock Epoch",
+        "published": "2025-04-16",
+        "minutes": 48.3,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "gfv9q5BzQjU",
+        "title": "Radiohead - OK Computer + The Bends - Live NYC 1997 (Full HQ Video)",
+        "channel": "rock junior",
+        "published": "2018-05-09",
+        "minutes": 104.7,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "x6uynpbx5KY",
+        "title": "Radiohead - \"The Bends\" One Take Performance (band cover)",
+        "channel": "PUM ROCK",
+        "published": "2025-08-04",
+        "minutes": 50.2,
+        "why": "title says \"cover\""
+      },
+      {
+        "id": "1sfPIqIflhA",
+        "title": "Listening to RADIOHEAD For the First Time (the bends)",
+        "channel": "Metri",
+        "published": "2025-03-07",
+        "minutes": 55.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "4VNCSU4tGD0",
+        "title": "Radiohead - The Bends (FULL ALBUM) [Live]",
+        "channel": "Cade Pace",
+        "published": "2018-06-12",
+        "minutes": 49.8,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "7VBl29wkCX4",
+        "title": "Radiohead - Full Concert [HD] | Live at Pinkpop 1996",
+        "channel": "Pinkpop Archive",
+        "published": "2025-06-16",
+        "minutes": 55.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "w0Co-ZefZPk",
+        "title": "The best of Radiohead",
+        "channel": "kleyt",
+        "published": "2024-12-27",
+        "minutes": 43.7,
         "why": "title does not name the album"
       }
     ]
@@ -14112,6 +17274,63 @@
         "channel": "spiderbite76",
         "minutes": 110.7,
         "why": "title does not name the album"
+      }
+    ]
+  },
+  "Slint::Spiderland": {
+    "searched": "2026-12-11",
+    "query": "Slint Spiderland full album",
+    "albumMinutes": 40,
+    "previousId": null,
+    "pick": {
+      "id": "FAApF-FDkoY",
+      "title": "Slint - Spiderland (Full Album)",
+      "channel": "musicisprettyneat",
+      "published": "2012-01-27",
+      "minutes": 39.7,
+      "official": false,
+      "ratio": 0.992
+    },
+    "rejected": [
+      {
+        "id": "NxQrYSA7Mrs",
+        "title": "Slint - Spiderland @ Dinosaur World 1994 in Berwyn Heights, MD (March 7th, 2026)",
+        "channel": "Rainor",
+        "published": "2026-03-30",
+        "minutes": 41.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "GsRpS6XGiOs",
+        "title": "Breadcrumb Trail [FULL DOCUMENTARY] (2014)",
+        "channel": "Killer Potato",
+        "published": "2017-09-18",
+        "minutes": 93.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "igq7M54xRVw",
+        "title": "Slint - Tweez (FULL ALBUM)",
+        "channel": "DoodleNoodle26",
+        "published": "2016-12-10",
+        "minutes": 29.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "jfsT8kIaLsE",
+        "title": "Slint - Spiderland Album Reaction",
+        "channel": "Walterooski",
+        "published": "2025-03-15",
+        "minutes": 55.4,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "bWwNmVcKpGg",
+        "title": "Slint - Spiderland [2014 Remaster]",
+        "channel": "Anders Pecore",
+        "published": "2014-12-19",
+        "minutes": 39.7,
+        "why": "not the artist's channel, and the title does not say full album"
       }
     ]
   },
@@ -16039,6 +19258,168 @@
       }
     ]
   },
+  "The Avalanches::Since I Left You": {
+    "searched": "2026-12-11",
+    "query": "The Avalanches Since I Left You full album",
+    "albumMinutes": 62,
+    "previousId": "wpqm-05R2Jk",
+    "pick": {
+      "id": "bvB_QALo-OY",
+      "title": "The Avalanches - Since I Left You (Full Album, 2000)",
+      "channel": "avalancherock",
+      "published": "2026-04-12",
+      "minutes": 61.7,
+      "official": false,
+      "ratio": 0.995
+    },
+    "rejected": [
+      {
+        "id": "i9NVaXeVMgs",
+        "title": "Project Since I Left You (Full Album)",
+        "channel": "Nickster",
+        "published": "2026-08-21",
+        "minutes": 65.5,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "9dXhawdbH94",
+        "title": "The Avalanches - Since I Left You [FULL ALBUM]",
+        "channel": "Kipness79",
+        "published": "2026-01-05",
+        "minutes": 61.8,
+        "why": "a manually edited version"
+      },
+      {
+        "id": "tZ1wGbrmrX4",
+        "title": "since i left you (album) by the avalanches ((continuous mix with transitions))",
+        "channel": "tappy323",
+        "published": "2026-04-18",
+        "minutes": 66.5,
+        "why": "title says \"transitions\""
+      },
+      {
+        "id": "412gNc7L5Fo",
+        "title": "I recreated the entirety of Since I Left You (Album)",
+        "channel": "CYan DiNo Mashups",
+        "published": "2024-12-06",
+        "minutes": 66.7,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "rezP_cogvbM",
+        "title": "The Avalanches - Since I left you! [FULL ALBUM] (Rare, alternate ￼Zomba￼ version)",
+        "channel": "317 is here won",
+        "published": "2025-08-19",
+        "minutes": 66.6,
+        "why": "title says \"alternate\""
+      },
+      {
+        "id": "X7i8bIhJY8c",
+        "title": "The Avalanches - Gimix (2000)",
+        "channel": "Thriftin’ For Beats",
+        "published": "2025-02-08",
+        "minutes": 46,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "IBjuX1Gs5hU",
+        "title": "The Avalanches - Since I Left You (1hr)",
+        "channel": "tonchang0831",
+        "published": "2017-09-02",
+        "minutes": 63,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "9cHgDGzChtg",
+        "title": "History Teacher vs The Avalanches - 'Since I Left You' | Reaction & Discussion",
+        "channel": "Ear Candy",
+        "published": "2026-02-04",
+        "minutes": 44.6,
+        "why": "title says \"reaction\""
+      }
+    ]
+  },
+  "The Beach Boys::Pet Sounds": {
+    "searched": "2026-12-11",
+    "query": "The Beach Boys Pet Sounds full album",
+    "albumMinutes": 35,
+    "previousId": "EeN_NytxKEc",
+    "pick": {
+      "id": "eacses-JhsM",
+      "title": "The Beach Boys - 'Pet Sounds' Zoetrope Vinyl Visualizer",
+      "channel": "The Beach Boys",
+      "published": "2026-06-18",
+      "minutes": 36.8,
+      "official": true,
+      "ratio": 1.052
+    },
+    "rejected": [
+      {
+        "id": "f9keMETFIbk",
+        "title": "T̲h̲e̲ B̲each B̲oys - P̲et̲ S̲ounds [Full Album] (1966)",
+        "channel": "TheBeatlesLyrics",
+        "published": "2022-12-13",
+        "minutes": 36.6,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "f-Pl4emTq8Y",
+        "title": "Pet Sounds Full Album × San Diego Zoo Animals | The Beach Boys 60th Anniversary",
+        "channel": "The Beach Boys",
+        "published": "2026-05-15",
+        "minutes": 35.9,
+        "why": "an edition with the San Diego Zoo's animals"
+      },
+      {
+        "id": "hg5oIfjmxXc",
+        "title": "HOW DID THEY PULL THIS OFF!? First Time Reaction to The Beach Boys - Pet Sounds | FULL ALBUM",
+        "channel": "StaceyRPG ",
+        "published": "2026-07-21",
+        "minutes": 52,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "1aBBZPYeSj4",
+        "title": "First Time Hearing 'Beach Boys- Pet Shop Sounds Full Album Listen' Music Reaction🎵🎧🎸",
+        "channel": "Amber Reacts",
+        "published": "2026-03-08",
+        "minutes": 41.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "QatLzPzKMSU",
+        "title": "Sageistyping Reacts and Ranks EVERY song on Pet Sounds - The Beach Boys (First time listening)",
+        "channel": "Sage is Typing...",
+        "published": "2026-05-28",
+        "minutes": 63,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "cEPZp-uyX5A",
+        "title": "The Making of Pet Sounds | Beach Boys Documentary Film",
+        "channel": "Beatles Bible",
+        "published": "2025-06-21",
+        "minutes": 82.7,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "x1kb1MWVDQI",
+        "title": "Pet Sounds Live in London (2003)",
+        "channel": "Brian Orifice",
+        "published": "2019-01-29",
+        "minutes": 56.6,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "ePljCAVXm0M",
+        "title": "Gen-Z Music Producer AMAZED listening to The Beach Boys: Pet Sounds",
+        "channel": "Isaac Brown",
+        "published": "2025-04-26",
+        "minutes": 44.4,
+        "why": "not the artist's channel, and the title does not say full album"
+      }
+    ]
+  },
   "The Beatles::Abbey Road": {
     "searched": "2026-10-20",
     "query": "The Beatles Abbey Road full album",
@@ -16108,6 +19489,87 @@
         "channel": "Michael J. Flesher",
         "minutes": 53.1,
         "why": "53.1m against the album's 47m"
+      }
+    ]
+  },
+  "The Caretaker::An Empty Bliss Beyond This World": {
+    "searched": "2026-12-11",
+    "query": "The Caretaker An Empty Bliss Beyond This World full album",
+    "albumMinutes": 45,
+    "previousId": null,
+    "pick": {
+      "id": "8RVUj3fZ7Uo",
+      "title": "The Caretaker - An empty bliss beyond this World - full album (2011)",
+      "channel": "Psychedelic Angel",
+      "published": "2021-05-14",
+      "minutes": 45.5,
+      "official": false,
+      "ratio": 1.011
+    },
+    "rejected": [
+      {
+        "id": "LL998ajnjN4",
+        "title": "The Caretaker's An Empty Bliss Beyond This World",
+        "channel": "alteredzones",
+        "published": "2011-11-24",
+        "minutes": 52.5,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "KMSiOY-XIRk",
+        "title": "[OLD] The Caretaker - \"An Empty Bliss Beyond This World\" Full Album (Visual Edition)",
+        "channel": "Pvz606",
+        "published": "2023-10-16",
+        "minutes": 52.5,
+        "why": "52.5m against the album's 45m"
+      },
+      {
+        "id": "zsK55e602vk",
+        "title": "The Kirbtaker - An empty bliss beyond this Forgotten Land (FULL ALBUM)",
+        "channel": "SiIvaGunner",
+        "published": "2025-05-19",
+        "minutes": 65.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "g6wgnFGo9WM",
+        "title": "The Caretaker - Everywhere at the End of an Empty Bliss (2024) [FULL ALBUM]",
+        "channel": "Amberite Archive",
+        "published": "2025-04-21",
+        "minutes": 43,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Bb695onUf40",
+        "title": "The Caretaker - An empty bliss beyond this World (LP Rip)",
+        "channel": "Chip's Potaetos Studios",
+        "published": "2026-05-20",
+        "minutes": 45.5,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "_Af4bO7uwp0",
+        "title": "The Caretaker - Everywhere at the end of time (stage one) - full album (2016)",
+        "channel": "Psychedelic Angel",
+        "published": "2021-01-27",
+        "minutes": 41.4,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "vi2YB4lo4Xo",
+        "title": "CM3 - The Caretaker and Kazumoto Endo: While You Were an Empty Bliss (FULL ALBUM 2019)",
+        "channel": "Matias Reyes",
+        "published": "2019-09-24",
+        "minutes": 52.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "G5YpzY8f_iE",
+        "title": "The Caretaker  - An Empty Bliss Beyond This World (Full Album - Vinyl Stream -16%)",
+        "channel": "Vertigo Curation",
+        "published": "2023-10-22",
+        "minutes": 54,
+        "why": "54.0m against the album's 45m"
       }
     ]
   },
@@ -16189,6 +19651,79 @@
         "published": "2023-05-24",
         "minutes": 32.3,
         "why": "32.3m against the album's 41m"
+      }
+    ]
+  },
+  "The Clash::London Calling": {
+    "searched": "2026-12-11",
+    "query": "The Clash London Calling full album",
+    "albumMinutes": 65,
+    "previousId": "LC2WpBcdM_A",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "FJOSVQs8uM8",
+        "title": "T͟H͟E͟ ͟C͟L͟A͟S͟H͟ ͟-͟ ͟L͟o͟n͟d͟o͟n͟ ͟C͟a͟l͟l͟i͟n͟g͟ (1979) Full Album ⚡",
+        "channel": "🎸 ROCK ALBUMS UNLEASHED 🔥",
+        "published": "2024-05-14",
+        "minutes": 65.2,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "T--wP6UKI6Q",
+        "title": "The Clash: London Calling | Music Documentary | Don Letts | John Robb | Pat Gilbert",
+        "channel": "THE STREAM - Movies and More",
+        "published": "2022-12-15",
+        "minutes": 69.3,
+        "why": "title says \"documentary\""
+      },
+      {
+        "id": "JxALex5JKNk",
+        "title": "Listening to London Calling by The Clash for the First Time",
+        "channel": "Ethan",
+        "published": "2026-01-31",
+        "minutes": 138.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "c2p0oHwV6GI",
+        "title": "I was bored so I listened to London Calling by The Clash for the FIRST TIME! - Full Album Reaction",
+        "channel": "Kwesi is Bored",
+        "published": "2026-05-21",
+        "minutes": 106.1,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "TIEaiPDo-Hk",
+        "title": "The Clash - London Calling | \"WAIT! THIS IS THE CLASH?!\" | 1979 ALBUM REACTION REVIEW",
+        "channel": "First Listen",
+        "published": "2026-11-03",
+        "minutes": 97.5,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "LULHheewtIY",
+        "title": "[Full Album] T̲he C̲lash - L̲ondon Ca̲lling",
+        "channel": "RockDuk 락덬",
+        "published": "2022-01-02",
+        "minutes": 65.8,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "w8dXHe_FS3I",
+        "title": "The̲ Cla̲sh   London Calling Full Album",
+        "channel": "Joe Momma",
+        "published": "2022-02-10",
+        "minutes": 65.1,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "hHwsPzWFYwQ",
+        "title": "The Clash: London Calling | Full Punk Rock Music Documentary Movie | Joe Strummer | Mick Jones",
+        "channel": "Inside The Music",
+        "published": "2024-08-31",
+        "minutes": 70,
+        "why": "title says \"documentary\""
       }
     ]
   },
@@ -16468,6 +20003,79 @@
       }
     ]
   },
+  "The Microphones::The Glow Pt. 2": {
+    "searched": "2026-12-11",
+    "query": "The Microphones The Glow Pt. 2 full album",
+    "albumMinutes": 66,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "nqBizoDJ1Go",
+        "title": "The Microphones - The Glow Pt. 2 [Full Album, HQ]",
+        "channel": "PianoMan4never",
+        "published": "2025-10-30",
+        "minutes": 66.2,
+        "why": "the uploader smoothed the transitions between songs"
+      },
+      {
+        "id": "9Sgq8l1m9W0",
+        "title": "The Microphones - The Glow Pt. 2",
+        "channel": "Noah",
+        "published": "2015-02-28",
+        "minutes": 66.3,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "hfHWgzkRtUs",
+        "title": "The Microphones - The Glow Pt. 2 ALBUM REVIEW",
+        "channel": "theneedledrop",
+        "published": "2016-06-17",
+        "minutes": 22.3,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "QiBaYCYFzjQ",
+        "title": "Mount Eerie - The Glow, Pt.2 25th Anniversary One-Off Show 9/11/26 Seattle, WA (Full Show)",
+        "channel": "brioche2",
+        "published": "2026-09-12",
+        "minutes": 93.7,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "-5JHPezn0Kk",
+        "title": "The Microphones - The Glow Pt. 2 Album Reaction",
+        "channel": "Walterooski",
+        "published": "2026-11-01",
+        "minutes": 130.6,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "AOwURrHX3r4",
+        "title": "The Microphones - The Glow Pt. 2 (live version) [bootleg album]",
+        "channel": "byte",
+        "published": "2024-12-09",
+        "minutes": 50.9,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "lRG--BzYLAY",
+        "title": "The Microphones - The Glow Pt. 2 (Full Album Remix/Remaster)",
+        "channel": "Waterchugger",
+        "published": "2026-05-09",
+        "minutes": 67.8,
+        "why": "title says \"remix\""
+      },
+      {
+        "id": "yVaIPvW2OVg",
+        "title": "The Glow pt. Version - The Microphones (Unofficial Album)",
+        "channel": "Audalyst",
+        "published": "2018-03-10",
+        "minutes": 43.9,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "The Notorious B.I.G.::Ready to Die": {
     "searched": "2026-10-22",
     "query": "The Notorious B.I.G. Ready to Die full album",
@@ -16601,6 +20209,144 @@
         "title": "The Pharcyde - Bizarre Ride II The Pharcyde - Full Album Review",
         "channel": "Holden Stephan Roy",
         "minutes": 107,
+        "why": "title says \"review\""
+      }
+    ]
+  },
+  "The Smile::Wall of Eyes": {
+    "searched": "2026-12-11",
+    "query": "The Smile Wall of Eyes full album",
+    "albumMinutes": 45,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "0q-e5WKfXHE",
+        "title": "𝓣̷𝓱̶𝓮̶ ̴𝓢̷𝓶̴𝓲̷𝓵̷𝓮̴ ̷-̸ ̶𝓦̶𝓪̶𝓵̸𝓵̶ ̸𝓸̵𝓯̸ ̵𝓔̸𝔂̶𝓮̷𝓼̴ ̵[̸𝓕̷𝓾̵𝓵̶𝓵̷ ̶𝓐̴𝓵̶𝓫̴𝓾̵𝓶̴ ̴𝓗̶𝓠̶]̸",
+        "channel": "SalvaMuñox",
+        "published": "2024-01-28",
+        "minutes": 45.3,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "33352D-7hhI",
+        "title": "The Smile - Wall of Eyes Album Reaction",
+        "channel": "Walterooski",
+        "published": "2026-09-14",
+        "minutes": 74.1,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "guL2fS1nddk",
+        "title": "Deftones - Diamond Eyes (Deluxe) (Full Album)",
+        "channel": "Warner Records Vault",
+        "published": "2026-01-26",
+        "minutes": 49.1,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "6nc8I1lZ4Us",
+        "title": "The Smile - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2023-01-13",
+        "minutes": 25.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "tOskpZejlZo",
+        "title": "The Smile - Wall of Eyes Live Album Recreation Project (audio only)",
+        "channel": "Daydreaming",
+        "published": "2024-03-17",
+        "minutes": 43.3,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "Nya4O_-7lTM",
+        "title": "ANOTHER MASTERPIECE? WALL OF EYES \"THE SMILE\" Full Album Reaction/Review",
+        "channel": "CavemanJackReacts",
+        "published": "2024-05-05",
+        "minutes": 38.4,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "zDNjBb3BNPc",
+        "title": "The Smile 'Wall of Eyes' FULL ALBUM \"Wall of Eyes\" \"Teleharmonic\" \"Read the Room\"  (reaction ep 865)",
+        "channel": "Dean Wolfe [Prog dog] ",
+        "published": "2024-02-04",
+        "minutes": 21.3,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "MhnAINDv06U",
+        "title": "The Smile - Wall of Eyes REACTION/REVIEW",
+        "channel": "Smags",
+        "published": "2024-01-31",
+        "minutes": 21.4,
+        "why": "title says \"review\""
+      }
+    ]
+  },
+  "The Smiths::The Queen Is Dead": {
+    "searched": "2026-12-11",
+    "query": "The Smiths The Queen Is Dead full album",
+    "albumMinutes": 37,
+    "previousId": "Fs5j3NgEDxs",
+    "pick": {
+      "id": "bLNacxZ00qU",
+      "title": "The Queen Is Dead - The Smiths [Full Album]",
+      "channel": "CHANNEL75",
+      "published": "2022-01-18",
+      "minutes": 37,
+      "official": false,
+      "ratio": 1
+    },
+    "rejected": [
+      {
+        "id": "VDru3gQWaOI",
+        "title": "The Smiths - Louder Than Bombs [Full Album]",
+        "channel": "Full Spin",
+        "published": "2025-06-16",
+        "minutes": 71.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "CI_xZVmMHNY",
+        "title": "The Smiths ‎– Complete A Side [ The Queen Is Dead LP ]",
+        "channel": "Vinyls ́s Pleasure",
+        "published": "2018-10-24",
+        "minutes": 21,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "snzzjKCEAQg",
+        "title": "A YN reacts to The Smiths for the first time! - The Queen is Dead (full album)",
+        "channel": "SpillasBurner",
+        "published": "2025-04-15",
+        "minutes": 47.6,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "FlU2koDkBTQ",
+        "title": "The Smiths - The Queen Is Dead has changed my life",
+        "channel": "Jon Denton",
+        "published": "2026-07-08",
+        "minutes": 55.9,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "caH1Ira-XX4",
+        "title": "The Smiths - The Queen Is Dead Tour Widescreen Anthology 1986",
+        "channel": "Soundsville International",
+        "published": "2024-03-02",
+        "minutes": 89.6,
+        "why": "title says \"tour\""
+      },
+      {
+        "id": "ZGJ12xVit4Q",
+        "title": "GENERATIONAL RUN!!! | The Smiths - The Queen is Dead (Full Album) | Reaction/Review",
+        "channel": "yourfavoritedxrkskin",
+        "published": "2026-06-17",
+        "minutes": 38.8,
         "why": "title says \"review\""
       }
     ]
@@ -16819,6 +20565,79 @@
         "channel": "Shelby's Shuffle Mode",
         "minutes": 28.4,
         "why": "title says \"review\""
+      }
+    ]
+  },
+  "The Velvet Underground::The Velvet Underground & Nico": {
+    "searched": "2026-12-11",
+    "query": "The Velvet Underground The Velvet Underground & Nico full album",
+    "albumMinutes": 48,
+    "previousId": "ZudHYTya-dQ",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "-3kn451rj6Y",
+        "title": "The V̲e̲lvet Unde̲rgro̲und & N̲ico (Full Album 1967)",
+        "channel": "MUSIC OFFICAL no2",
+        "published": "2024-04-10",
+        "minutes": 50,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
+      },
+      {
+        "id": "k9YjMmJPz4Y",
+        "title": "Gen Z Reacts To The Velvet Underground & Nico | ALBUM REACTION | FIRST LISTEN!!!",
+        "channel": "First Listen",
+        "published": "2026-03-22",
+        "minutes": 84.4,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "WNGIQfaHPQk",
+        "title": "The Velvet Underground and Nico ｜Vinyl Monday",
+        "channel": "Abigail Devoe",
+        "published": "2025-12-22",
+        "minutes": 58.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "ZjPkr8UJN2Y",
+        "title": "The Story of an Underground Classic: The Velvet Underground & Nico",
+        "channel": "Joe Nose",
+        "published": "2024-03-06",
+        "minutes": 94.8,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "mENrL4dPOGw",
+        "title": "The Velvet Underground – Loft Tapes Lost Underground Album Tribute 1967  NYC Art Rock Sessions",
+        "channel": "Lost Tapes Archives – Official Channel",
+        "published": "2026-01-12",
+        "minutes": 31,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "HcsXnxTL2TY",
+        "title": "The best of  The Velvet Underground full album 2024 ~ Top Artists To Listen 2024",
+        "channel": "Meditation Music",
+        "published": "2024-08-16",
+        "minutes": 27.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "WiTrHgbs9gw",
+        "title": "The Velvet Underground - Compilation 1974 (Full Vinyl Album) (Analogue Goodies)",
+        "channel": "𝕸𝖊𝖗𝖈𝖚𝖗𝖎𝖚𝖘 𝕳𝖎𝖇𝖊𝖗𝖓𝖎𝖈𝖚𝖘",
+        "published": "2026-10-03",
+        "minutes": 51.7,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "rrxw-imxYBQ",
+        "title": "The V̲e̲lvet Unde̲rgro̲und & N̲ico Full Album HQ (Remastered 2024)",
+        "channel": "Eduardo Alberton",
+        "published": "2024-08-31",
+        "minutes": 50,
+        "why": "disguised with combining marks, as uploads dodging takedowns are"
       }
     ]
   },
@@ -17460,6 +21279,79 @@
       }
     ]
   },
+  "Tycho::Awake": {
+    "searched": "2026-12-11",
+    "query": "Tycho Awake full album",
+    "albumMinutes": 37,
+    "previousId": null,
+    "pick": {
+      "id": "UpgiPOG0RgA",
+      "title": "Tycho - Awake [Full Album]",
+      "channel": "purplemovment",
+      "published": "2018-10-27",
+      "minutes": 37.1,
+      "official": false,
+      "ratio": 1.004
+    },
+    "rejected": [
+      {
+        "id": "BGXOYfZMR0w",
+        "title": "Tycho - Dive (Full Album) (Deluxe Version)",
+        "channel": "Cure Music",
+        "published": "2022-04-11",
+        "minutes": 75.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "dKh1yvmZpgU",
+        "title": "Tycho - Simulcast (Full Album)",
+        "channel": "Polychora",
+        "published": "2020-02-28",
+        "minutes": 34.6,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "FNoGvMVt6JM",
+        "title": "Tycho - past is prologue (Full Album 1080p HD)",
+        "channel": "Vadio Blue",
+        "published": "2015-04-24",
+        "minutes": 63.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "VymzE9gbDLM",
+        "title": "Tycho:Dive (Full Album)",
+        "channel": "ThoseHappyBeats",
+        "published": "2020-05-16",
+        "minutes": 53.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "iAfB2uE9ncY",
+        "title": "Tycho - Awake - Full Album W/Track list",
+        "channel": "🍒 Lofi Cherry 🍒",
+        "published": "2022-07-29",
+        "minutes": 31.1,
+        "why": "31.1m against the album's 37m"
+      },
+      {
+        "id": "6W0k5bXsy34",
+        "title": "Best of Tycho",
+        "channel": "Trip Hop Brasil",
+        "published": "2017-10-13",
+        "minutes": 73.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "Lm6MvssBukM",
+        "title": "Tycho - Infinite Health (Full Album)",
+        "channel": "Polychora",
+        "published": "2024-08-30",
+        "minutes": 33.3,
+        "why": "title does not name the album"
+      }
+    ]
+  },
   "Tycho::Dive": {
     "searched": "2026-10-22",
     "query": "Tycho Dive full album",
@@ -17508,6 +21400,233 @@
         "channel": "slow boi - スローボイ コトゲコ",
         "minutes": 60,
         "why": "title says \"slowed\""
+      }
+    ]
+  },
+  "Tyler, the Creator::Chromakopia": {
+    "searched": "2026-12-11",
+    "query": "Tyler, the Creator Chromakopia full album",
+    "albumMinutes": 53,
+    "previousId": "gkZ4dLMH-B8",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "74WRJPNOzks",
+        "title": "CHROMAKOPIA (Full Album)",
+        "channel": "Toad505",
+        "published": "2026-07-04",
+        "minutes": 57,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "WF-I_ciVu1Q",
+        "title": "Tyler, The Creator - CHROMAKOPIA (Test Pressing) (Full Album)",
+        "channel": "Isaque Musics",
+        "published": "2025-05-01",
+        "minutes": 54.4,
+        "why": "title says \"test pressing\""
+      },
+      {
+        "id": "ImBYJ939_SY",
+        "title": "CHROMAKOPIA but its a Movie Soundtrack",
+        "channel": "Neo Jay",
+        "published": "2025-08-29",
+        "minutes": 45.7,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "XutD0u4W2p8",
+        "title": "Tyler, The Creator - CHROMAKOPIA Live at Camp Flog Gnaw 2024",
+        "channel": "Tyler, The Creator",
+        "published": "2024-11-21",
+        "minutes": 37,
+        "why": "title says \"live\""
+      },
+      {
+        "id": "ZUxedxvymSM",
+        "title": "A Deep Dive into Tyler, The Creator's CHROMAKOPIA",
+        "channel": "TennisThom",
+        "published": "2026-10-01",
+        "minutes": 70.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "U_NYxHFu32A",
+        "title": "CHROMAKOPIA Full Album",
+        "channel": "sevendegreesoferas",
+        "published": "2026-11-28",
+        "minutes": 57,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "6PeNaruQGoE",
+        "title": "TYLER THE CREATOR IS A GENERATIONAL TALENT! \"Chromakopia\" (FULL ALBUM) REACTION",
+        "channel": "Scru Face Jean",
+        "published": "2024-10-28",
+        "minutes": 105.1,
+        "why": "title says \"reaction\""
+      },
+      {
+        "id": "d43wVha4k5c",
+        "title": "Chromakopia is a MASTERPIECE! (Chromakopia - Tyler, The Creator FULL ALBUM REACTION)",
+        "channel": "Dahm",
+        "published": "2024-10-29",
+        "minutes": 69.4,
+        "why": "title says \"reaction\""
+      }
+    ]
+  },
+  "Tyler, the Creator::Flower Boy": {
+    "searched": "2026-12-11",
+    "query": "Tyler, the Creator Flower Boy full album",
+    "albumMinutes": 47,
+    "previousId": "NmvVhovjJI0",
+    "pick": {
+      "id": "oloox16EP7k",
+      "title": "TYLER THE CREATOR SCUM FUCK FLOWER BOY FULL ALBUM",
+      "channel": "Hipaso",
+      "published": "2017-07-19",
+      "minutes": 47,
+      "official": false,
+      "ratio": 1
+    },
+    "rejected": [
+      {
+        "id": "Jbg29LO2yEg",
+        "title": "Tyler The Creator - Flower Boy - Full Vinyl Record",
+        "channel": "snickle14",
+        "published": "2026-04-11",
+        "minutes": 46.2,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "qcnMqn0ysM4",
+        "title": "Tyler The Creator   Scum Fuck Flower Boy Full Album",
+        "channel": "Full Album Collections",
+        "published": "2017-07-30",
+        "minutes": 47.1,
+        "why": "age-restricted, which will not play embedded"
+      },
+      {
+        "id": "Ev12fnhltCA",
+        "title": "Flower Boy  (Full Album)",
+        "channel": "Aynan Sanim",
+        "published": "2023-07-25",
+        "minutes": 46.7,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "OB12BslMI3Q",
+        "title": "Tyler The Creator - Scum Fuck Flower Boy [Full Album]",
+        "channel": "Proved Records",
+        "published": "2017-07-26",
+        "minutes": 47.1,
+        "why": "age-restricted, which will not play embedded"
+      },
+      {
+        "id": "Rm95-uOH-lo",
+        "title": "Tyler, The Creator - Flower Boy [HQ/FLAC]",
+        "channel": "Full Hip-Hop Albums",
+        "published": "2018-09-19",
+        "minutes": 46.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "XhehTAKCfnk",
+        "title": "Tyler, The Creator - Flower Boy (FULL ALBUM)",
+        "channel": "sailparry1",
+        "published": "2017-07-21",
+        "minutes": 31.7,
+        "why": "31.7m against the album's 47m"
+      },
+      {
+        "id": "TH9RDprfu2M",
+        "title": "TYLER THE CREATOR- Scum Fuck Flower Boy FULL ALBUM STREAM (BEFORE ITS OUT)",
+        "channel": "Leaker",
+        "published": "2017-07-13",
+        "minutes": 58.5,
+        "why": "age-restricted, which will not play embedded"
+      },
+      {
+        "id": "9CJoU0aRwhI",
+        "title": "Tyler, The Creator - Full Set Live at Panorama 2017 New York City HD",
+        "channel": "Lax Bros",
+        "published": "2017-07-30",
+        "minutes": 50.5,
+        "why": "title does not name the album"
+      }
+    ]
+  },
+  "Tyler, the Creator::Igor": {
+    "searched": "2026-12-11",
+    "query": "Tyler, the Creator Igor full album",
+    "albumMinutes": 40,
+    "previousId": "yue7xAn_pYA",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "wfGuSP7PvW4",
+        "title": "Igor (Full Album)",
+        "channel": "music to heal your soul",
+        "published": "2021-12-20",
+        "minutes": 39.6,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "iv0GoJG1e28",
+        "title": "Tyler, the Creator - IGOR (Full Album) [Tradução PT-BR] HD",
+        "channel": "Breno, The Translator",
+        "published": "2020-10-17",
+        "minutes": 40,
+        "why": "its own tracklist marks one song \"sem som\" (no sound)"
+      },
+      {
+        "id": "r2kwd3vBEyw",
+        "title": "FIRST Time EVER Listening to IGOR By Tyler, the Creator...",
+        "channel": "speakupkj",
+        "published": "2026-04-10",
+        "minutes": 77.7,
+        "why": "not the artist's channel, and the title does not say full album"
+      },
+      {
+        "id": "3w5iqQp9khs",
+        "title": "A Deep Dive into Tyler, The Creator's IGOR",
+        "channel": "TennisThom",
+        "published": "2024-08-09",
+        "minutes": 54.2,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "iRyGZQY05MA",
+        "title": "IMA NUT! | Tyler The Creator - IGOR (Full Album) | Reaction/Review",
+        "channel": "YOUNG DABO",
+        "published": "2022-05-22",
+        "minutes": 50.2,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "7NzA_v60QFo",
+        "title": "Dad Reacts to Tyler, the Creator - IGOR",
+        "channel": "turning the tables",
+        "published": "2021-12-13",
+        "minutes": 46.1,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "bxf_BQ-WWcM",
+        "title": "Listening to IGOR for the First Time (as a tyler hater)",
+        "channel": "ChompTooReal",
+        "published": "2024-02-14",
+        "minutes": 21.4,
+        "why": "title does not name the artist, and the channel is not theirs"
+      },
+      {
+        "id": "W-KOoGDVQQE",
+        "title": "Listening to IGOR For the First Time",
+        "channel": "Metri",
+        "published": "2025-03-01",
+        "minutes": 49.4,
+        "why": "title does not name the artist, and the channel is not theirs"
       }
     ]
   },
@@ -17794,6 +21913,79 @@
       }
     ]
   },
+  "Various Artists::Boiler Room: Berlin": {
+    "searched": "2026-12-11",
+    "query": "Various Artists Boiler Room: Berlin",
+    "albumMinutes": null,
+    "previousId": null,
+    "pick": null,
+    "rejected": [
+      {
+        "id": "5vHRUsP20dQ",
+        "title": "Maceo Plex Boiler Room Berlin DJ Set",
+        "channel": "Boiler Room",
+        "published": "2014-10-13",
+        "minutes": 90.8,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "mRfwdJx0NDE",
+        "title": "David August Boiler Room Berlin Live Set",
+        "channel": "Boiler Room",
+        "published": "2014-04-23",
+        "minutes": 66.6,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "HSeGs1PgHdo",
+        "title": "Estella Boersma | Boiler Room Festival Berlin",
+        "channel": "Boiler Room",
+        "published": "2024-02-22",
+        "minutes": 90,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "v-SzPfrWYAM",
+        "title": "Daria Kolosova | Boiler Room Festival Berlin",
+        "channel": "Boiler Room",
+        "published": "2024-02-22",
+        "minutes": 88.3,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "bmJqPnV3Jrw",
+        "title": "Dubfire Boiler Room Berlin DJ Set",
+        "channel": "Boiler Room",
+        "published": "2016-01-18",
+        "minutes": 139.2,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "bk6Xst6euQk",
+        "title": "Solomun | Boiler Room: Tulum",
+        "channel": "Boiler Room",
+        "published": "2015-03-15",
+        "minutes": 120.5,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "8v_3k-94n30",
+        "title": "Tale Of Us | Boiler Room Berlin 5th Birthday DJ Set",
+        "channel": "Boiler Room",
+        "published": "2015-12-14",
+        "minutes": 60.9,
+        "why": "no performer to tie a set to"
+      },
+      {
+        "id": "T1tcUfUhR5U",
+        "title": "¥ØU$UK€ ¥UK1MAT$U | Boiler Room: Tokyo",
+        "channel": "Boiler Room",
+        "published": "2025-01-16",
+        "minutes": 59.9,
+        "why": "no performer to tie a set to"
+      }
+    ]
+  },
   "Viktor Vaughn::Vaudeville Villain": {
     "searched": "2026-10-20",
     "query": "Viktor Vaughn Vaudeville Villain full album",
@@ -18000,6 +22192,79 @@
         "channel": "Randy Joe",
         "minutes": 35,
         "why": "title says \"reaction\""
+      }
+    ]
+  },
+  "Weyes Blood::Titanic Rising": {
+    "searched": "2026-12-11",
+    "query": "Weyes Blood Titanic Rising full album",
+    "albumMinutes": 42,
+    "previousId": "S5tedQCR4vM",
+    "pick": null,
+    "rejected": [
+      {
+        "id": "Mwu3kCaIFf0",
+        "title": "Weyes Blood - Front Row Seat to Earth (Full Album Stream)",
+        "channel": "Mexican Summer",
+        "published": "2025-06-27",
+        "minutes": 44.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "N2xW563bb-4",
+        "title": "Weyes Blood - Full Performance (Live on KEXP)",
+        "channel": "KEXP",
+        "published": "2019-08-15",
+        "minutes": 28.9,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "e38yv6JmE9I",
+        "title": "Dad Reacts to Weyes Blood - Titanic Rising",
+        "channel": "Put You On",
+        "published": "2026-06-03",
+        "minutes": 43.7,
+        "why": "title says \"reacts\""
+      },
+      {
+        "id": "rlAuqhFsW8w",
+        "title": "Weyes Blood - Cardamom Times (Full Album Stream)",
+        "channel": "Mexican Summer",
+        "published": "2026-02-06",
+        "minutes": 21.8,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "tMddEYB8G4Y",
+        "title": "Weyes Blood - Titanic Rising REACTION/REVIEW",
+        "channel": "Smags",
+        "published": "2023-07-25",
+        "minutes": 29,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "vU9utm-aYtA",
+        "title": "First Time Listening To Weyes Blood | Titanic Rising (Full Album Reaction/Review)",
+        "channel": "Micoye",
+        "published": "2024-11-17",
+        "minutes": 73.4,
+        "why": "title says \"review\""
+      },
+      {
+        "id": "eiPJmDPKKDI",
+        "title": "Weyes Blood -A̶n̶d̶ i̶n̶ t̶h̶e̶ d̶a̶r̶k̶n̶e̶s̶s̶, a̶ h̶e̶a̶r̶t̶s̶ a̶g̶l̶o̶w̶ (̶F̶u̶l̶l̶ a̶l̶b̶u̶m̶)̶",
+        "channel": "MusicArchives22",
+        "published": "2022-11-19",
+        "minutes": 46.5,
+        "why": "title does not name the album"
+      },
+      {
+        "id": "8MQCVCQQ0Ok",
+        "title": "Weyes Blood - The Innocents (Full Album Stream)",
+        "channel": "Mexican Summer",
+        "published": "2026-02-09",
+        "minutes": 44.5,
+        "why": "title does not name the album"
       }
     ]
   },

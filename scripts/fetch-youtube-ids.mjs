@@ -122,7 +122,8 @@ const today = new Date().toISOString().slice(0, 10);
    whispers laid over a record, a reordered reissue, styled letters and a
    set posted years before its night (2026-10-22); a tracklist with a song
    added, a record with its vocals or its band taken out, and what only a
-   description admits (2026-10-30). The log keeps no description, so one of
+   description admits (2026-10-30); a non-stop version and the record under
+   a game's sounds (2026-12-10). The log keeps no description, so one of
    those is dropped through TURNED_DOWN. */
 const stale = albums.filter((album) => {
   const entry = log[idOf(album)];
