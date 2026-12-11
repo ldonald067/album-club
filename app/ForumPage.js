@@ -4260,9 +4260,10 @@ function CozyMini() {
 // A music horror escape room with its own repo and deploy (dead-air). The site
 // only frames it; no game code lives here. The frame loads the game itself
 // rather than a poster page, as Cozy's sandbox needs: the whole game, Three.js
-// included, is ~250 kB on the wire. It saves in its own origin's storage, a
-// subdomain of this site, so the frame and a direct visit share one save.
-const DEAD_AIR_URL = "https://deadair.littlealbumclub.net/";
+// included, is ~250 kB on the wire. It saves in its own origin's storage. Since
+// 2026-12-10 it lives on Cloudflare Pages, a different site from this one, so
+// browsers keep the frame's save apart from a direct visit's.
+const DEAD_AIR_URL = "https://dead-air-2dx.pages.dev/";
 
 /* A dark game on a cream page, dressed as a dead radio set — the game's own
    charcoal and violet rule — so the black reads as intended rather than as a

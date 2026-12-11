@@ -430,7 +430,9 @@ Things about the featured embed that should not be "tidied":
 ## Dead Air (`DeadAirSection`)
 
 Own nav tab since 2026-10-18, the owner's call: a music horror escape room
-with its own repo (`dead-air`) and deploy at `deadair.littlealbumclub.net`.
+with its own repo (`dead-air`) and deploy, at `dead-air-2dx.pages.dev` on
+Cloudflare Pages since 2026-12-10 (`deadair.littlealbumclub.net` on Railway
+before).
 **The site only frames it — no game code lives here.** Brief:
 `dead-air/docs/ALBUM-CLUB-TAB.md`.
 
@@ -455,9 +457,11 @@ with its own repo (`dead-air`) and deploy at `deadair.littlealbumclub.net`.
   it was 301px, and the game's top bar overflowed it (measured; the game alone
   fits at 327px). In the browser pane's emulation the frame draws a 15px
   classic scrollbar that clips that bar again; a phone overlays its scrollbars.
-- The game saves in its own origin's `localStorage` (`dead-air:full:v1`). The
-  subdomain is the same site, so in Chrome the frame and a direct visit share
-  one save. Safari is unchecked.
+- The game saves in its own origin's `localStorage` (`dead-air:full:v1`).
+  Since the move to `pages.dev` the game is a different site from this one, so
+  browsers that partition third-party storage (Chrome, Safari, Firefox) keep
+  the frame's save apart from a direct visit's. Until 2026-12-10 the subdomain
+  was the same site, and in Chrome the two shared one save.
 
 ## Margin rails (`app/MarginRails.js`, 2026-10-19)
 

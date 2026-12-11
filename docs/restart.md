@@ -142,8 +142,11 @@ Starting with an empty database loses only the rows above. The app creates
    and update the address in `docs/project.md`.
 
 5. **The tabs that frame other deploys.** The Dead Air tab frames
-   `https://deadair.littlealbumclub.net/`, from the separate `dead-air` repo
-   (`app/ForumPage.js`, `DEAD_AIR_URL`). The Cozy shelf's _Night Desk
+   `https://dead-air-2dx.pages.dev/`, from the separate `dead-air` repo
+   (`app/ForumPage.js`, `DEAD_AIR_URL`), on Cloudflare Pages' free plan since
+   2026-12-10 (it was `deadair.littlealbumclub.net` on Railway before). The
+   game allows framing from `ldonald067.github.io` and `littlealbumclub.net`
+   (its `scripts/headers.mjs`). The Cozy shelf's _Night Desk
    Terrarium_ frames `https://pixelfun.littlealbumclub.net/`, the `cozyfun`
    service. Each tab shows a broken frame
    until its own deploy is back. The itch.io embeds do not depend on us.
