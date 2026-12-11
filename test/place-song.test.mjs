@@ -111,7 +111,10 @@ test("every recorded title-track placement's video names nothing but the album",
       namesAlbum(entry.videoTitle, album) && norm(entry.song) === norm(title)
     );
   });
-  assert.ok(titleTracks.length > 20, "the list still holds title tracks");
+  // 36 until the full-album refetch was applied (2026-12-11), which turned
+  // most title-track videos into whole albums; 16 remain. The floor only
+  // keeps this loop from passing on an empty list.
+  assert.ok(titleTracks.length > 10, "the list still holds title tracks");
   for (const [key, entry] of titleTracks) {
     const [artist, title] = key.split("::");
     assert.ok(

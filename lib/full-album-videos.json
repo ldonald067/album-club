@@ -1,268 +1,1290 @@
 {
+  "100 gecs::1000 gecs::qgKWy4AnqqM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "100 gecs - 1000 gecs (Full Album)",
+    "videoMinutes": 23.1,
+    "albumMinutes": 23,
+    "checked": "2026-12-11"
+  },
+  "2Pac::All Eyez on Me::_OR43uDeacM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "2Pac - All Eyez On Me - Full Album",
+    "videoMinutes": 132.3,
+    "albumMinutes": 132,
+    "checked": "2026-12-11"
+  },
+  "A Tribe Called Quest::Midnight Marauders::Mu7yJH3QUfw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "A Tribe Called Quest - Midnight Marauders (1993) (Full Album)",
+    "videoMinutes": 51.3,
+    "albumMinutes": 51,
+    "checked": "2026-12-11"
+  },
+  "Aesop Rock::Labor Days::URNAWlpj75Y": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Aesop Rock - Labor Days (2001) Full Album Vinyl Rip",
+    "videoMinutes": 63.9,
+    "albumMinutes": 61,
+    "checked": "2026-12-11"
+  },
   "alt-J::An Awesome Wave::vUdcT-if0vo": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "An Awesome wave - Alt-J - Full album",
     "videoMinutes": 44,
     "albumMinutes": 49,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Anderson .Paak & The Free Nationals::NPR Tiny Desk: Anderson .Paak & The Free Nationals::ferZnZ0_rSM": {
     "verdict": "FULL_SESSION",
     "videoTitle": "Anderson .Paak & The Free Nationals: NPR Music Tiny Desk Concert",
     "videoMinutes": 15.6,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Aphex Twin::Selected Ambient Works 85-92::AP4xabgcT-w": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Aphex Twin - Selected Ambient Works 85-92 (Full Album)",
+    "videoMinutes": 74.8,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
   },
   "Arcade Fire::Funeral::4Z9C52dETGk": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "[Full Album] A̲r̲ca̲d̲e F̲ir̲e - F̲u̲ner̲a̲l",
     "videoMinutes": 48.7,
     "albumMinutes": 48,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Arcade Fire::The Suburbs::kjpzhQEDKJA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Arcade Fire - The Suburbs (Full Album)",
+    "videoMinutes": 64.1,
+    "albumMinutes": 64,
+    "checked": "2026-12-11"
+  },
+  "Architects::Holy Hell::F8UigbIKmt4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Architects   Holy Hell Full Album",
+    "videoMinutes": 42.7,
+    "albumMinutes": 43,
+    "checked": "2026-12-11"
+  },
+  "Autechre::LP5::eW5tSwlvO-8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Autechre - Autechre [LP5] (1998) FULL ALBUM",
+    "videoMinutes": 64.4,
+    "albumMinutes": 63,
+    "checked": "2026-12-11"
+  },
+  "Bad Bunny::Debí Tirar Más Fotos::pY43qXrxflY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bad Bunny - Debi Tirar Mas Fotos (Full Album 2025)",
+    "videoMinutes": 62.2,
+    "albumMinutes": 62,
+    "checked": "2026-12-11"
+  },
+  "Beach House::Teen Dream::_4mLcQl-45Q": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Beach House - Teen Dream [FULL ALBUM STREAM]",
+    "videoMinutes": 48.9,
+    "albumMinutes": 49,
+    "checked": "2026-12-11"
   },
   "Beyoncé::Lemonade::edwh5fIwkMU": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "LEMONADE FILM",
     "videoMinutes": 65.8,
     "albumMinutes": 46,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "billy woods::GOLLIWOG::DzZX62okpm8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "billy woods - GOLLIWOG (Full Album)",
+    "videoMinutes": 58.3,
+    "albumMinutes": 58,
+    "checked": "2026-12-11"
+  },
+  "Björk::Homogenic::sNwfZYcHHsA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Björk - Homogenic (Full Album HQ)",
+    "videoMinutes": 43.9,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
   },
   "Björk::Vespertine::NHz1j1RVm6M": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Björk - Vespertine (2001) Full Album [HQ]",
     "videoMinutes": 55.8,
     "albumMinutes": 56,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Black Country, New Road::Ants From Up There::MIJjiW_aAFQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Black Country, New Road - Ants From Up There (Full Album)",
+    "videoMinutes": 58.9,
+    "albumMinutes": 59,
+    "checked": "2026-12-11"
+  },
+  "Boards of Canada::Geogaddi::aeeTnczjdkw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "BOARDS OF CANADA - Geogaddi (Full Album) - 2002",
+    "videoMinutes": 67.1,
+    "albumMinutes": 66,
+    "checked": "2026-12-11"
+  },
+  "Bon Iver::22, A Million::jzk7c1Uqt2I": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bon Iver - 22, A Million Supercut",
+    "videoMinutes": 34.8,
+    "albumMinutes": 34,
+    "checked": "2026-12-11"
+  },
+  "Bon Iver::Bon Iver::lCmKHDdIE6Y": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bon Iver - Bon Iver (full album vinyl rip)",
+    "videoMinutes": 39.4,
+    "albumMinutes": 39,
+    "checked": "2026-12-11"
+  },
+  "Bon Iver::For Emma, Forever Ago::AaUQ6ToaPqw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bon Iver - For Emma, Forever Ago *FULL ALBUM*",
+    "videoMinutes": 37.2,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
+  },
+  "Bon Iver::i,i::uOIWjlVM08s": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bon Iver - i,i (Full Album)",
+    "videoMinutes": 39.7,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "Bonobo::Black Sands::mpcMc65__FM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bonobo - Black Sands - Full Album W/Track list",
+    "videoMinutes": 55.3,
+    "albumMinutes": 55,
+    "checked": "2026-12-11"
+  },
+  "Bonobo::Migration::tTv3uPDoGdk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Bonobo - Migration (Full Album)",
+    "videoMinutes": 62,
+    "albumMinutes": 62,
+    "checked": "2026-12-11"
+  },
+  "Boy Pablo::Soy Pablo::AORSPjcefi0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Boy Pablo - Soy Pablo (Full Album)",
+    "videoMinutes": 21.2,
+    "albumMinutes": 21,
+    "checked": "2026-12-11"
+  },
+  "boygenius::the record::aZW64KCsIag": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "boygenius - the record (Full Album)",
+    "videoMinutes": 42.1,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
   },
   "Brian Eno::Music for Airports::vNwYtllyt3Q": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Brian Eno - Ambient 1: Music for Airports [Full Album]",
     "videoMinutes": 48.6,
     "albumMinutes": 42,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Buena Vista Social Club::Buena Vista Social Club::Xlcuu3bFP68": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Buena Vista Social Club-Buena Vista Social Club(Full Album)",
+    "videoMinutes": 59.8,
+    "albumMinutes": 59,
+    "checked": "2026-12-11"
+  },
+  "Cannibal Ox::The Cold Vein::KzZfCkikUhI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Cannibal Ox - The Cold Vein (full album, high quality)",
+    "videoMinutes": 74,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
+  },
+  "Cannonball Adderley::Somethin' Else::tANRlUMIfRs": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Cannonball Adderley - Somethin' Else (1958) Full Album",
+    "videoMinutes": 44,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
+  },
+  "Cassandra Jenkins::An Overview on Phenomenal Nature::GhA-8K-ctXc": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Cassandra Jenkins - An Overview On Phenomenal Nature (Full Album) 2021",
+    "videoMinutes": 31.8,
+    "albumMinutes": 32,
+    "checked": "2026-12-11"
+  },
+  "Charles Mingus::The Black Saint and the Sinner Lady::NiZs26V-ug4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Charles Mingus-The Black Saint And The Sinner Lady - Full Album",
+    "videoMinutes": 39.3,
+    "albumMinutes": 39,
+    "checked": "2026-12-11"
+  },
+  "Charli XCX::Brat::-_NjGRwph5w": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Charli xcx - BRAT (2024) - Full Album",
+    "videoMinutes": 40.9,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "Charly García::Clics Modernos::f_A_wgu5YD4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Charly García - Clics Modernos (1983) (Álbum Completo)",
+    "videoMinutes": 34.3,
+    "albumMinutes": 34,
+    "checked": "2026-12-11"
+  },
+  "Cigarettes After Sex::Cigarettes After Sex::8scL5oJX6CM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Cigarettes After Sex (Full Album) - Cigarettes After Sex",
+    "videoMinutes": 46.7,
+    "albumMinutes": 47,
+    "checked": "2026-12-11"
+  },
+  "Clipse::Let God Sort Em Out::zRWX68GQVXE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Clipse-Let God Sort Em Out(Full Album)",
+    "videoMinutes": 40.9,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "Company Flow::Funcrusher Plus::T3fvKBa28x0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Company Flow - \"Funcrusher Plus\" (Full Album)",
+    "videoMinutes": 74.1,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
   },
   "Daft Punk::Discovery::tNdN4efddQc": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Daft Punk - Discovery (Full Album)",
     "videoMinutes": 60.5,
     "albumMinutes": 61,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Daft Punk::Homework::4hXdaC86lio": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Daft Punk - Homework Full Album HQ",
     "videoMinutes": 73.9,
     "albumMinutes": 74,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Daft Punk::Random Access Memories::wIMSU8otS-g": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Daft Punk - Random Access Memories [Full Album]",
     "videoMinutes": 74.6,
     "albumMinutes": 74,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Danny Brown::Atrocity Exhibition::1sXk5Q2q_2M": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Danny Brown - Atrocity Exhibition (FULL ALBUM)",
+    "videoMinutes": 46.9,
+    "albumMinutes": 49,
+    "checked": "2026-12-11"
+  },
+  "Dave Brubeck Quartet::Time Out::eNoz_fkcxjM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Time out -full album - Dave Brubeck Quartet - 320kbps Alta fidelidad 1959-JGR",
+    "videoMinutes": 38.3,
+    "albumMinutes": 38,
+    "checked": "2026-12-11"
   },
   "David Bowie::The Rise and Fall of Ziggy Stardust::XwxEGtorzFY": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "David Bowie   The rise and fall of ziggy stardust Full Album",
     "videoMinutes": 38.6,
     "albumMinutes": 38,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "De La Soul::De La Soul Is Dead::S4dLwK1foFQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "De La Soul - De La Soul is Dead | Full Album HD [1991]",
+    "videoMinutes": 73.9,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
+  },
+  "Deafheaven::Sunbather::605YTTgkk3s": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Deafheaven - Sunbather (Lyric Full Album Stream)",
+    "videoMinutes": 60,
+    "albumMinutes": 60,
+    "checked": "2026-12-11"
   },
   "Death Grips::The Money Store::fl7_Em1a8RE": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Death Grips - The Money Store: Deluxe",
     "videoMinutes": 114.1,
     "albumMinutes": 41,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Deftones::private music::PyNj9xxiA20": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Deftones - Private Music (Full Album)",
     "videoMinutes": 41.6,
     "albumMinutes": 42,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "DJ Shadow::Endtroducing.....::EEV2EqVe9vU": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "D̲J̲ S̲h̲a̲d̲o̲w̲ | E̲n̲d̲t̲r̲o̲d̲u̲c̲i̲n̲g̲.̲.̲.̲.̲.̲",
     "videoMinutes": 63.5,
     "albumMinutes": 64,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Doja Cat::Planet Her::xv1Xb0cNZ44": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Doja Cat - Planet Her | Full album ",
     "videoMinutes": 44.4,
     "albumMinutes": 59,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Dua Lipa::Future Nostalgia::Ns6BoH4E69I": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "dua lipa - future nostalgia (full album)",
+    "videoMinutes": 37.3,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
+  },
+  "Elliott Smith::Either/Or::BKMjT3a5sIw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Elliott Smith - Either/Or Full Album, 1997",
+    "videoMinutes": 37,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
+  },
+  "Fiona Apple::Fetch the Bolt Cutters::qONNetp6rZQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Fiona Apple - Fetch the Bolt Cutters (Full Album)",
+    "videoMinutes": 51.7,
+    "albumMinutes": 52,
+    "checked": "2026-12-11"
+  },
+  "Fishmans::Long Season::GwWv-T4rM0k": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Long Season",
+    "videoMinutes": 35.3,
+    "albumMinutes": 35,
+    "checked": "2026-12-11"
   },
   "Fleetwood Mac::Rumours::-uFU79MGj00": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Fleetwood Mac - Rumours [Full Album]",
     "videoMinutes": 44.5,
     "albumMinutes": 39,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Flume::Skin::Ew_HoyQtJZk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Flume - Skin (2016), Full Album",
+    "videoMinutes": 61,
+    "albumMinutes": 61,
+    "checked": "2026-12-11"
+  },
+  "Flying Lotus::Cosmogramma::Pj60TMCWs1w": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "[full album] Flying Lotus - Cosmogramma",
+    "videoMinutes": 45.8,
+    "albumMinutes": 46,
+    "checked": "2026-12-11"
+  },
+  "Flying Lotus::You're Dead!::TnoTvn_hw5Q": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "[full album] Flying Lotus - You’re Dead!",
+    "videoMinutes": 38.3,
+    "albumMinutes": 38,
+    "checked": "2026-12-11"
+  },
+  "Fontaines D.C.::Dogrel::sxgjxHCs51w": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Fontaines D.C. - Dogrel (full album)",
+    "videoMinutes": 40,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "Fontaines D.C.::Skinty Fia::rwKzmVRaKUY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Fontaines D.C. - Skinty Fia (Full Album)",
+    "videoMinutes": 44.7,
+    "albumMinutes": 45,
+    "checked": "2026-12-11"
+  },
+  "Four Tet::New Energy::UDaDUWTZzuQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Four Tet - New Energy",
+    "videoMinutes": 56.5,
+    "albumMinutes": 56,
+    "checked": "2026-12-11"
   },
   "Frank Ocean::Blonde::lqpqR8Pm7g4": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "FRANK OCEAN • BLONDE PLAYLIST • | FULL LYRICS ",
     "videoMinutes": 33.1,
     "albumMinutes": 60,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Freddie Gibbs & Madlib::Piñata::NNvtCID5fXs": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Freddie Gibbs & Madlib - Piñata (Full Album)",
+    "videoMinutes": 60.4,
+    "albumMinutes": 60,
+    "checked": "2026-12-11"
   },
   "Geese::Getting Killed::XlEId49JNCs": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Geese - Getting Killed (Full Album)",
     "videoMinutes": 45.7,
     "albumMinutes": 46,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Godspeed You! Black Emperor::F#A#∞::roNB1b9pUvc": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Godspeed You! Black Emperor - F♯A♯∞ [1995-1997] (HQ) [full album]",
+    "videoMinutes": 38.9,
+    "albumMinutes": 38,
+    "checked": "2026-12-11"
+  },
+  "Godspeed You! Black Emperor::Lift Yr. Skinny Fists Like Antennas to Heaven!::mL1Os2GL3-g": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "GODSPEED YOU BLACK EMPEROR! – Lift Yr Skinny Fists Like Antennas To Heaven! (2000) FULL ALBUM - Rock",
+    "videoMinutes": 87.5,
+    "albumMinutes": 87,
+    "checked": "2026-12-11"
+  },
+  "Gojira::The Way of All Flesh::Kf4eR4FVKzE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "GOJIRA  - The Way Of All Flesh (Full Album)",
+    "videoMinutes": 75.3,
+    "albumMinutes": 75,
+    "checked": "2026-12-11"
+  },
+  "Gorillaz::Demon Days::dC7zzhVXdWI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Gorillaz - Demon Days (Full Album)",
+    "videoMinutes": 50.8,
+    "albumMinutes": 51,
+    "checked": "2026-12-11"
   },
   "Gorillaz::Plastic Beach::8hfkE62WUJk": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Gorillaz - Plastic Beach (Full Album)",
     "videoMinutes": 55.3,
     "albumMinutes": 52,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Grimes::Geidi Primes::G2G8ow-C6ow": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Grimes - Geidi Primes [Full Album]",
+    "videoMinutes": 31.3,
+    "albumMinutes": 31,
+    "checked": "2026-12-11"
+  },
+  "Have a Nice Life::Deathconsciousness::9Pp9DC56hh8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Have A Nice Life - Deathconsciousness [FULL ALBUM]",
+    "videoMinutes": 85,
+    "albumMinutes": 85,
+    "checked": "2026-12-11"
+  },
+  "Hayley Williams::Ego Death at a Bachelorette Party::OCL84HzWUkg": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Hayley Williams - Ego Death at a Bachelorette Party [Full Album] (CD Quality)",
+    "videoMinutes": 66.9,
+    "albumMinutes": 67,
+    "checked": "2026-12-11"
+  },
+  "Herbie Hancock::Head Hunters::63ornJ91q7A": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "A JazzMan Dean Upload - Head Hunters - Herbie Hancock (1973) Full Album",
+    "videoMinutes": 41.8,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
+  },
+  "Herbie Hancock::Maiden Voyage::YEkWrg9Bh04": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "(FULL ALBUM) Herbie Hancock, Maiden Voyage ~ LP, First Press-Klipsch Cornwall lV Speakers",
+    "videoMinutes": 42.1,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
+  },
+  "I'm With Her::See You Around::qw_n8rISi1c": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "I'm With Her - See You Around [Full Album Audio]",
+    "videoMinutes": 40.7,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "IDLES::Brutalism::F901emh112U": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "IDLES - BRUTALISM (FULL ALBUM)",
+    "videoMinutes": 41.9,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
+  },
+  "J Dilla::Donuts::crZF0YNORIY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "J Dilla - Donuts (Full Album)",
+    "videoMinutes": 43.6,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
   },
   "Japanese Breakfast::Jubilee::11XhhY_oLsg": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Japanese Breakfast - Jubilee (Full Album - 2021)",
     "videoMinutes": 37.1,
     "albumMinutes": 37,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Jeff Buckley::Grace::FRWq8sBPROs": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Jeff Buckley_._Grace (1994)(Full Album)",
+    "videoMinutes": 51.5,
+    "albumMinutes": 52,
+    "checked": "2026-12-11"
   },
   "John Coltrane::A Love Supreme::ll3CMgiUPuU": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "John Coltrane - A Love Supreme [Full Album] (1965)",
     "videoMinutes": 32.8,
     "albumMinutes": 33,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Jon Hopkins::Immunity::sVefn-AXoZw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Jon Hopkins – Immunity (Full Album)",
+    "videoMinutes": 60,
+    "albumMinutes": 60,
+    "checked": "2026-12-11"
   },
   "Joni Mitchell::Blue::MvR7Dkg4NQU": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Joni Mitchell - Blue (Full Album) [Official Video]",
     "videoMinutes": 36.3,
     "albumMinutes": 36,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Joy Division::Unknown Pleasures::aYTtxS3ZQGQ": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Joy Division ▶ Unknown Pleasures (Full Album)",
     "videoMinutes": 39.4,
     "albumMinutes": 39,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "JPEGMAFIA::LP!::EXRLoV1I_UE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "JPEGMAFIA - LP! (OFFLINE)",
+    "videoMinutes": 54.3,
+    "albumMinutes": 57,
+    "checked": "2026-12-11"
+  },
+  "JPEGMAFIA::Veteran::uATMmh2NBSE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "JPEGMAFIA - Veteran [Full Album]",
+    "videoMinutes": 47.2,
+    "albumMinutes": 47,
+    "checked": "2026-12-11"
   },
   "Kanye West::My Beautiful Dark Twisted Fantasy::IC8Wevt2WX8": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Kanye West - My Beautiful Dark Twisted Fantasy (Full Album)",
     "videoMinutes": 74.8,
     "albumMinutes": 69,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Kate Bush::Hounds of Love::Q9ky4ODa6Pc": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Kate Bush - Hounds Of Love (2018 Remastered) (1985) (Full Album)",
+    "videoMinutes": 47.2,
+    "albumMinutes": 47,
+    "checked": "2026-12-11"
   },
   "Kaytranada::Boiler Room: Montreal::-5EQIiabJvk": {
     "verdict": "FULL_SESSION",
     "videoTitle": "Kaytranada | Boiler Room: Montreal",
     "videoMinutes": 42.1,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Keith Jarrett::The Köln Concert::skkiVoI7sBk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Keith Jarrett – The Köln Concert [Full Album 1975]",
+    "videoMinutes": 67.5,
+    "albumMinutes": 68,
+    "checked": "2026-12-11"
+  },
+  "Kendrick Lamar::DAMN.::5OaGBXAzFY0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Kendrick Lamar - Damn (Full Album)",
+    "videoMinutes": 54.7,
+    "albumMinutes": 55,
+    "checked": "2026-12-11"
+  },
+  "Kendrick Lamar::To Pimp a Butterfly::7djdvzRcXmY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Kendrick Lamar - To Pimp A Butterfly (Full Album)",
+    "videoMinutes": 79,
+    "albumMinutes": 79,
+    "checked": "2026-12-11"
+  },
+  "Kevin Penkin::Made in Abyss::esLdYpV-CbU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Made in Abyss - Full OST - (Complete Album) [Kevin Penkin]",
+    "videoMinutes": 113.6,
+    "albumMinutes": 114,
+    "checked": "2026-12-11"
   },
   "Khruangbin::KEXP Live Sessions: Khruangbin::0PsOJ_fRckg": {
     "verdict": "FULL_SESSION",
     "videoTitle": "Khruangbin - Full Performance (Live on KEXP)",
     "videoMinutes": 35.7,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Lauryn Hill::The Miseducation of Lauryn Hill::qFfgx-CDBjA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "lauryn hill - the miseducation of lauryn hill (full album)",
+    "videoMinutes": 77.8,
+    "albumMinutes": 78,
+    "checked": "2026-12-11"
+  },
+  "LCD Soundsystem::Sound of Silver::21YFHQt_8IM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "LCD Soundsystem - Sound of Silver [Full Album]",
+    "videoMinutes": 56,
+    "albumMinutes": 56,
+    "checked": "2026-12-11"
+  },
+  "Little Simz::Sometimes I Might Be Introvert::mYpSUrP7uYI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Little Simz - Sometimes I Might Be Introvert (Full Album)",
+    "videoMinutes": 65.3,
+    "albumMinutes": 65,
+    "checked": "2026-12-11"
+  },
+  "Mac DeMarco::Salad Days::ubULfLl22mU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mac DeMarco Salad Days (FULL ALBUM)",
+    "videoMinutes": 34.6,
+    "albumMinutes": 35,
+    "checked": "2026-12-11"
+  },
+  "Mac Miller::Circles::Z2mg3aDtJa0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mac Miller – Circles [Full Album 2020]",
+    "videoMinutes": 57.8,
+    "albumMinutes": 58,
+    "checked": "2026-12-11"
   },
   "Mac Miller::NPR Tiny Desk: Mac Miller::QrR_gm6RqCo": {
     "verdict": "FULL_SESSION",
     "videoTitle": "Mac Miller: NPR Music Tiny Desk Concert",
     "videoMinutes": 17.1,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Madvillain::Madvillainy::WffJfQPp7kE": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Madvillain - Madvillainy (Full Album) (Explicit)",
     "videoMinutes": 46.3,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
-  "My Bloody Valentine::Loveless::bRtGBlOVLCk": {
+  "Magdalena Bay::Imaginal Disk::OPe7tn_Hju4": {
     "verdict": "FULL_ALBUM",
-    "videoTitle": "My Bloody Valentine - lo̲ve̲l̲es̲s (Full Album)",
-    "videoMinutes": 43.9,
+    "videoTitle": "Magdalena Bay - Imaginal Disk (Full Album)",
+    "videoMinutes": 53.7,
+    "albumMinutes": 54,
+    "checked": "2026-12-11"
+  },
+  "Magdalena Bay::Mercurial World::o0B5N4iT2Nc": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Magdalena Bay - Mercurial World (Full Album Stream)",
+    "videoMinutes": 46.1,
+    "albumMinutes": 46,
+    "checked": "2026-12-11"
+  },
+  "Manu Chao::Clandestino::DOs5lmxDo74": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Manu Chao - Clandestino (Full Album)",
+    "videoMinutes": 45.9,
+    "albumMinutes": 46,
+    "checked": "2026-12-11"
+  },
+  "Mastodon::Crack the Skye::uHt5Dqj4j7k": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "🎸🎸🎸MASTODON | CRACK THE SKYE [FULL ALBUM] 2009🎸🎸🎸",
+    "videoMinutes": 50,
+    "albumMinutes": 50,
+    "checked": "2026-12-11"
+  },
+  "Men I Trust::Oncle Jazz::iVg30U6O764": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Men I Trust - Oncle Jazz (Full Album HQ)",
+    "videoMinutes": 71.4,
+    "albumMinutes": 72,
+    "checked": "2026-12-11"
+  },
+  "Metallica::72 Seasons::H7Ez_4agUG8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Full Album Metallica - 72 Seasons",
+    "videoMinutes": 77,
+    "albumMinutes": 77,
+    "checked": "2026-12-11"
+  },
+  "MF DOOM::Mm..Food::BZpKxTsTGfE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "MF DOOM - MM..FOOD (Full Album)",
+    "videoMinutes": 49,
     "albumMinutes": 49,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "MF DOOM::Operation: Doomsday::dV9Zl6rwkD0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "MF DOOM  - Operation: Doomsday (Full Album)",
+    "videoMinutes": 58.1,
+    "albumMinutes": 58,
+    "checked": "2026-12-11"
+  },
+  "Michael Jackson::Thriller::KqUp1uFkDF4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Michael Jackson - Thriller (Full Album) - 1982",
+    "videoMinutes": 42.4,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
+  },
+  "Mitski::Be the Cowboy::fk0EQNNXFSU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "MITSKI - Be The Cowboy Full Album",
+    "videoMinutes": 32.7,
+    "albumMinutes": 33,
+    "checked": "2026-12-11"
+  },
+  "Mitski::Bury Me at Makeout Creek::g8mtEMpBB0E": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mitski - Bury Me At Makeout Creek (Full Album)",
+    "videoMinutes": 30.2,
+    "albumMinutes": 30,
+    "checked": "2026-12-11"
+  },
+  "Mitski::Puberty 2::GavWErusgsA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mitski - Puberty 2 (Full Album)",
+    "videoMinutes": 31.4,
+    "albumMinutes": 31,
+    "checked": "2026-12-11"
+  },
+  "Mobb Deep::The Infamous::Tzh2z3SPLW0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mobb Deep - The Infamous (Full Album)",
+    "videoMinutes": 64.2,
+    "albumMinutes": 67,
+    "checked": "2026-12-11"
+  },
+  "Mort Garson::Plantasia::SZkR3PyHTs0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Mort Garson - Mother Earth's Plantasia (Official Full Album Stream)",
+    "videoMinutes": 31.1,
+    "albumMinutes": 31,
+    "checked": "2026-12-11"
+  },
+  "My Bloody Valentine::Loveless::6fR9Wyp50-E": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "My Bloody Valentine - Loveless (Full Album)",
+    "videoMinutes": 48.7,
+    "albumMinutes": 49,
+    "checked": "2026-12-11"
+  },
+  "Nas::Illmatic::PNJXsLW4yUQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Nas - Illmatic (1994) (24 bits) [Vinyl] [Full Album] [FLAC] (24/96kHz) [4K]",
+    "videoMinutes": 40,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "Neutral Milk Hotel::In the Aeroplane Over the Sea::24ocDI3tVPE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Neutral Milk Hotel - In The Aeroplane Over The Sea (FULL ALBUM)",
+    "videoMinutes": 40,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "NMIXX::Fe3O4: Forward::FZEqGV6ZngQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "[Full Album] NMIXX 엔믹스 - 'Fe3O4: FORWARD'",
+    "videoMinutes": 17,
+    "albumMinutes": 17,
+    "checked": "2026-12-11"
+  },
+  "Noname::Room 25::Ku1Bl_yjvGg": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Noname - Room 25 (Full Album)",
+    "videoMinutes": 34.8,
+    "albumMinutes": 35,
+    "checked": "2026-12-11"
+  },
+  "Noname::Telefone::eSX7LmESZQ4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Noname - Telefone (Full Album)",
+    "videoMinutes": 33.2,
+    "albumMinutes": 33,
+    "checked": "2026-12-11"
+  },
+  "Nujabes::Metaphorical Music::a6WdzuUlGBI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Nujabes - Metaphorical Music(Full Album)",
+    "videoMinutes": 62.5,
+    "albumMinutes": 62,
+    "checked": "2026-12-11"
+  },
+  "Nujabes::Modal Soul::zFZKLfdN0YA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Nujabes  Modal Soul Full Album (2005)",
+    "videoMinutes": 63.5,
+    "albumMinutes": 64,
+    "checked": "2026-12-11"
+  },
+  "ODESZA::A Moment Apart::tKmwR2jo0zw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "ODESZA - A Moment Apart (Full Album)",
+    "videoMinutes": 59.6,
+    "albumMinutes": 60,
+    "checked": "2026-12-11"
+  },
+  "ODESZA::In Return::EidiRlVuIHk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "ODESZA - In Return (Full Album)",
+    "videoMinutes": 48.9,
+    "albumMinutes": 49,
+    "checked": "2026-12-11"
+  },
+  "Oneohtrix Point Never::Returnal::nGj5N9Ll9pI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Oneohtrix Point Never - Returnal [Full album]",
+    "videoMinutes": 42.2,
+    "albumMinutes": 42,
+    "checked": "2026-12-11"
+  },
+  "OutKast::Aquemini::weLYi9stshY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Outkast - Aquemini (Full Album)",
+    "videoMinutes": 74.8,
+    "albumMinutes": 75,
+    "checked": "2026-12-11"
+  },
+  "OutKast::Stankonia::QlL1Jz1KeN8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "OutKast - Stankonia (Full Album)",
+    "videoMinutes": 73.3,
+    "albumMinutes": 73,
+    "checked": "2026-12-11"
+  },
+  "Petit Biscuit::Presence::AwwvzEY3MEY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Petit Biscuit - Presence (2017) [FULL ALBUM]",
+    "videoMinutes": 54,
+    "albumMinutes": 54,
+    "checked": "2026-12-11"
+  },
+  "Phoebe Bridgers::Punisher::82Eq76ChX5U": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Phoebe Bridgers - Punisher (Full Album)",
+    "videoMinutes": 40.7,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "Phoebe Bridgers::Stranger in the Alps::fw9ml2KsFJU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Stranger in the Alps - Phoebe Bridgers (Full Album)",
+    "videoMinutes": 44.4,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
   },
   "Pink Floyd::The Dark Side of the Moon::k9ynZnEBtvw": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Pink Floyd - The Dark Side Of The Moon (50th Anniversary) [2023 Remaster] {Full Album}",
     "videoMinutes": 42.9,
     "albumMinutes": 43,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Pink Floyd::Wish You Were Here::OBLr8FcH5MA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Pink Floyd - Wish You Were Here ( Full Album)",
+    "videoMinutes": 44.2,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
+  },
+  "Porter Robinson::Nurture::HdZwNEU_7hQ": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "PORTER ROBINSON - NURTURE (FULL ALBUM) [TRACKLIST IN THE DESCRIPTION]",
+    "videoMinutes": 58.3,
+    "albumMinutes": 59,
+    "checked": "2026-12-11"
+  },
+  "Prince::Purple Rain::81jraQDTJJk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Prince - Purple Rain (2015 Paisley Park Remaster) [Full Album]",
+    "videoMinutes": 43.8,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
+  },
+  "Quasimoto::The Unseen::nWqNXuQCaWo": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Quasimoto - The Unseen  [Full Album]",
+    "videoMinutes": 63.4,
+    "albumMinutes": 63,
+    "checked": "2026-12-11"
   },
   "Radiohead::In Rainbows::DWuAn6C8Mfc": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Radiohead - In Rainbows From the Basement (April 2008)",
     "videoMinutes": 63.2,
     "albumMinutes": 43,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "Radiohead::OK Computer::TneMW2fd0dc": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Radiohead - Ok Computer Full Album",
     "videoMinutes": 48.3,
     "albumMinutes": 53,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Raekwon::Only Built 4 Cuban Linx...::WP2pCknelwc": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Raekwon - Only Built 4 Cuban Linx... (Full Album)",
+    "videoMinutes": 73.6,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
+  },
+  "Rina Sawayama::Sawayama::A2urtFRvOak": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Rina Sawayama - SAWAYAMA (Full Album)",
+    "videoMinutes": 43.7,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
   },
   "Rosalía::Lux::WChvDj6YVUM": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "ROSALÍA - LUX [Full Album + Deluxe]",
     "videoMinutes": 59.5,
     "albumMinutes": 60,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Run the Jewels::Run the Jewels 2::nnbyzr9Wbqs": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Run The Jewels 2 (Full Album Lyric Video)",
+    "videoMinutes": 41.7,
+    "albumMinutes": 39,
+    "checked": "2026-12-11"
+  },
+  "Saint Pepsi::Hit Vibes::gZ8yc-D_HYg": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Saint Pepsi | Hit Vibes [Full Album]",
+    "videoMinutes": 36.2,
+    "albumMinutes": 36,
+    "checked": "2026-12-11"
+  },
+  "Saint Pepsi::Late Night Delight::JyZcok4WmnA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "LUXURY ELITE & SAINT PEPSI - LATE NIGHT DELIGHT (FULL ALBUM)",
+    "videoMinutes": 38.1,
+    "albumMinutes": 38,
+    "checked": "2026-12-11"
+  },
+  "Shakti::Shakti with John McLaughlin::r07NQ_ZvJlo": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Shakti with John McLaughlin Live FULL ALBUM HD",
+    "videoMinutes": 52.3,
+    "albumMinutes": 52,
+    "checked": "2026-12-11"
+  },
+  "Sigur Rós::Ágætis byrjun::Wof1dSX-G2o": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Sigur Rós - Ágætis byrjun [Full Album Stream]",
+    "videoMinutes": 71.9,
+    "albumMinutes": 72,
+    "checked": "2026-12-11"
+  },
+  "Slint::Spiderland::FAApF-FDkoY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Slint - Spiderland (Full Album)",
+    "videoMinutes": 39.7,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "Sonic Youth::Daydream Nation::BBrQWg7UGoI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Sonic Youth - Daydream Nation (Full Album)",
+    "videoMinutes": 71,
+    "albumMinutes": 71,
+    "checked": "2026-12-11"
+  },
+  "SOPHIE::Oil of Every Pearl's Un-Insides::AC8h4HnWyys": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "SOPHIE — OIL OF EVERY PEARL'S UN-INSIDES (Full Album Stream)",
+    "videoMinutes": 39.9,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
+  },
+  "Squid::Bright Green Field::EBFk50oEqQE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Squid - Bright Green Field (Full Album 2021)",
+    "videoMinutes": 55,
+    "albumMinutes": 55,
+    "checked": "2026-12-11"
+  },
+  "Steve Reich::Music for 18 Musicians::A1HuEungk8Q": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Reich: Music for 18 Musicians",
+    "videoMinutes": 56.5,
+    "albumMinutes": 57,
+    "checked": "2026-12-11"
+  },
+  "Sufjan Stevens::Carrie & Lowell::wX8vpzU_i_c": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Sufjan Stevens - Carrie & Lowell [OFFICIAL FULL ALBUM STREAM]",
+    "videoMinutes": 44.1,
+    "albumMinutes": 43,
+    "checked": "2026-12-11"
+  },
+  "Sufjan Stevens::Illinois::ovIh2WVhbPs": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Sufjan Stevens - Illinois [Full Album]",
+    "videoMinutes": 74.2,
+    "albumMinutes": 74,
+    "checked": "2026-12-11"
   },
   "Sufjan Stevens::Javelin::LqLflZ3EOQ0": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Sufjan Stevens - Javelin (Official Album Stream)",
     "videoMinutes": 42.1,
     "albumMinutes": 42,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
   },
   "SZA::Ctrl::oUzIlVuGdtE": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "sza - ctrl (full album)",
     "videoMinutes": 48.9,
     "albumMinutes": 49,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "SZA::SOS::jCyXLGhU4KU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "sza - sos (full album)",
+    "videoMinutes": 68.2,
+    "albumMinutes": 68,
+    "checked": "2026-12-11"
+  },
+  "Talk Talk::Spirit of Eden::j6h97Q70JcI": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Talk Talk - Spirit of eden (FULL ALBUM)",
+    "videoMinutes": 41,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "Talking Heads::Remain in Light::7UbQbrAjUns": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Talking Heads – Remain in Light (Full Album)",
+    "videoMinutes": 40.1,
+    "albumMinutes": 40,
+    "checked": "2026-12-11"
   },
   "Tame Impala::InnerSpeaker::d33C8IE7WnQ": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Tame Impala - InnerSpeaker (Live From Wave House)",
     "videoMinutes": 62.1,
     "albumMinutes": 54,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Tame Impala::Lonerism::QkDrSkk5gUA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Tame Impala - Lonerism (Full Album)",
+    "videoMinutes": 51.4,
+    "albumMinutes": 52,
+    "checked": "2026-12-11"
+  },
+  "The 1975::Being Funny in a Foreign Language::RZjsCOxzzIE": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The 1975 - Being Funny In a Foreign Language (full album vinyl rip)",
+    "videoMinutes": 43.6,
+    "albumMinutes": 44,
+    "checked": "2026-12-11"
   },
   "The Antlers::Hospice::LSnhReVZsro": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "The Antlers - Hospice (Full Album - Official Audio)",
     "videoMinutes": 52,
     "albumMinutes": 52,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "The Avalanches::Since I Left You::bvB_QALo-OY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Avalanches - Since I Left You (Full Album, 2000)",
+    "videoMinutes": 61.7,
+    "albumMinutes": 62,
+    "checked": "2026-12-11"
+  },
+  "The Beach Boys::Pet Sounds::eacses-JhsM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Beach Boys - 'Pet Sounds' Zoetrope Vinyl Visualizer",
+    "videoMinutes": 36.8,
+    "albumMinutes": 35,
+    "checked": "2026-12-11"
+  },
+  "The Beatles::Abbey Road::tIGW_TEwCXw": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Beatles - Abbey Road (Full Album)",
+    "videoMinutes": 46.8,
+    "albumMinutes": 47,
+    "checked": "2026-12-11"
+  },
+  "The Caretaker::An Empty Bliss Beyond This World::8RVUj3fZ7Uo": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Caretaker - An empty bliss beyond this World - full album (2011)",
+    "videoMinutes": 45.5,
+    "albumMinutes": 45,
+    "checked": "2026-12-11"
+  },
+  "The Caretaker::Everywhere at the End of Time (Stage 1)::K6tPL8JcK28": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Caretaker — Everywhere At The End Of Time - Stage 1 (full album, 2016)",
+    "videoMinutes": 41.4,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "The Cure::Disintegration::EVOSPb9B1SU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Cure - Disintegration (Full Album Remastered)",
+    "videoMinutes": 73.3,
+    "albumMinutes": 72,
+    "checked": "2026-12-11"
+  },
+  "The Notorious B.I.G.::Ready to Die::8oGIIX6dnAM": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "THE NOTORIOUS B I G   READY TO DIE Full Album 1994",
+    "videoMinutes": 69,
+    "albumMinutes": 69,
+    "checked": "2026-12-11"
+  },
+  "The Smiths::The Queen Is Dead::bLNacxZ00qU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Queen Is Dead - The Smiths [Full Album]",
+    "videoMinutes": 37,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
+  },
+  "The Stone Roses::The Stone Roses::AzCMrkIToro": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Stone Roses - The Stone Roses Full Album 1989",
+    "videoMinutes": 49,
+    "albumMinutes": 49,
+    "checked": "2026-12-11"
+  },
+  "The Strokes::The New Abnormal::4yn98ht1ViU": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Strokes - The New Abnormal (Full Album)",
+    "videoMinutes": 45.1,
+    "albumMinutes": 45,
+    "checked": "2026-12-11"
+  },
+  "The Weather Station::Ignorance::UFnnPvYCY-Q": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "The Weather Station - Ignorance (Full Album) 2021",
+    "videoMinutes": 40.9,
+    "albumMinutes": 41,
+    "checked": "2026-12-11"
+  },
+  "Tierra Whack::Whack World::EOTebhPy04g": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Tierra Whack - Whack World",
+    "videoMinutes": 15.8,
+    "albumMinutes": 15,
+    "checked": "2026-12-11"
+  },
+  "Trent Reznor & Atticus Ross::The Social Network::7Rzz2Q5bBKY": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Trent Reznor & Atticus Ross - The Social Network Soundtrack (Full Album)",
+    "videoMinutes": 66.2,
+    "albumMinutes": 66,
+    "checked": "2026-12-11"
+  },
+  "Turnstile::Glow On::-jwSYx0TkEk": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Turnstile - Glow On (Full Album 2021)",
+    "videoMinutes": 35,
+    "albumMinutes": 35,
+    "checked": "2026-12-11"
+  },
+  "Tycho::Awake::UpgiPOG0RgA": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Tycho - Awake [Full Album]",
+    "videoMinutes": 37.1,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
+  },
+  "Tycho::Dive::-FijjVDsa2I": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Tycho - Dive Full Album",
+    "videoMinutes": 50.8,
+    "albumMinutes": 51,
+    "checked": "2026-12-11"
+  },
+  "Tyler, the Creator::Flower Boy::oloox16EP7k": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "TYLER THE CREATOR SCUM FUCK FLOWER BOY FULL ALBUM",
+    "videoMinutes": 47,
+    "albumMinutes": 47,
+    "checked": "2026-12-11"
+  },
+  "UGK::Ridin' Dirty::uGlgq8NPhBg": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "UGK - Ridin' Dirty (Full Album)",
+    "videoMinutes": 65.4,
+    "albumMinutes": 65,
+    "checked": "2026-12-11"
   },
   "Various Artists::Boiler Room: Tokyo::T1tcUfUhR5U": {
     "verdict": "FULL_SESSION",
     "videoTitle": "¥ØU$UK€ ¥UK1MAT$U | Boiler Room: Tokyo",
     "videoMinutes": 59.9,
     "albumMinutes": null,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Viktor Vaughn::Vaudeville Villain::5RlNHdrWxU4": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Viktor Vaughn   Vaudeville Villain Full Album",
+    "videoMinutes": 56.7,
+    "albumMinutes": 57,
+    "checked": "2026-12-11"
+  },
+  "Wednesday::Bleeds::DJqQGAqptg0": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Wednesday – Bleeds (Full Album) 2025",
+    "videoMinutes": 36.9,
+    "albumMinutes": 37,
+    "checked": "2026-12-11"
   },
   "Wilco::Yankee Hotel Foxtrot::8DeMYEsr6Zs": {
     "verdict": "FULL_ALBUM",
     "videoTitle": "Wilco   Yankee Hotel Foxtrot FULL ALBUM",
     "videoMinutes": 51.7,
     "albumMinutes": 52,
-    "checked": "2026-10-30"
+    "checked": "2026-12-11"
+  },
+  "Wu-Tang Clan::Enter the Wu-Tang (36 Chambers)::k7eujJUnXR8": {
+    "verdict": "FULL_ALBUM",
+    "videoTitle": "Wu-Tang Clan - Enter The Wu-Tang (36 Chambers) (1993) [Full Album] (FLAC) [4K] (24/96kHz)",
+    "videoMinutes": 57.5,
+    "albumMinutes": 58,
+    "checked": "2026-12-11"
   }
 }

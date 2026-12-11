@@ -1,7 +1,7 @@
 {
   "about": "Each date's picks, recorded once and never re-derived. Written by scripts/pin-schedule.mjs; read by lib/daily-picks.js. See docs/album-data.md.",
-  "catalogFingerprint": "27bc7943b877e99f",
-  "pinnedThrough": "2026-10-31",
+  "catalogFingerprint": "a2eb9d92985a7f9b",
+  "pinnedThrough": "2026-12-12",
   "days": {
     "2026-07-14": { "album": "A Tribe Called Quest::Midnight Marauders" },
     "2026-07-15": { "album": "Primal Scream::Screamadelica" },
@@ -553,6 +553,519 @@
       "taste": [
         "Fiona Apple::Fetch the Bolt Cutters",
         "Gorillaz::Plastic Beach"
+      ]
+    },
+    "2026-11-01": {
+      "album": "Mac Miller::Circles",
+      "puzzle": "Wilco::Yankee Hotel Foxtrot",
+      "cover": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "heardle": "Death Grips::The Money Store",
+      "scramble": "Massive Attack::Mezzanine",
+      "lyric": "Bon Iver::Bon Iver",
+      "versus": [
+        "Phoebe Bridgers::Stranger in the Alps",
+        "Aphex Twin::Selected Ambient Works 85-92"
+      ],
+      "taste": ["The Beach Boys::Pet Sounds", "Arcade Fire::Funeral"]
+    },
+    "2026-11-02": {
+      "album": "Cannonball Adderley::Somethin' Else",
+      "puzzle": "Wilco::Yankee Hotel Foxtrot",
+      "cover": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "heardle": "Death Grips::The Money Store",
+      "scramble": "Massive Attack::Mezzanine",
+      "lyric": "Bon Iver::Bon Iver",
+      "versus": ["Tame Impala::Currents", "My Bloody Valentine::Loveless"],
+      "taste": [
+        "Lauryn Hill::The Miseducation of Lauryn Hill",
+        "My Bloody Valentine::Loveless"
+      ]
+    },
+    "2026-11-03": {
+      "album": "Khruangbin::KEXP Live Sessions: Khruangbin",
+      "puzzle": "Wilco::Yankee Hotel Foxtrot",
+      "cover": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "heardle": "Death Grips::The Money Store",
+      "scramble": "Massive Attack::Mezzanine",
+      "lyric": "Bon Iver::Bon Iver",
+      "versus": ["black midi::Hellfire", "Anri::Timely!!"],
+      "taste": [
+        "Tyler, the Creator::Chromakopia",
+        "Stevie Wonder::Innervisions"
+      ]
+    },
+    "2026-11-04": {
+      "album": "Joe Hisaishi::Spirited Away",
+      "puzzle": "Wilco::Yankee Hotel Foxtrot",
+      "cover": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "heardle": "Death Grips::The Money Store",
+      "scramble": "Massive Attack::Mezzanine",
+      "lyric": "Bon Iver::Bon Iver",
+      "versus": ["Radiohead::In Rainbows", "Animal Collective::Sung Tongs"],
+      "taste": [
+        "Fiona Apple::Fetch the Bolt Cutters",
+        "Ariana Grande::thank u, next"
+      ]
+    },
+    "2026-11-05": {
+      "album": "Björk::Homogenic",
+      "puzzle": "Wilco::Yankee Hotel Foxtrot",
+      "cover": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "heardle": "Death Grips::The Money Store",
+      "scramble": "Massive Attack::Mezzanine",
+      "lyric": "Bon Iver::Bon Iver",
+      "versus": [
+        "The Pharcyde::Bizarre Ride II the Pharcyde",
+        "Cannibal Ox::The Cold Vein"
+      ],
+      "taste": ["Death Grips::The Money Store", "Robyn::Sexistential"]
+    },
+    "2026-11-06": {
+      "album": "Big Thief::Dragon New Warm Mountain I Believe in You",
+      "puzzle": "The Antlers::Hospice",
+      "cover": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "heardle": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "scramble": "Stevie Wonder::Innervisions",
+      "lyric": "The Cure::Disintegration",
+      "versus": ["Mariya Takeuchi::Variety", "Noah Kahan::The Great Divide"],
+      "taste": ["Geese::Getting Killed", "Robyn::Sexistential"]
+    },
+    "2026-11-07": {
+      "album": "Susumu Hirasawa::Paprika",
+      "puzzle": "The Antlers::Hospice",
+      "cover": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "heardle": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "scramble": "Stevie Wonder::Innervisions",
+      "lyric": "The Cure::Disintegration",
+      "versus": ["FKA twigs::LP1", "Shiloh Dynasty::Shiloh Dynasty Collection"],
+      "taste": ["Wilco::Yankee Hotel Foxtrot", "Prince::Purple Rain"]
+    },
+    "2026-11-08": {
+      "album": "Grimes::Art Angels",
+      "puzzle": "The Antlers::Hospice",
+      "cover": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "heardle": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "scramble": "Stevie Wonder::Innervisions",
+      "lyric": "The Cure::Disintegration",
+      "versus": ["Herbie Hancock::Head Hunters", "The Cure::Disintegration"],
+      "taste": ["Michael Jackson::Thriller", "Stevie Wonder::Innervisions"]
+    },
+    "2026-11-09": {
+      "album": "Vangelis::Blade Runner",
+      "puzzle": "The Antlers::Hospice",
+      "cover": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "heardle": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "scramble": "Stevie Wonder::Innervisions",
+      "lyric": "The Cure::Disintegration",
+      "versus": ["Nirvana::Nevermind", "black midi::Cavalcade"],
+      "taste": ["The Smiths::The Queen Is Dead", "Kendrick Lamar::DAMN."]
+    },
+    "2026-11-10": {
+      "album": "Mac DeMarco::Salad Days",
+      "puzzle": "The Antlers::Hospice",
+      "cover": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "heardle": "Chappell Roan::The Rise and Fall of a Midwest Princess",
+      "scramble": "Stevie Wonder::Innervisions",
+      "lyric": "The Cure::Disintegration",
+      "versus": [
+        "Interpol::Turn on the Bright Lights",
+        "Nature Sounds::Rain Sounds for Sleep"
+      ],
+      "taste": ["Beyoncé::Lemonade", "Kendrick Lamar::good kid, m.A.A.d city"]
+    },
+    "2026-11-11": {
+      "album": "Magdalena Bay::Mercurial World",
+      "puzzle": "Jeff Buckley::Grace",
+      "cover": "Radiohead::The Bends",
+      "heardle": "The Cure::Disintegration",
+      "scramble": "Buena Vista Social Club::Buena Vista Social Club",
+      "lyric": "The Weeknd::After Hours",
+      "versus": [
+        "David Bowie::The Rise and Fall of Ziggy Stardust",
+        "Geese::Getting Killed"
+      ],
+      "taste": [
+        "Buena Vista Social Club::Buena Vista Social Club",
+        "Tyler, the Creator::Igor"
+      ]
+    },
+    "2026-11-12": {
+      "album": "JPEGMAFIA::Veteran",
+      "puzzle": "Jeff Buckley::Grace",
+      "cover": "Radiohead::The Bends",
+      "heardle": "The Cure::Disintegration",
+      "scramble": "Buena Vista Social Club::Buena Vista Social Club",
+      "lyric": "The Weeknd::After Hours",
+      "versus": ["Noah Kahan::The Great Divide", "black midi::Schlagenheim"],
+      "taste": [
+        "Kaytranada::Boiler Room: Montreal",
+        "The Smiths::The Queen Is Dead"
+      ]
+    },
+    "2026-11-13": {
+      "album": "Lady Gaga::Mayhem",
+      "puzzle": "Jeff Buckley::Grace",
+      "cover": "Radiohead::The Bends",
+      "heardle": "The Cure::Disintegration",
+      "scramble": "Buena Vista Social Club::Buena Vista Social Club",
+      "lyric": "The Weeknd::After Hours",
+      "versus": ["Bon Iver::Bon Iver", "Blood Orange::Negro Swan"],
+      "taste": [
+        "My Bloody Valentine::Loveless",
+        "Kanye West::My Beautiful Dark Twisted Fantasy"
+      ]
+    },
+    "2026-11-14": {
+      "album": "Dua Lipa::Future Nostalgia",
+      "puzzle": "Jeff Buckley::Grace",
+      "cover": "Radiohead::The Bends",
+      "heardle": "The Cure::Disintegration",
+      "scramble": "Buena Vista Social Club::Buena Vista Social Club",
+      "lyric": "The Weeknd::After Hours",
+      "versus": [
+        "A Tribe Called Quest::Midnight Marauders",
+        "Bonobo::Migration"
+      ],
+      "taste": ["Arcade Fire::The Suburbs", "DJ Shadow::Endtroducing....."]
+    },
+    "2026-11-15": {
+      "album": "The Pharcyde::Bizarre Ride II the Pharcyde",
+      "puzzle": "Jeff Buckley::Grace",
+      "cover": "Radiohead::The Bends",
+      "heardle": "The Cure::Disintegration",
+      "scramble": "Buena Vista Social Club::Buena Vista Social Club",
+      "lyric": "The Weeknd::After Hours",
+      "versus": ["JPEGMAFIA::LP!", "Cannonball Adderley::Somethin' Else"],
+      "taste": [
+        "Little Simz::Sometimes I Might Be Introvert",
+        "Tyler, the Creator::Igor"
+      ]
+    },
+    "2026-11-16": {
+      "album": "Various Artists::Sunday Morning Coffee Jazz",
+      "puzzle": "Massive Attack::Mezzanine",
+      "cover": "DJ Shadow::Endtroducing.....",
+      "heardle": "Arcade Fire::Funeral",
+      "scramble": "The White Stripes::Elephant",
+      "lyric": "Kendrick Lamar::good kid, m.A.A.d city",
+      "versus": ["Tool::Lateralus", "Nujabes::Modal Soul"],
+      "taste": ["Metallica::72 Seasons", "Pink Floyd::Live at Pompeii"]
+    },
+    "2026-11-17": {
+      "album": "billy woods::GOLLIWOG",
+      "puzzle": "Massive Attack::Mezzanine",
+      "cover": "DJ Shadow::Endtroducing.....",
+      "heardle": "Arcade Fire::Funeral",
+      "scramble": "The White Stripes::Elephant",
+      "lyric": "Kendrick Lamar::good kid, m.A.A.d city",
+      "versus": ["Weezer::Weezer (Blue Album)", "Gorillaz::Plastic Beach"],
+      "taste": [
+        "Fiona Apple::Fetch the Bolt Cutters",
+        "Lauryn Hill::The Miseducation of Lauryn Hill"
+      ]
+    },
+    "2026-11-18": {
+      "album": "Yoko Kanno::Wolf's Rain O.S.T.",
+      "puzzle": "Massive Attack::Mezzanine",
+      "cover": "DJ Shadow::Endtroducing.....",
+      "heardle": "Arcade Fire::Funeral",
+      "scramble": "The White Stripes::Elephant",
+      "lyric": "Kendrick Lamar::good kid, m.A.A.d city",
+      "versus": ["Grimes::Halfaxa", "The Strokes::Is This It"],
+      "taste": [
+        "Sufjan Stevens::Illinois",
+        "Buena Vista Social Club::Buena Vista Social Club"
+      ]
+    },
+    "2026-11-19": {
+      "album": "The Weeknd::House of Balloons",
+      "puzzle": "Massive Attack::Mezzanine",
+      "cover": "DJ Shadow::Endtroducing.....",
+      "heardle": "Arcade Fire::Funeral",
+      "scramble": "The White Stripes::Elephant",
+      "lyric": "Kendrick Lamar::good kid, m.A.A.d city",
+      "versus": ["Fela Kuti::Zombie", "John Coltrane::A Love Supreme"],
+      "taste": ["The Cure::Disintegration", "Gorillaz::Plastic Beach"]
+    },
+    "2026-11-20": {
+      "album": "Gus Dapperton::Orca",
+      "puzzle": "Massive Attack::Mezzanine",
+      "cover": "DJ Shadow::Endtroducing.....",
+      "heardle": "Arcade Fire::Funeral",
+      "scramble": "The White Stripes::Elephant",
+      "lyric": "Kendrick Lamar::good kid, m.A.A.d city",
+      "versus": [
+        "Vince Staples::Summertime '06",
+        "Weezer::Weezer (Blue Album)"
+      ],
+      "taste": ["Gorillaz::Plastic Beach", "Taylor Swift::Midnights"]
+    },
+    "2026-11-21": {
+      "album": "Keishi Urata::Texhnolyze: Music Only Music But Music",
+      "puzzle": "Rosalía::Lux",
+      "cover": "Lauryn Hill::The Miseducation of Lauryn Hill",
+      "heardle": "Sufjan Stevens::Javelin",
+      "scramble": "Kendrick Lamar::To Pimp a Butterfly",
+      "lyric": "Charli XCX::Brat",
+      "versus": ["Lucy Dacus::Historian", "The Beatles::Abbey Road"],
+      "taste": ["Arcade Fire::The Suburbs", "Radiohead::Kid A"]
+    },
+    "2026-11-22": {
+      "album": "UGK::Ridin' Dirty",
+      "puzzle": "Rosalía::Lux",
+      "cover": "Lauryn Hill::The Miseducation of Lauryn Hill",
+      "heardle": "Sufjan Stevens::Javelin",
+      "scramble": "Kendrick Lamar::To Pimp a Butterfly",
+      "lyric": "Charli XCX::Brat",
+      "versus": ["Pulp::Different Class", "Geese::Getting Killed"],
+      "taste": ["SZA::SOS", "Radiohead::In Rainbows"]
+    },
+    "2026-11-23": {
+      "album": "SZA::SOS",
+      "puzzle": "Rosalía::Lux",
+      "cover": "Lauryn Hill::The Miseducation of Lauryn Hill",
+      "heardle": "Sufjan Stevens::Javelin",
+      "scramble": "Kendrick Lamar::To Pimp a Butterfly",
+      "lyric": "Charli XCX::Brat",
+      "versus": [
+        "Yoko Kanno::Kids on the Slope",
+        "IDLES::Joy as an Act of Resistance"
+      ],
+      "taste": [
+        "Wu-Tang Clan::Enter the Wu-Tang (36 Chambers)",
+        "Jeff Buckley::Grace"
+      ]
+    },
+    "2026-11-24": {
+      "album": "Rosalía::Lux",
+      "puzzle": "Robyn::Sexistential",
+      "cover": "Lauryn Hill::The Miseducation of Lauryn Hill",
+      "heardle": "Sufjan Stevens::Javelin",
+      "scramble": "Kendrick Lamar::To Pimp a Butterfly",
+      "lyric": "Charli XCX::Brat",
+      "versus": [
+        "Petit Biscuit::Presence",
+        "Hayley Williams::Ego Death at a Bachelorette Party"
+      ],
+      "taste": ["Radiohead::OK Computer", "Daft Punk::Random Access Memories"]
+    },
+    "2026-11-25": {
+      "album": "Ravi Shankar::Midnight Ragas",
+      "puzzle": "Rosalía::Lux",
+      "cover": "Lauryn Hill::The Miseducation of Lauryn Hill",
+      "heardle": "Sufjan Stevens::Javelin",
+      "scramble": "Kendrick Lamar::To Pimp a Butterfly",
+      "lyric": "Charli XCX::Brat",
+      "versus": ["IDLES::TANGK", "Men I Trust::Oncle Jazz"],
+      "taste": ["Radiohead::Kid A", "The Notorious B.I.G.::Ready to Die"]
+    },
+    "2026-11-26": {
+      "album": "Charly García::Clics Modernos",
+      "puzzle": "Joy Division::Unknown Pleasures",
+      "cover": "The Clash::London Calling",
+      "heardle": "Frank Ocean::Blonde",
+      "scramble": "Robyn::Sexistential",
+      "lyric": "Tame Impala::InnerSpeaker",
+      "versus": ["Company Flow::Funcrusher Plus", "Doja Cat::Planet Her"],
+      "taste": ["Daft Punk::Discovery", "Gorillaz::Plastic Beach"]
+    },
+    "2026-11-27": {
+      "album": "Bon Iver::22, A Million",
+      "puzzle": "Joy Division::Unknown Pleasures",
+      "cover": "The Clash::London Calling",
+      "heardle": "Frank Ocean::Blonde",
+      "scramble": "Robyn::Sexistential",
+      "lyric": "Tame Impala::InnerSpeaker",
+      "versus": ["Kali Uchis::Isolation", "Daft Punk::Random Access Memories"],
+      "taste": ["Pink Floyd::The Dark Side of the Moon", "Charli XCX::Brat"]
+    },
+    "2026-11-28": {
+      "album": "Various Artists::Late Night Drive Playlist",
+      "puzzle": "Joy Division::Unknown Pleasures",
+      "cover": "The Clash::London Calling",
+      "heardle": "Frank Ocean::Blonde",
+      "scramble": "Robyn::Sexistential",
+      "lyric": "Tame Impala::InnerSpeaker",
+      "versus": [
+        "Steve Reich::Music for 18 Musicians",
+        "The Mars Volta::De-Loused in the Comatorium"
+      ],
+      "taste": [
+        "Bruce Springsteen::Born to Run",
+        "Brian Eno::Music for Airports"
+      ]
+    },
+    "2026-11-29": {
+      "album": "Nas::Illmatic",
+      "puzzle": "Joy Division::Unknown Pleasures",
+      "cover": "The Clash::London Calling",
+      "heardle": "Frank Ocean::Blonde",
+      "scramble": "Robyn::Sexistential",
+      "lyric": "Tame Impala::InnerSpeaker",
+      "versus": [
+        "Vince Staples::Summertime '06",
+        "Late Night Ambient::Geogaddi Ambient Mix"
+      ],
+      "taste": ["Kaytranada::Boiler Room: Montreal", "Daft Punk::Discovery"]
+    },
+    "2026-11-30": {
+      "album": "I'm With Her::See You Around",
+      "puzzle": "Joy Division::Unknown Pleasures",
+      "cover": "The Clash::London Calling",
+      "heardle": "Frank Ocean::Blonde",
+      "scramble": "Robyn::Sexistential",
+      "lyric": "Tame Impala::InnerSpeaker",
+      "versus": [
+        "Chillhop Music::Chillhop Essentials Winter 2023",
+        "Radiohead::Kid A"
+      ],
+      "taste": ["The Smiths::The Queen Is Dead", "The Strokes::Is This It"]
+    },
+    "2026-12-01": {
+      "album": "Snail Mail::Valentine",
+      "puzzle": "Arcade Fire::The Suburbs",
+      "cover": "Wilco::Yankee Hotel Foxtrot",
+      "heardle": "Tyler, the Creator::Igor",
+      "scramble": "Miles Davis::Kind of Blue",
+      "lyric": "Kacey Musgraves::Golden Hour",
+      "versus": [
+        "Portishead::Third",
+        "J.A. Seazer::Utena: The Eve of the Absolute Evolution Revolution"
+      ],
+      "taste": ["Death Grips::The Money Store", "DJ Shadow::Endtroducing....."]
+    },
+    "2026-12-02": {
+      "album": "Grimes::Geidi Primes",
+      "puzzle": "Arcade Fire::The Suburbs",
+      "cover": "Wilco::Yankee Hotel Foxtrot",
+      "heardle": "Tyler, the Creator::Igor",
+      "scramble": "Miles Davis::Kind of Blue",
+      "lyric": "Kacey Musgraves::Golden Hour",
+      "versus": ["Flume::Skin", "Between the Buried and Me::Colors"],
+      "taste": ["Ariana Grande::thank u, next", "Miles Davis::Bitches Brew"]
+    },
+    "2026-12-03": {
+      "album": "Sufjan Stevens::Illinois",
+      "puzzle": "Arcade Fire::The Suburbs",
+      "cover": "Wilco::Yankee Hotel Foxtrot",
+      "heardle": "Tyler, the Creator::Igor",
+      "scramble": "Miles Davis::Kind of Blue",
+      "lyric": "Kacey Musgraves::Golden Hour",
+      "versus": ["Kendrick Lamar::GNX", "Mac Miller::Circles"],
+      "taste": ["OutKast::Stankonia", "Kendrick Lamar::To Pimp a Butterfly"]
+    },
+    "2026-12-04": {
+      "album": "Joni Mitchell::Blue",
+      "puzzle": "Arcade Fire::The Suburbs",
+      "cover": "Wilco::Yankee Hotel Foxtrot",
+      "heardle": "Tyler, the Creator::Igor",
+      "scramble": "Miles Davis::Kind of Blue",
+      "lyric": "Kacey Musgraves::Golden Hour",
+      "versus": [
+        "Peggy Gou::BBC Radio 1 Essential Mix: Peggy Gou",
+        "Mitski::Puberty 2"
+      ],
+      "taste": ["Prince::Purple Rain", "Gorillaz::Plastic Beach"]
+    },
+    "2026-12-05": {
+      "album": "Jack White::Live at Third Man Records",
+      "puzzle": "Arcade Fire::The Suburbs",
+      "cover": "Wilco::Yankee Hotel Foxtrot",
+      "heardle": "Tyler, the Creator::Igor",
+      "scramble": "Miles Davis::Kind of Blue",
+      "lyric": "Kacey Musgraves::Golden Hour",
+      "versus": [
+        "SOPHIE::Oil of Every Pearl's Un-Insides",
+        "Sleepy Fish::Sleepy Fish Collection"
+      ],
+      "taste": ["SZA::SOS", "Japanese Breakfast::Jubilee"]
+    },
+    "2026-12-06": {
+      "album": "Freddie Gibbs & Madlib::Bandana",
+      "puzzle": "Lorde::Pure Heroine",
+      "cover": "Gorillaz::Plastic Beach",
+      "heardle": "Kendrick Lamar::DAMN.",
+      "scramble": "OutKast::Aquemini",
+      "lyric": "Radiohead::Kid A",
+      "versus": ["Four Tet::Rounds", "Tricky::Maxinquaye"],
+      "taste": ["Frank Ocean::Blonde", "The Cure::Disintegration"]
+    },
+    "2026-12-07": {
+      "album": "Charli XCX::Brat",
+      "puzzle": "Lorde::Pure Heroine",
+      "cover": "Gorillaz::Plastic Beach",
+      "heardle": "Kendrick Lamar::DAMN.",
+      "scramble": "OutKast::Aquemini",
+      "lyric": "Radiohead::Kid A",
+      "versus": ["Slint::Spiderland", "Fontaines D.C.::Skinty Fia"],
+      "taste": [
+        "LCD Soundsystem::Sound of Silver",
+        "My Bloody Valentine::Loveless"
+      ]
+    },
+    "2026-12-08": {
+      "album": "Various Artists::French House Mix",
+      "puzzle": "Lorde::Pure Heroine",
+      "cover": "Gorillaz::Plastic Beach",
+      "heardle": "Kendrick Lamar::DAMN.",
+      "scramble": "OutKast::Aquemini",
+      "lyric": "Radiohead::Kid A",
+      "versus": ["Noname::Room 25", "Nirvana::Unplugged in New York"],
+      "taste": [
+        "Wu-Tang Clan::Enter the Wu-Tang (36 Chambers)",
+        "Geese::Getting Killed"
+      ]
+    },
+    "2026-12-09": {
+      "album": "ODESZA::In Return",
+      "puzzle": "Lorde::Pure Heroine",
+      "cover": "Gorillaz::Plastic Beach",
+      "heardle": "Kendrick Lamar::DAMN.",
+      "scramble": "OutKast::Aquemini",
+      "lyric": "Radiohead::Kid A",
+      "versus": ["Little Brother::The Listening", "billy woods::GOLLIWOG"],
+      "taste": [
+        "Sonic Youth::Daydream Nation",
+        "The Notorious B.I.G.::Ready to Die"
+      ]
+    },
+    "2026-12-10": {
+      "album": "Herbie Hancock::Maiden Voyage",
+      "puzzle": "Lorde::Pure Heroine",
+      "cover": "Gorillaz::Plastic Beach",
+      "heardle": "Kendrick Lamar::DAMN.",
+      "scramble": "OutKast::Aquemini",
+      "lyric": "Radiohead::Kid A",
+      "versus": [
+        "Brian Eno::Music for Airports",
+        "Bad Bunny::Debí Tirar Más Fotos"
+      ],
+      "taste": [
+        "Daft Punk::Discovery",
+        "Kendrick Lamar::Mr. Morale & The Big Steppers"
+      ]
+    },
+    "2026-12-11": {
+      "album": "The Beatles::Abbey Road",
+      "puzzle": "Pink Floyd::Live at Pompeii",
+      "cover": "Elliott Smith::Either/Or",
+      "heardle": "OutKast::Stankonia",
+      "scramble": "Michael Jackson::Thriller",
+      "lyric": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "versus": ["Justice::Cross", "Bon Iver::For Emma, Forever Ago"],
+      "taste": ["Radiohead::Kid A", "The Beach Boys::Pet Sounds"]
+    },
+    "2026-12-12": {
+      "album": "Vince Staples::Summertime '06",
+      "puzzle": "Pink Floyd::Live at Pompeii",
+      "cover": "Elliott Smith::Either/Or",
+      "heardle": "OutKast::Stankonia",
+      "scramble": "Michael Jackson::Thriller",
+      "lyric": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "versus": ["Yoko Kanno::Wolf's Rain O.S.T.", "Carly Rae Jepsen::Emotion"],
+      "taste": [
+        "Sufjan Stevens::Javelin",
+        "Kendrick Lamar::good kid, m.A.A.d city"
       ]
     }
   }

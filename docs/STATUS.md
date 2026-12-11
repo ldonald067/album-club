@@ -91,13 +91,22 @@ untested. Its only change was the artifact action's version.
 
 **Open items for this phase:** none are required. The site runs by itself.
 
-- **The full-album refetch has finished searching (2026-12-10, day 4).**
-  `--plan` shows nothing left, and the log holds 150 picks. Day 4 searched
-  the last 57 albums and kept 20 picks. Ten were wrong, and rules now turn
-  them down: a non-stop version, game playthroughs ("playthrough", "FC",
-  osu!), drums only, added cassette songs, plus four by id. What is left
-  is applying the picks, in the steps in open item 3. The October picks are
-  older, so read them again first. Applying them changes the static copy.
+- **The full-album refetch is done and applied (2026-12-10/11).**
+  - Day 4 searched the last 57 albums and kept 20 picks. Ten more were
+    wrong, and rules now turn them down: a non-stop version, game
+    playthroughs ("playthrough", "FC", osu!), drums only, added cassette
+    songs, plus four by id.
+  - Before applying, the audit found five ids that no longer play
+    embedded: four October picks and _Loveless_'s stored video. The player
+    API's `onError 150` confirmed each one, and they are in `TURNED_DOWN`.
+    The searches that followed replaced _Loveless_ and _Music for 18
+    Musicians_. _Currents_, _Rise and Fall of a Midwest Princess_ and
+    _Screamadelica_ have no video now.
+  - 147 albums took a new `youtubeId`, and 184 videos are now whole albums
+    or sessions. 45 of the next 122 days play a whole album, up from 12.
+    The Heardle and Taste Test picks are reshuffled from 2026-12-13.
+  - Near misses (`--near-misses`) are not approved. Approving one needs a
+    person to watch it.
 - **_Floral Shoppe_'s runtime may be wrong.** Two uploads of its 11 songs
   run 42–44 minutes, but `lib/album-facts.json` says 48. So only uploads
   with extra songs pass the length check. It has no pick.
@@ -150,7 +159,7 @@ The 10-22 deploy check, from 23:34 to 23:41 UTC on `4fd5c1d`, found:
   day. Nobody saw 10-24's emoji, and that day has passed.
 
 **One thing is in flight: the full-album video refetch** (open item 3;
-its searching finished on 2026-12-10, see the handoff above),
+finished and applied on 2026-12-11, see the handoff above),
 which searches a batch a day into a log and has not touched the catalog yet.
 Day 1 (10-20): 95 albums searched, 48 checked picks kept. 10-21 was not
 run. Day 2 (10-22): 94 searched, 49 picks, five of them edits and turned
@@ -268,7 +277,7 @@ claims more than is known — the owner's rules:
   platter winds down.
 - **No video**: no deck; the record wears a pattern by date (zoetrope, spiral
   or picture disc, `lib/record-art.js`), half out of its sleeve. Most days of
-  the year are these, which is what open item 3 would change.
+  the year still are, after the refetch was applied on 2026-12-11.
 - **Re-record after any `youtubeId`, title or track-count change:**
   `npm run audit-youtube-ids -- --record` rewrites both lists and prints every
   placement to read before committing; `eval-site` fails when they go stale
@@ -318,9 +327,9 @@ and build cleanly).
    - **Dead Air** (`/dead-air`): start the game in the frame; Full screen and
      Esc on Android (iOS Safari should offer Play in New Tab instead); in
      Safari, check a save made in the frame shows on a direct visit.
-3. **Today's refetch batch, when the owner asks (open item 3)** — the
-   routine is in "One thing is in flight" above. When `--plan` shows nothing
-   left, the review, audit and re-record steps are listed in the open item.
+3. **Done: the refetch was searched and applied by 2026-12-11** (open item
+   3). Only the near misses are left, and only a person who watches them
+   can approve one.
 4. **The catalog's remainder** (open item 1):
    - Six entries need the owner's ruling. Ask them; don't decide. A rename
      or removal has to come before the entry airs: Ravi Shankar 11-25, Lofi Girl 2027-05-12, jinsang 2027-06-14, Boiler Room:
@@ -521,7 +530,9 @@ docs.
      starts. Not browser-checked — it needs a whole-album day and a
      seven-second hold.
 
-3. **Album audio: the full-album refetch is under way (started 2026-10-20).**
+3. **Album audio: the full-album refetch (started 2026-10-20) was applied
+   on 2026-12-11** — see the handoff at the top. What follows is how it
+   ran, kept for the next time videos die and the routine runs again.
    Most stored videos are one song, not the whole album (details in
    `docs/album-data.md`), so most days have no video and wear a pattern
    instead of the turntable. `scripts/fetch-youtube-ids.mjs` is rewritten:

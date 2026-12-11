@@ -168,10 +168,9 @@ everything that points outside:
 - **Videos die.** Run `npm run audit-youtube-ids`. It is read-only, takes
   about 4 minutes, and exits 1 on a dead, clipped or wrong-album id.
 - **Covers break.** Run `npm run audit-covers` (about 1 minute).
-- **The full-album refetch is unfinished.** On 2026-10-30, `--plan` showed
-  57 albums left to search and 130 picks kept. The picks are older now, so
-  read them again before applying. The routine and the apply steps are in
-  `docs/STATUS.md`, under "One thing is in flight" and open item 3.
+- **The full-album refetch was finished and applied on 2026-12-11**
+  (`docs/STATUS.md`, open item 3). Whole-album videos die like any others,
+  so the audit above is how to find the ones that have gone.
 - **The pinned schedule** covers days through 2026-10-31. Days after that are
   worked out from the catalog, the same as before. Run `npm run pin-schedule`
   with the first catalog edit, as always.
