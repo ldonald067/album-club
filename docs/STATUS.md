@@ -91,9 +91,16 @@ untested. Its only change was the artifact action's version.
 
 **Open items for this phase:** none are required. The site runs by itself.
 
-- The daily YouTube refetch (open item 3) still works; it is free and uses
-  the `.env` key. Applying its picks to the catalog now changes the static
-  copy.
+- **The full-album refetch has finished searching (2026-12-10, day 4).**
+  `--plan` shows nothing left, and the log holds 150 picks. Day 4 searched
+  the last 57 albums and kept 20 picks. Ten were wrong, and rules now turn
+  them down: a non-stop version, game playthroughs ("playthrough", "FC",
+  osu!), drums only, added cassette songs, plus four by id. What is left
+  is applying the picks, in the steps in open item 3. The October picks are
+  older, so read them again first. Applying them changes the static copy.
+- **_Floral Shoppe_'s runtime may be wrong.** Two uploads of its 11 songs
+  run 42–44 minutes, but `lib/album-facts.json` says 48. So only uploads
+  with extra songs pass the length check. It has no pick.
 
 **Still offline:** littlealbumclub.net and the Railway project. The final
 database copy is local, dated 10-31; its GitHub artifact expires on
@@ -142,7 +149,8 @@ The 10-22 deploy check, from 23:34 to 23:41 UTC on `4fd5c1d`, found:
   hand-written corner since the change (today, 10-29) and the 11-03 emoji
   day. Nobody saw 10-24's emoji, and that day has passed.
 
-**One thing is in flight: the full-album video refetch** (open item 3),
+**One thing is in flight: the full-album video refetch** (open item 3;
+its searching finished on 2026-12-10, see the handoff above),
 which searches a batch a day into a log and has not touched the catalog yet.
 Day 1 (10-20): 95 albums searched, 48 checked picks kept. 10-21 was not
 run. Day 2 (10-22): 94 searched, 49 picks, five of them edits and turned
