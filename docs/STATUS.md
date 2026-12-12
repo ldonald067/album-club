@@ -107,9 +107,38 @@ untested. Its only change was the artifact action's version.
     The Heardle and Taste Test picks are reshuffled from 2026-12-13.
   - Near misses (`--near-misses`) are not approved. Approving one needs a
     person to watch it.
-- **_Floral Shoppe_'s runtime may be wrong.** Two uploads of its 11 songs
-  run 42–44 minutes, but `lib/album-facts.json` says 48. So only uploads
-  with extra songs pass the length check. It has no pick.
+- **The near misses were sorted on 2026-12-12, and 13 wait for the owner
+  to watch them.**
+  - Of 255 near misses, 145 belong to albums that already play whole. Most
+    of the rest say in their titles what they are: a reaction, a review, a
+    live show.
+  - 13 uploads titled only "Artist – Album" have the right length, and
+    their tracklists read right where they have one. Add one to
+    `REVIEWED_PICKS` in `scripts/fetch-youtube-ids.mjs` only after the
+    owner has watched it:
+    - Alvvays, _Blue Rev_ `HhAR8w1MbI0`
+    - Clazziquai, _Instant Pig_ `lQahGt7xilY`
+    - Dijon, _Baby_ `w47H_7EHoSI`
+    - Jay-Z, _The Blueprint_ `W4av5-lYzww`
+    - Kendrick Lamar, _Mr. Morale_ `nhWwLKKhp24`
+    - Massive Attack, _Blue Lines_ `g9ZM8epuA1c`
+    - Miles Davis, _Bitches Brew_ `SFlXRcVnEHE`
+    - Miles Davis, _Kind of Blue_ `M9tpfzTBeq0`
+    - NewJeans, _Get Up_ `I5A5PXeYUEc`
+    - Oneohtrix Point Never, _R Plus Seven_ `jWXs80yTUik`
+    - Steve Roach, _Structures from Silence_ `jzaYQzbCCy8`
+    - The Microphones, _The Glow Pt. 2_ `9Sgq8l1m9W0`
+    - Macintosh Plus, _Floral Shoppe_ `qkrnOpd-ykY`
+- **_Floral Shoppe_'s facts are right. Its uploads are of other
+  editions.**
+  - In MusicBrainz, the original 2011 release has 11 songs in 47.7
+    minutes, and two of them are untitled (later named 月 and 海底).
+  - The 2012 cassette and the 2017 vinyl also have 11 songs, but run 42–43
+    minutes. They have ピコ and 外ギン Aviation in place of the two untitled
+    songs.
+  - Every upload found is one of the later editions. `qkrnOpd-ykY` runs
+    43:04, the cassette's length, so approving it means accepting that
+    edition.
 
 **Still offline:** littlealbumclub.net and the Railway project. The final
 database copy is local, dated 10-31; its GitHub artifact expires on
