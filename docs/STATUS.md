@@ -105,17 +105,16 @@ untested. Its only change was the artifact action's version.
   - 147 albums took a new `youtubeId`, and 184 videos are now whole albums
     or sessions. 45 of the next 122 days play a whole album, up from 12.
     The Heardle and Taste Test picks are reshuffled from 2026-12-13.
-  - Near misses (`--near-misses`) are not approved. Approving one needs a
-    person to watch it.
-- **The near misses were sorted on 2026-12-12, and 13 wait for the owner
-  to watch them.**
+- **13 near misses were watched and applied (2026-12-12).** That makes
+  197 whole-album videos. The Heardle and Taste Test picks reshuffle again
+  from 12-14.
   - Of 255 near misses, 145 belong to albums that already play whole. Most
     of the rest say in their titles what they are: a reaction, a review, a
     live show.
-  - 13 uploads titled only "Artist – Album" have the right length, and
-    their tracklists read right where they have one. Add one to
-    `REVIEWED_PICKS` in `scripts/fetch-youtube-ids.mjs` only after the
-    owner has watched it:
+  - 13 uploads were titled only "Artist – Album", had the right length,
+    and had tracklists that read right where they had one. The owner
+    watched each, and all 13 are in `REVIEWED_PICKS` in
+    `scripts/fetch-youtube-ids.mjs`:
     - Alvvays, _Blue Rev_ `HhAR8w1MbI0`
     - Clazziquai, _Instant Pig_ `lQahGt7xilY`
     - Dijon, _Baby_ `w47H_7EHoSI`
@@ -136,9 +135,9 @@ untested. Its only change was the artifact action's version.
   - The 2012 cassette and the 2017 vinyl also have 11 songs, but run 42–43
     minutes. They have ピコ and 外ギン Aviation in place of the two untitled
     songs.
-  - Every upload found is one of the later editions. `qkrnOpd-ykY` runs
-    43:04, the cassette's length, so approving it means accepting that
-    edition.
+  - Every upload found is one of the later editions. The owner approved
+    `qkrnOpd-ykY`, the 2012 cassette edition at 43:04. It also has 11
+    songs, so the rings still match.
 
 **Still offline:** littlealbumclub.net and the Railway project. The final
 database copy is local, dated 10-31; its GitHub artifact expires on
@@ -357,8 +356,7 @@ and build cleanly).
      Esc on Android (iOS Safari should offer Play in New Tab instead); in
      Safari, check a save made in the frame shows on a direct visit.
 3. **Done: the refetch was searched and applied by 2026-12-11** (open item
-   3). Only the near misses are left, and only a person who watches them
-   can approve one.
+   3). The 13 near misses worth a look were watched and applied on 12-12.
 4. **The catalog's remainder** (open item 1):
    - Six entries need the owner's ruling. Ask them; don't decide. A rename
      or removal has to come before the entry airs: Ravi Shankar 11-25, Lofi Girl 2027-05-12, jinsang 2027-06-14, Boiler Room:

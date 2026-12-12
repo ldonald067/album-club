@@ -1,7 +1,7 @@
 {
   "about": "Each date's picks, recorded once and never re-derived. Written by scripts/pin-schedule.mjs; read by lib/daily-picks.js. See docs/album-data.md.",
-  "catalogFingerprint": "a2eb9d92985a7f9b",
-  "pinnedThrough": "2026-12-12",
+  "catalogFingerprint": "bb66df49a3f08547",
+  "pinnedThrough": "2026-12-13",
   "days": {
     "2026-07-14": { "album": "A Tribe Called Quest::Midnight Marauders" },
     "2026-07-15": { "album": "Primal Scream::Screamadelica" },
@@ -1067,6 +1067,16 @@
         "Sufjan Stevens::Javelin",
         "Kendrick Lamar::good kid, m.A.A.d city"
       ]
+    },
+    "2026-12-13": {
+      "album": "Herbie Hancock::Head Hunters",
+      "puzzle": "Pink Floyd::Live at Pompeii",
+      "cover": "Elliott Smith::Either/Or",
+      "heardle": "Tame Impala::Lonerism",
+      "scramble": "Michael Jackson::Thriller",
+      "lyric": "Billie Eilish::When We All Fall Asleep, Where Do We Go?",
+      "versus": ["Lorde::Melodrama", "Slowdive::Souvlaki"],
+      "taste": ["Bon Iver::i,i", "MF DOOM::Mm..Food"]
     }
   }
 }

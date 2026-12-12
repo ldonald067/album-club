@@ -76,7 +76,27 @@ import {
    would look the same. --near-misses lists the candidates. Add one only
    after watching its first and last songs; --candidate applies it, ahead of
    any automatic pick for that album. */
-const REVIEWED_PICKS = {};
+const REVIEWED_PICKS = {
+  // Watched by the owner on 2026-12-12, after the tracklists and lengths
+  // were checked against album-facts (docs/STATUS.md).
+  "Alvvays::Blue Rev::HhAR8w1MbI0": "genre tags in the title",
+  "Clazziquai::Instant Pig::lQahGt7xilY": "a vinyl copy, all 15 songs",
+  "Dijon::Baby::w47H_7EHoSI": "a Korean lyric translation",
+  "Jay-Z::The Blueprint::W4av5-lYzww": "a vinyl copy",
+  "Kendrick Lamar::Mr. Morale & The Big Steppers::nhWwLKKhp24":
+    "Turkish subtitles",
+  "Massive Attack::Blue Lines::g9ZM8epuA1c": "an LP copy",
+  "Miles Davis::Bitches Brew::SFlXRcVnEHE": "a vinyl copy",
+  "Miles Davis::Kind of Blue::M9tpfzTBeq0": "the mono LP, 2013 reissue",
+  "NewJeans::Get Up::I5A5PXeYUEc": "a fan playlist of the EP",
+  "Oneohtrix Point Never::R Plus Seven::jWXs80yTUik": "a vinyl copy",
+  "Steve Roach::Structures from Silence::jzaYQzbCCy8": "titled with the year",
+  "The Microphones::The Glow Pt. 2::9Sgq8l1m9W0": "titled without full album",
+  // The 2012 cassette edition, 43 minutes: 11 songs, with ピコ and 外ギン
+  // Aviation in place of the original's two untitled ones. The owner chose
+  // to accept that edition.
+  "Macintosh Plus::Floral Shoppe::qkrnOpd-ykY": "the 2012 cassette edition",
+};
 
 const rootDir = process.cwd();
 const args = process.argv.slice(2);
