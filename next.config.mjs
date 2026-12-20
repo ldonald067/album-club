@@ -6,7 +6,8 @@ const staticExport = process.env.STATIC_EXPORT === "1";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["http://127.0.0.1:3000", "http://localhost:3000"],
+  // Hostnames only, no scheme or port; localhost is allowed already
+  allowedDevOrigins: ["127.0.0.1"],
   ...(staticExport && {
     output: "export",
     // GitHub Pages serves a project's site under /<repo>
