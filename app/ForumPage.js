@@ -52,6 +52,7 @@ import {
 import { readFullPlays, recordFullPlay } from "@/lib/needle";
 import { recordArt, SPIRAL_PATH, ZOETROPE_FRAMES } from "@/lib/record-art";
 import { readStoredVote } from "@/lib/stored-vote";
+import { getRoomCue } from "@/lib/tallies";
 import AlbumPlayback from "./AlbumPlayback";
 
 /* The day's picks — every game's album and both pairs — decided once on the
@@ -3539,15 +3540,6 @@ function YesterdayRecap() {
    make agreement and disagreement legible at a glance, which is the whole
    point of putting it in a table. */
 const CUE_NAMES = { game: "Game", film: "Film", tv: "TV" };
-
-/** The day's winning cue, or null on a tie or too few votes to mean anything.
-    Two is the same floor Album vs Album and Vibe use — one row is one row, and
-    calling it "the room" would be the zero-traffic lie those two already fixed. */
-function getRoomCue(day) {
-  if (!day || day.total < 2) return null;
-  const ranked = ["game", "film", "tv"].sort((a, b) => day[b] - day[a]);
-  return day[ranked[0]] === day[ranked[1]] ? null : ranked[0];
-}
 
 /** One cue cell: a medium, or a mark that nothing is on record. */
 function ArchiveCue({ pick }) {

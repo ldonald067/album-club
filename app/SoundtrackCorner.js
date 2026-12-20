@@ -17,6 +17,7 @@ import {
 import { getGameType, getTodayKey, VIBES } from "@/lib/albums";
 import { loadJson, postJson } from "@/lib/safe-fetch";
 import { readStoredVote } from "@/lib/stored-vote";
+import { getRoomCue } from "@/lib/tallies";
 
 const GAME_LABELS = {
   guess: "Guess the Album",
@@ -122,16 +123,6 @@ function getCueLean() {
   if (counts[ranked[0]] === counts[ranked[1]]) return null;
 
   return { pick: ranked[0], count: counts[ranked[0]], total };
-}
-
-/** The room's verdict today, or null when it has not earned the word "room".
-    Two is the floor Album vs Album and Vibe already settled on: one row is one
-    row, and a 100% split off a single vote is the zero-traffic lie they fixed. */
-function getRoomCue(results) {
-  if (!results || results.total < 2) return null;
-
-  const ranked = ["game", "film", "tv"].sort((a, b) => results[b] - results[a]);
-  return results[ranked[0]] === results[ranked[1]] ? null : ranked[0];
 }
 
 /** Your record against the club, or null before there is one to report */
