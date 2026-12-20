@@ -175,6 +175,59 @@ everything that points outside:
   worked out from the catalog, the same as before. Run `npm run pin-schedule`
   with the first catalog edit, as always.
 
+## Running on Railway: what was learned (to 2026-11)
+
+Moved here from `docs/STATUS.md` on 2026-12-20, as they stood at the pause.
+They describe the server deploy, and hold again once it is back.
+
+- **DB persistence:** a Railway volume is attached; `lib/db.js` writes to
+  `RAILWAY_VOLUME_MOUNT_PATH`. Data survives deploys (verified).
+- **Backups:** `GET /api/backup` (Bearer token only) is pulled daily by
+  `.github/workflows/backup.yml` into a 90-day artifact. Checked 2026-10-20:
+  every run succeeds and uploads a real SQLite file. The cron says 06:00 UTC;
+  GitHub starts it a few hours late. Details in `docs/project.md` → Database
+  Backups.
+- **Deploy "crashed" notifications: rare, not gone.** `instrumentation.js`
+  exits 0 on SIGTERM, which is why these stopped being routine after 2026-07.
+  One still arrived on 2026-08-13. **What the evidence supports:** the exit
+  code alone does not predict them. The `npm error ... signal SIGTERM` line
+  prints after `Stopping Container` on _every_ rollout — it is the `npm`/`sh`
+  wrapper, not Node — yet four deploys that day produced one email. **What is
+  only a hypothesis:** that overlapping deploys trigger it (the flagged
+  container died 53s in while a second push's deploy overlapped it — one
+  correlated event, never isolated). Three practices follow regardless:
+  - **Batch commits; don't push twice within a few minutes.**
+  - **Leave the notification on.** Muting is the only option that can hurt.
+  - **Judge health by `GET /api/health` with a climbing `uptimeSeconds`**,
+    never by log severity — Railway tags all stderr `error`. A single-replica
+    deploy has a real few-second 502 gap mid-swap.
+  - **A push can fail to start a deploy.** `3dba7b9` (2026-10-20) got no
+    deployment at all — not waiting, not skipped — though CI passed; the
+    next push deployed normally in under five minutes and carried it. If
+    `/api/health` has not shown a new SHA after ~5 minutes, look at the
+    service's deployments (the `railway` MCP's `list-deployments`) before
+    assuming a slow build. Railway's GitHub check suite always reads
+    "queued", so it is no signal.
+
+  **If a crash email ever follows a single isolated deploy, that refutes the
+  timing hypothesis — it does not confirm any replacement.** One candidate fix
+  is verified and deliberately shelved: starting without the npm/sh wrapper
+  (`node node_modules/next/dist/bin/next start`, serves correctly and exits 0
+  on a real SIGTERM, checked locally 2026-08-13). It changes the production
+  start path to chase a mechanism the evidence does not support.
+
+- **Server Action probe traffic is external and inert.** Bursts of
+  `Failed to find Server Action "x"` in the deploy logs are a scanner
+  fingerprinting Next.js. This app defines **no** server actions and has no
+  middleware, so the request dies at the manifest lookup. It stops being inert
+  the day a server action is added.
+- **Railway agent tooling is installed.** The `use-railway` skill and a local
+  `railway mcp` server authenticate through the existing CLI login. `get_logs`
+  needs an explicit `service_id` when you also pass a `deployment_id`. **Both
+  repos live in one Railway project** — `album-club` and `cozyfun`. The server
+  also exposes destructive tools (`remove_volume` would target the SQLite
+  volume); do not call that class without asking.
+
 ## Working on it with Claude again
 
 `CLAUDE.md`, `.claude/settings.json`, the hooks and the skills in

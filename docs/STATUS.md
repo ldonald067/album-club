@@ -1,7 +1,7 @@
 # Project Status & Handoff
 
 Living snapshot of where the site is and what's next. Start here in a new
-session. Last updated: 2026-12-10.
+session. Last updated: 2026-12-20.
 
 This file holds **current state, open items and standing decisions** only.
 How things work lives in the topic docs; what happened and when lives in git
@@ -144,150 +144,7 @@ database copy is local, dated 10-31; its GitHub artifact expires on
 2027-01-29. The backup job's schedule is off. Coming back to a real server
 starts at `docs/restart.md`.
 
-## State at the pause (2026-11-03)
-
-Everything below this section is the state when Railway went down. The dated
-checks are past, and the open items and standing decisions still hold.
-
-### The handoff written at the pause
-
-**Production is current: on 2026-10-29 `/api/health` reported `19db3e8`**,
-which is `origin/master`. **Halloween week is live:** on 10-29, at
-1440px wide, the poster was in its Halloween frame with the jack-o'-lantern,
-the error box read Boo.exe, and a badge read "HALLOWEEN IN 2". The Vintage
-Halloween poster measured 15.39:1 for body text and 8.18:1 for the headline.
-
-The 10-22 deploy check, from 23:34 to 23:41 UTC on `4fd5c1d`, found:
-
-- **Wider margin rails: right.** Measured at 1380px wide, both rails are
-  166px and the badges stack one to a row. At 1600 and 1920 both are 240px
-  and the badges tile two to a row at 88×31. Both stay 16px clear of the
-  edge, with no sideways scroll.
-- **The one-person Soundtrack Corner: right on a generated day.** This was
-  10-22's corner, _Emotion_:
-  - The vote brought up the no-call line and the "I'd cue it under…" box,
-    with a film placeholder and a 0/120 counter.
-  - A saved pitch read back with Edit, and focus moved to Edit.
-  - The cue sheet filed the album under Film score and listed the pitch.
-  - With past cues seeded in the browser, the shelves filled from
-    `/api/soundtrack/days`. _Folklore_ (10-19, the club's call) had the gold
-    edge, measured at `rgb(201,162,39)`. The tally read "agree on 1 of 2",
-    and a 07-01 cue was left off.
-  - The vote's POST was answered inside the page, so no test row reached
-    production, and the test cues were cleared afterwards. Do the same on
-    10-29.
-- **Covers: right.** `npm run audit-covers` passes: 400 covers, none dead,
-  and only the five known-right entries listed.
-  - The 10-26 Nina Kraviz and 10-28 Utena images were checked by eye: the
-    Cercle set under the Eiffel Tower, and Utena art.
-  - _Korean R&B Playlist_ (10-24) and _KEXP Live Sessions: Khruangbin_
-    (11-03) carry no image, so they fall back to their emoji on their colour.
-- **Still to see, on its day** (in "Where to pick up" below): the first
-  hand-written corner since the change (today, 10-29) and the 11-03 emoji
-  day. Nobody saw 10-24's emoji, and that day has passed.
-
-**One thing is in flight: the full-album video refetch** (open item 3;
-finished and applied on 2026-12-11, see the handoff above),
-which searches a batch a day into a log and has not touched the catalog yet.
-Day 1 (10-20): 95 albums searched, 48 checked picks kept. 10-21 was not
-run. Day 2 (10-22): 94 searched, 49 picks, five of them edits and turned
-into rules. Day 3 (10-30): 94 searched, 51 picks, ten of them wrong, and three
-older picks dropped once their descriptions were read for the first time.
-`--plan` shows 57 to search, about one day's quota. **The owner runs it by hand: they open a new chat and say
-"run today's batch."** Run `npm run fetch-youtube-ids`, read every new pick's
-title, channel **and description** by eye (a run now prints the description's
-start under each pick; day 3 had a cover marathon, a manual edit and smoothed
-transitions behind clean titles), add a tested rule in
-`lib/youtube-match.js` for any new shape (`TURNED_DOWN` when no words give it
-away), then commit
-`scripts/youtube-refetch.json` by name and push. The quota resets at
-midnight Pacific; a run that hits it stops cleanly and says so. They chose
-this over GitHub Actions or a scheduled task; do not re-offer automation.
-
-No PRs are open. Apart from `master`, the only branch is
-`deadair-content-note` (PR #6, merged), on GitHub and checked out in another
-worktree. Leave it to that session to remove.
-
-**Shipped most recently (10-14 → 10-29)** — each is described in its topic
-doc, and what is still unchecked is in the open items:
-
-- **Dead Air matches Cozy's width (10-29):** from 1280px up, the panel
-  breaks out of the 960px column to 1260px, and the frame grows to 1200
-  wide by 620 tall. On the dev server both tabs measured the same at
-  1440px, and 1280px had no sideways scroll. `docs/components.md` → "Dead
-  Air".
-- **Dead Air’s content note (10-27, PR #6):** it names the blood and no
-  longer mentions gore.
-
-- **A parody 125×125 square in the badge column every day (10-27):**
-  seven era formats drawn in CSS in our own words (punch-the-monkey,
-  millionth listener, tray balloon, fake search, fake download, CLICK
-  HERE, fake warning), each a notice for a club tab, plus a credit line
-  in the disclaimer linking the three exhibitions they were studied
-  from. The real banners were not copied: the museum's screenshots are
-  their owners'. Hidden on a 1380–1411px window under 780px tall, where
-  it would not fit. `docs/components.md` → "Margin rails".
-- **Margin rails audit (10-28),** on the owner's ask, fixed and shipped:
-  the Vintage poster unreadable in four looks (Halloween included,
-  1.19:1), the square repeating the day before one day in five, the
-  column cut off at 1380×760–779, and a skip link that still landed on
-  ten rail tab stops. Tests that could not fail were replaced, and wrong
-  numbers in the docs corrected.
-- **The poster changes costume every week (10-23):** eight 2004 ad
-  formats in turn, each Monday (UTC). Halloween covers 10-24 to 10-31,
-  tabloid has 11-01 alone, and y2k starts 11-02. `docs/components.md` →
-  "Margin rails".
-- **Every catalog cover checked (10-22):**
-  - 47 covers were fixed: 43 that belonged to someone else's record (for
-    example, _Akira_ had a 2024 remix album and _French House Mix_ had
-    _Mickey Mouse Clubhouse_) and four dead links.
-  - Entries with no correct cover are listed in `eval-site`'s `NO_COVER`
-    (23).
-  - `fetch-covers` no longer takes Apple's first search result on trust.
-  - The new `npm run audit-covers` fails on a dead cover.
-  - Details are in `docs/album-data.md` → "Catalog identity".
-- **Catalog identity audit worked through (10-22):**
-  - 26 of the 33 open entries are confirmed, each with its source in the
-    audit's `DECIDED` map.
-  - The Nina Kraviz set was renamed to the one that exists (owner
-    decision).
-  - Six still wait on the owner (open item 1).
-- **Bundle re-measured (10-22):** a fresh visit downloads 228KB, against
-  213KB on 09-03 measured the same way. Nearly all of the growth is the app
-  chunk (+8.8KB), which holds the record and the rails. The generator and
-  lyrics stay off the home path, and nothing needs cutting. Method and
-  breakdown are in `docs/performance.md` → Bundle Budget.
-- **Your own pitch on generated days (10-21):** on a corner with no club
-  call, the vote is followed by a one-line "I'd cue it under…" box, kept in
-  this browser only (`aotd_cue_pitch_<date>`), and the cue sheet lists your
-  pitches under the shelves. `docs/components.md` → "Built for one person".
-- **Soundtrack Corner for one person (10-21):** every hand-written corner
-  makes its own call after you vote, with a running agree tally, and a cue
-  sheet files every album you have called on three shelves of covers.
-  `docs/components.md` → "Built for one person".
-- **Wider margin rails (10-21):** the poster and badge column grow into the
-  margin, up to 240px, instead of a fixed 160px and 120px; the badges tile
-  two to a row. `docs/components.md` → "Margin rails".
-- **The full-album fetcher, rewritten (10-20):** searches the whole catalog,
-  checks every result's title, length and playability before keeping one,
-  logs everything, never edits the catalog. `docs/album-data.md` → the
-  refetch.
-- **A doc audit against the code (10-20):** this file cut to current state,
-  stale counts in the topic docs replaced by pointers to `eval-site`, and
-  open item 3 found not to be blocked — the YouTube key was in `.env` all
-  along.
-- **Margin rails (10-19):** 1990s sidebar junk in the empty margins on
-  windows 1380px wide or more, written from the day's data so it never needs
-  editing. Halloween week (24–31 Oct) dresses it up and bills Dead Air, by
-  the date alone. `docs/components.md` → "Margin rails".
-- **A Dead Air tab (10-18):** `/dead-air` frames the owner's music horror
-  escape room from its own repo and deploy. `docs/components.md` → "Dead
-  Air".
-- **The record's adversarial review, run in full (10-18):** verdict PASS,
-  four findings fixed and verified. Song-day clicks and arm drags aim at the
-  song (10-16, 10-18). `docs/components.md` → "The record on the deck".
-- **Cozy shelf (10-14):** _Welcome to Kagemi_ (itch embed 5062300) replaced
-  the old Kamegi build.
+## Standing guidance
 
 **The record, as it stands** (how it works in `docs/components.md` → "The
 record on the deck"). Every day's record does something, and nothing it does
@@ -326,45 +183,27 @@ files by name and read `git status` first. The rules are in `CLAUDE.md` →
 Workflow; for long parallel work, use a worktree (verified to install, test
 and build cleanly).
 
-**Where to pick up, in this order:**
+**What still needs a person rather than code:**
 
-1. **Two dated looks at the live site** (Halloween was seen live on 10-29,
-   above):
-   - **The next hand-written corner:** the first since the one-person change.
-     10-29 (_Reasonable Doubt_) passed with nothing recorded of it. After the
-     vote, check for "The club went …. You went …", the pitch card tagged
-     "The club's call", and the agree tally.
-   - **11-03:** _KEXP Live Sessions: Khruangbin_ (re-dated 2025 on 10-30)
-     shows its emoji on the record, with KEXP's 35.7-minute set playing as a
-     whole session: every ring, then the run-out.
-   - **11-01:** the poster leaves its Halloween frame for tabloid, the
-     first costume seen to change on production. Y2k follows on Monday
-     11-02.
-2. **One phone check** — only a person can do it (open item 2). The day
-   kinds below hold until the refetch's picks are applied; after that,
-   recompute them.
-   - **Blind Taste Test** on an iPhone and an Android phone.
-   - **A song day** (10-29, 11-01): press Play; tap near the gold band — on
-     a phone any tap on the grooves should play the song, not spin the
-     record; tap the arm without moving it and the song should carry on
-     where it was; drag the arm with a finger and watch the platter keep
-     turning. Whole albums 10-27 and 10-30; the next single is 11-14
-     (_Future Nostalgia_).
-   - **A pattern day** (a picture disc 10-21, a zoetrope 10-22, a spiral
-     10-23): tap the record and watch it spin.
+1. **One phone check** (open item 2). On an iPhone and an Android phone:
+   - **Blind Taste Test.**
+   - **A song day:** press Play; tap near the gold band — on a phone any tap
+     on the grooves should play the song, not spin the record; tap the arm
+     without moving it and the song should carry on where it was; drag the
+     arm with a finger and watch the platter keep turning. Also a whole-album
+     day and a single.
+   - **A pattern day** (a picture disc, a zoetrope, a spiral): tap the record
+     and watch it spin.
    - **Dead Air** (`/dead-air`): start the game in the frame; Full screen and
      Esc on Android (iOS Safari should offer Play in New Tab instead); in
      Safari, check a save made in the frame shows on a direct visit.
-3. **Done: the refetch was searched and applied by 2026-12-11** (open item
-   3). The 13 near misses worth a look were watched and applied on 12-12.
-4. **The catalog's remainder** (open item 1):
+2. **The catalog's remainder** (open item 1):
    - Six entries need the owner's ruling. Ask them; don't decide. A rename
-     or removal has to come before the entry airs: Ravi Shankar 11-25, Lofi Girl 2027-05-12, jinsang 2027-06-14, Boiler Room:
+     or removal has to come before the entry airs: Ravi Shankar (aired
+     2026-11-25), Lofi Girl 2027-05-12, jinsang 2027-06-14, Boiler Room:
      Berlin 2027-07-23, Four Tet 2027-10-03, Liniker 2027-12-14.
    - The _Wolf's Rain_ album facts describe OST 2 instead of the entry's
      OST 1.
-
-   Then everything else below.
 
 **The one open action that needs a human rather than code: nobody has put
 the link anywhere** (open item 4). Re-measured 2026-10-20, the site's
@@ -395,17 +234,21 @@ activity is exactly what it was on 2026-08-22.
 
 ## What this is
 
-Album Of The Day Club — a retro-2004-forum daily-album site. Live at
-https://littlealbumclub.net on Railway (auto-deploys on push to `master`).
-Next.js 16 + React 19 + SQLite (better-sqlite3, WAL). No auth, anonymous,
-localStorage for client state. Seven tab routes render one client component,
-`app/ForumPage.js`; see `CLAUDE.md` for the map and `docs/` for the deep dives.
+Album Of The Day Club — a retro-2004-forum daily-album site. Since 2026-12-10
+it is a free static copy on GitHub Pages,
+https://ldonald067.github.io/album-club/; the Railway site at
+littlealbumclub.net has been offline since 2026-11-03 (`docs/restart.md`).
+Next.js 16 + React 19; the server build adds SQLite (better-sqlite3, WAL). No
+auth, anonymous, localStorage for client state. Seven tab routes render one
+client component, `app/ForumPage.js`; see `CLAUDE.md` for the map and
+`docs/` for the deep dives.
 
 ## Everyday commands
 
 ```bash
 npm run dev                 # local dev
 npm run build               # must pass before pushing
+npm run lint                # eslint-config-next; errors fail CI
 BASE_PATH=/album-club npm run build-static  # the GitHub Pages copy, into out/
 node scripts/serve-static.mjs /album-club   # serve out/ at localhost:4173/album-club/
 npm test                    # node:test — rotation, sampler, guess validation
@@ -421,61 +264,10 @@ npm run soundtrack-corner-report  # corner coverage + air-date queue + generator
 `npm run pin-schedule` and `lib/schedule.json` committed with it**
 (`docs/album-data.md` → "The pinned schedule").
 
-Deploy = push to `master`. That now publishes the GitHub Pages copy (the
+Deploy = push to `master`. That publishes the GitHub Pages copy (the
 "Static copy" workflow): verify with `gh run list` and by loading the page.
-While Railway was live, it was verified with `GET /api/health` (running
-commit SHA, `volumeMounted`, uptime). CI (`.github/workflows/build.yml`, Node 22) runs
-`npm test`, `npm run eval-site`, then `npm run build`.
-
-## Operational facts
-
-- **DB persistence:** a Railway volume is attached; `lib/db.js` writes to
-  `RAILWAY_VOLUME_MOUNT_PATH`. Data survives deploys (verified).
-- **Backups:** `GET /api/backup` (Bearer token only) is pulled daily by
-  `.github/workflows/backup.yml` into a 90-day artifact. Checked 2026-10-20:
-  every run succeeds and uploads a real SQLite file. The cron says 06:00 UTC;
-  GitHub starts it a few hours late. Details in `docs/project.md` → Database
-  Backups.
-- **Deploy "crashed" notifications: rare, not gone.** `instrumentation.js`
-  exits 0 on SIGTERM, which is why these stopped being routine after 2026-07.
-  One still arrived on 2026-08-13. **What the evidence supports:** the exit
-  code alone does not predict them. The `npm error ... signal SIGTERM` line
-  prints after `Stopping Container` on _every_ rollout — it is the `npm`/`sh`
-  wrapper, not Node — yet four deploys that day produced one email. **What is
-  only a hypothesis:** that overlapping deploys trigger it (the flagged
-  container died 53s in while a second push's deploy overlapped it — one
-  correlated event, never isolated). Three practices follow regardless:
-  - **Batch commits; don't push twice within a few minutes.**
-  - **Leave the notification on.** Muting is the only option that can hurt.
-  - **Judge health by `GET /api/health` with a climbing `uptimeSeconds`**,
-    never by log severity — Railway tags all stderr `error`. A single-replica
-    deploy has a real few-second 502 gap mid-swap.
-  - **A push can fail to start a deploy.** `3dba7b9` (2026-10-20) got no
-    deployment at all — not waiting, not skipped — though CI passed; the
-    next push deployed normally in under five minutes and carried it. If
-    `/api/health` has not shown a new SHA after ~5 minutes, look at the
-    service's deployments (the `railway` MCP's `list-deployments`) before
-    assuming a slow build. Railway's GitHub check suite always reads
-    "queued", so it is no signal.
-
-  **If a crash email ever follows a single isolated deploy, that refutes the
-  timing hypothesis — it does not confirm any replacement.** One candidate fix
-  is verified and deliberately shelved: starting without the npm/sh wrapper
-  (`node node_modules/next/dist/bin/next start`, serves correctly and exits 0
-  on a real SIGTERM, checked locally 2026-08-13). It changes the production
-  start path to chase a mechanism the evidence does not support.
-
-- **Server Action probe traffic is external and inert.** Bursts of
-  `Failed to find Server Action "x"` in the deploy logs are a scanner
-  fingerprinting Next.js. This app defines **no** server actions and has no
-  middleware, so the request dies at the manifest lookup. It stops being inert
-  the day a server action is added.
-- **Railway agent tooling is installed.** The `use-railway` skill and a local
-  `railway mcp` server authenticate through the existing CLI login. `get_logs`
-  needs an explicit `service_id` when you also pass a `deployment_id`. **Both
-  repos live in one Railway project** — `album-club` and `cozyfun`. The server
-  also exposes destructive tools (`remove_volume` would target the SQLite
-  volume); do not call that class without asking.
+CI (`.github/workflows/build.yml`, Node 22) runs `npm run lint`, `npm test`,
+`npm run eval-site`, then `npm run build`.
 
 ## Open items
 

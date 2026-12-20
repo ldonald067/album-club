@@ -2,6 +2,8 @@
 
 A retro forum-style website where a new album is featured every day. Rate it, pick vibes, and play daily music games — all anonymous, no accounts needed.
 
+It runs at **https://ldonald067.github.io/album-club/**, a static copy on GitHub Pages with no server behind it. There, every result is your own, kept in your browser: the community views below open only with two or more voters, so they stay closed. The server build (SQLite) is unchanged; `docs/restart.md` brings it back.
+
 ## Features
 
 - **Daily Album** — a different album every day from a hand-curated rotation
@@ -33,6 +35,8 @@ cd album-club
 npm install
 npm run dev
 ```
+
+Before committing: `npm run lint && npm test && npm run build`.
 
 Open http://localhost:3000. The SQLite database creates itself on first request.
 

@@ -12,18 +12,18 @@ npm install              # includes a better-sqlite3 native build
 npm run dev              # localhost:3000
 npm test                 # node:test — rotation, sampler, guess validation
 npm run build            # must pass before pushing
+npm run lint             # eslint-config-next; errors fail CI
 npm run eval-site        # data guardrails; also prints live pool counts
 ```
 
 ## Workflow
 
-**The site has been offline since 2026-11-03.** Before anything else, read `docs/restart.md`.
-While the site is down, pushing to `master` deploys only the free static copy on
-GitHub Pages (`.github/workflows/pages.yml`; `docs/restart.md` → the static copy).
+**The Railway site has been offline since 2026-11-03.** Before anything else, read
+`docs/restart.md`. Pushing to `master` deploys only the free static copy on GitHub
+Pages (`.github/workflows/pages.yml`; `docs/restart.md` → the static copy). Once
+Railway is back, a push deploys production there again (`docs/project.md`).
 
-**Pushing to `master` deploys production** (Railway auto-deploys — see `docs/project.md`).
-
-YOU MUST run `npm test && npm run build` before committing, plus `npm run eval-site`
+YOU MUST run `npm run lint && npm test && npm run build` before committing, plus `npm run eval-site`
 for anything touching album or lyric data — it exits nonzero on real faults. Only
 if they pass: `git add <the files you changed> && git commit -m "description" && git push`.
 Use a feature branch + PR for risky changes.
