@@ -202,9 +202,9 @@ function ActivityStatusNote({ children, tone = "default" }) {
   );
 }
 
-/** Album autocomplete input with dropdown suggestions + keyboard navigation */
 /**
- * A saved game round, or null if the stored value can't be trusted.
+ * A saved game round, or null if the stored value can't be trusted. Takes
+ * localStorage.getItem's result as it is: no saved round (null) gives null.
  *
  * JSON.parse only rejects malformed text. Well-formed JSON of the wrong shape —
  * an older build's format, a partial write — used to reach setGuesses() and
@@ -229,6 +229,7 @@ function readSavedRound(raw) {
   }
 }
 
+/** Album autocomplete input with dropdown suggestions + keyboard navigation */
 function AlbumAutocomplete({
   guesses,
   currentGuess,
@@ -2130,18 +2131,14 @@ function GuessGame() {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(`aotd_guess_${todayKey}`);
-    if (saved) {
-      try {
-        const state = readSavedRound(saved);
-        if (!state) return;
-        setGuesses(state.guesses);
-        setCluesRevealed(Math.min(state.guesses.length + 2, 6));
-        setGameOver(state.gameOver);
-        setSolved(state.solved);
-      } catch {
-        // Corrupt saved state — start the day fresh
-      }
+    const state = readSavedRound(
+      localStorage.getItem(`aotd_guess_${todayKey}`),
+    );
+    if (state) {
+      setGuesses(state.guesses);
+      setCluesRevealed(Math.min(state.guesses.length + 2, 6));
+      setGameOver(state.gameOver);
+      setSolved(state.solved);
     }
     loadJson("/api/guess")
       .then((d) => setStats(d.stats))
@@ -2361,17 +2358,13 @@ function CoverChallenge({ fallbackNote = null }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(`aotd_cover_${todayKey}`);
-    if (saved) {
-      try {
-        const state = readSavedRound(saved);
-        if (!state) return;
-        setGuesses(state.guesses);
-        setGameOver(state.gameOver);
-        setSolved(state.solved);
-      } catch {
-        // Corrupt saved state — start the day fresh
-      }
+    const state = readSavedRound(
+      localStorage.getItem(`aotd_cover_${todayKey}`),
+    );
+    if (state) {
+      setGuesses(state.guesses);
+      setGameOver(state.gameOver);
+      setSolved(state.solved);
     }
     loadJson(`/api/guess?type=cover`)
       .then((d) => setStats(d.stats))
@@ -2574,17 +2567,13 @@ function HeardleGame() {
   const timerRef = useRef(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem(`aotd_heardle_${todayKey}`);
-    if (saved) {
-      try {
-        const state = readSavedRound(saved);
-        if (!state) return;
-        setGuesses(state.guesses);
-        setGameOver(state.gameOver);
-        setSolved(state.solved);
-      } catch {
-        // Corrupt saved state — start the day fresh
-      }
+    const state = readSavedRound(
+      localStorage.getItem(`aotd_heardle_${todayKey}`),
+    );
+    if (state) {
+      setGuesses(state.guesses);
+      setGameOver(state.gameOver);
+      setSolved(state.solved);
     }
     loadJson(`/api/guess?type=heardle`)
       .then((d) => setStats(d.stats))
@@ -2907,17 +2896,13 @@ function LyricGame() {
   }, []);
 
   useEffect(() => {
-    const saved = localStorage.getItem(`aotd_lyric_${todayKey}`);
-    if (saved) {
-      try {
-        const state = readSavedRound(saved);
-        if (!state) return;
-        setGuesses(state.guesses);
-        setGameOver(state.gameOver);
-        setSolved(state.solved);
-      } catch {
-        // Corrupt saved state — start the day fresh
-      }
+    const state = readSavedRound(
+      localStorage.getItem(`aotd_lyric_${todayKey}`),
+    );
+    if (state) {
+      setGuesses(state.guesses);
+      setGameOver(state.gameOver);
+      setSolved(state.solved);
     }
     loadJson(`/api/guess?type=lyric`)
       .then((d) => setStats(d.stats))
@@ -3215,17 +3200,13 @@ function ScrambleGame() {
   }, [puzzleAlbum]);
 
   useEffect(() => {
-    const saved = localStorage.getItem(`aotd_scramble_${todayKey}`);
-    if (saved) {
-      try {
-        const state = readSavedRound(saved);
-        if (!state) return;
-        setGuesses(state.guesses);
-        setGameOver(state.gameOver);
-        setSolved(state.solved);
-      } catch {
-        // Corrupt saved state — start the day fresh
-      }
+    const state = readSavedRound(
+      localStorage.getItem(`aotd_scramble_${todayKey}`),
+    );
+    if (state) {
+      setGuesses(state.guesses);
+      setGameOver(state.gameOver);
+      setSolved(state.solved);
     }
     loadJson(`/api/guess?type=scramble`)
       .then((d) => setStats(d.stats))
