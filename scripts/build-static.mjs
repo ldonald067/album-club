@@ -134,6 +134,32 @@ fs.writeFileSync(
 // GitHub Pages would hide _next/ from Jekyll otherwise
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 
+// The social cards. The export writes each one as a file named
+// opengraph-image, with no extension, and GitHub Pages types a file by its
+// extension: it served the cards as application/octet-stream. Each card
+// takes .png, and the pages and their payloads point at the new name.
+let cards = 0;
+for (const file of fs.readdirSync(out, { recursive: true })) {
+  const full = path.join(out, file);
+  if (path.basename(file) === "opengraph-image") {
+    fs.renameSync(full, `${full}.png`);
+    cards++;
+  } else if (/\.(html|txt)$/.test(file)) {
+    const source = fs.readFileSync(full, "utf8");
+    if (source.includes("/opengraph-image?")) {
+      fs.writeFileSync(
+        full,
+        source.replaceAll("/opengraph-image?", "/opengraph-image.png?"),
+      );
+    }
+  }
+}
+if (cards === 0) {
+  throw new Error(
+    "No opengraph-image in out/. The cards moved; check this script against the export.",
+  );
+}
+
 // 5. Back into the checkout
 const target = path.join(repo, "out");
 fs.rmSync(target, { recursive: true, force: true });
