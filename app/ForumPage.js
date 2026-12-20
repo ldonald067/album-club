@@ -25,7 +25,7 @@ import {
   getGameType,
   scrambleArtist,
 } from "@/lib/albums";
-import { loadJson } from "@/lib/safe-fetch";
+import { loadJson, postJson } from "@/lib/safe-fetch";
 import { withBase } from "@/lib/base-path";
 import { songBandGradient, trackBandsGradient } from "@/lib/vinyl-bands";
 import {
@@ -583,16 +583,7 @@ function RateReveal({ albumKey }) {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/rate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rating: myRating }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/rate", { rating: myRating });
       localStorage.setItem(`aotd_rated_${albumKey}`, myRating.toString());
       window.dispatchEvent(new Event("aotd-activity"));
       setLocking(true);
@@ -903,16 +894,7 @@ function PlaylistPoll({ albumKey }) {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/playlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vote }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/playlist", { vote });
       localStorage.setItem(`aotd_playlist_${albumKey}`, vote ? "yes" : "no");
       window.dispatchEvent(new Event("aotd-activity"));
       setLocking(true);
@@ -1072,16 +1054,7 @@ const VersusMatchup = memo(function VersusMatchup() {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/matchup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "versus", pick }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/matchup", { type: "versus", pick });
       localStorage.setItem(`aotd_versus_${todayKey}`, pick);
       window.dispatchEvent(new Event("aotd-activity"));
       fireConfetti({ particleCount: 25, spread: 35 });
@@ -1509,16 +1482,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
       }
     });
     try {
-      const res = await fetch("/api/matchup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "taste", pick }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/matchup", { type: "taste", pick });
       localStorage.setItem(`aotd_taste_${todayKey}`, pick);
       window.dispatchEvent(new Event("aotd-activity"));
       fireConfetti({ particleCount: 40, spread: 50 });
@@ -1856,16 +1820,7 @@ function VibeCheck({ albumKey }) {
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/vibe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vibes: selected }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/vibe", { vibes: selected });
       localStorage.setItem(`aotd_vibed_${albumKey}`, JSON.stringify(selected));
       // The real record exists now; the draft would only shadow it
       localStorage.removeItem(`aotd_draft_vibes_${albumKey}`);
@@ -2157,18 +2112,10 @@ function GuessGame() {
     if (isGameOver) window.dispatchEvent(new Event("aotd-activity"));
   };
 
-  const postResult = async (attempts, isSolved) => {
-    try {
-      const res = await fetch("/api/guess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attempts, solved: isSolved }),
-      });
-      if (res.ok) setStats((await res.json()).stats);
-    } catch {
-      // Silently fail — stats are non-critical for gameplay
-    }
-  };
+  const postResult = (attempts, isSolved) =>
+    postJson("/api/guess", { attempts, solved: isSolved })
+      .then((d) => setStats(d.stats))
+      .catch(() => {});
 
   const submitGuess = async () => {
     const guess = currentGuess.trim();
@@ -2383,16 +2330,10 @@ function CoverChallenge({ fallbackNote = null }) {
     if (isGameOver) window.dispatchEvent(new Event("aotd-activity"));
   };
 
-  const postResult = async (attempts, isSolved) => {
-    try {
-      const res = await fetch("/api/guess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attempts, solved: isSolved, type: "cover" }),
-      });
-      if (res.ok) setStats((await res.json()).stats);
-    } catch {}
-  };
+  const postResult = (attempts, isSolved) =>
+    postJson("/api/guess", { attempts, solved: isSolved, type: "cover" })
+      .then((d) => setStats(d.stats))
+      .catch(() => {});
 
   const submitGuess = () => {
     const guess = currentGuess.trim();
@@ -2676,16 +2617,10 @@ function HeardleGame() {
     if (isGameOver) window.dispatchEvent(new Event("aotd-activity"));
   };
 
-  const postResult = async (attempts, isSolved) => {
-    try {
-      const res = await fetch("/api/guess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attempts, solved: isSolved, type: "heardle" }),
-      });
-      if (res.ok) setStats((await res.json()).stats);
-    } catch {}
-  };
+  const postResult = (attempts, isSolved) =>
+    postJson("/api/guess", { attempts, solved: isSolved, type: "heardle" })
+      .then((d) => setStats(d.stats))
+      .catch(() => {});
 
   const submitGuess = () => {
     const guess = currentGuess.trim();
@@ -3009,16 +2944,10 @@ function LyricGame() {
     if (isGameOver) window.dispatchEvent(new Event("aotd-activity"));
   };
 
-  const postResult = async (attempts, isSolved) => {
-    try {
-      const res = await fetch("/api/guess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attempts, solved: isSolved, type: "lyric" }),
-      });
-      if (res.ok) setStats((await res.json()).stats);
-    } catch {}
-  };
+  const postResult = (attempts, isSolved) =>
+    postJson("/api/guess", { attempts, solved: isSolved, type: "lyric" })
+      .then((d) => setStats(d.stats))
+      .catch(() => {});
 
   const submitGuess = () => {
     const guess = currentGuess.trim();
@@ -3225,20 +3154,10 @@ function ScrambleGame() {
     if (isGameOver) window.dispatchEvent(new Event("aotd-activity"));
   };
 
-  const postResult = async (attempts, isSolved) => {
-    try {
-      const res = await fetch("/api/guess", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          attempts,
-          solved: isSolved,
-          type: "scramble",
-        }),
-      });
-      if (res.ok) setStats((await res.json()).stats);
-    } catch {}
-  };
+  const postResult = (attempts, isSolved) =>
+    postJson("/api/guess", { attempts, solved: isSolved, type: "scramble" })
+      .then((d) => setStats(d.stats))
+      .catch(() => {});
 
   const submitGuess = async () => {
     const guess = currentGuess.trim();

@@ -15,7 +15,7 @@ import {
   savePitch,
 } from "@/lib/cue-sheet";
 import { getGameType, getTodayKey, VIBES } from "@/lib/albums";
-import { loadJson } from "@/lib/safe-fetch";
+import { loadJson, postJson } from "@/lib/safe-fetch";
 import { readStoredVote } from "@/lib/stored-vote";
 
 const GAME_LABELS = {
@@ -380,16 +380,7 @@ function CueVote({
     setSubmitting(true);
     setError(null);
     try {
-      const res = await fetch("/api/soundtrack", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pick }),
-      });
-      if (!res.ok) {
-        const msg = (await res.json().catch(() => ({}))).error;
-        throw new Error(msg || "Failed to submit");
-      }
-      const data = await res.json();
+      const data = await postJson("/api/soundtrack", { pick });
       localStorage.setItem(storageKey, pick);
       window.dispatchEvent(new Event("aotd-activity"));
       setMyPick(pick);
