@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { getListenUrl } from "@/lib/albums";
 import { withBase } from "@/lib/base-path";
 
@@ -68,6 +68,8 @@ function loadWebamp() {
 export default function WebampView({ album, onClose }) {
   const hostRef = useRef(null);
   const [status, setStatus] = useState("loading");
+  // Webamp boots once; its close button calls whatever onClose is current
+  const close = useEffectEvent(() => onClose?.());
 
   useEffect(() => {
     let disposed = false;
@@ -87,7 +89,7 @@ export default function WebampView({ album, onClose }) {
         /* Closing Webamp's own window would otherwise leave this view selected
            with nothing on screen and no way back except the dropdown. */
         instance.onClose(() => {
-          if (!disposed && typeof onClose === "function") onClose();
+          if (!disposed) close();
         });
 
         await instance.renderWhenReady(hostRef.current);

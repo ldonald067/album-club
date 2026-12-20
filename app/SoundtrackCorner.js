@@ -388,7 +388,7 @@ function CueVote({
   if (myPick && !results) {
     return (
       <div className="soundtrack-vote" role="status">
-        Vote's in — fetching the room...{" "}
+        Vote&apos;s in — fetching the room...{" "}
         <button
           type="button"
           className="results-pending-retry"

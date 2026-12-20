@@ -3,6 +3,7 @@
 import React, {
   useCallback,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
   useRef,
   useState,
@@ -115,8 +116,8 @@ export default function AlbumPlayback({
 
   const hasAudio = Boolean(album.youtubeId);
 
-  const finishRef = useRef(onPlayedThrough);
-  finishRef.current = onPlayedThrough;
+  // Effect events: each call sees the latest callback the parent passed
+  const reportFinish = useEffectEvent((heard) => onPlayedThrough?.(heard));
 
   /** Count what was heard since the last count (lib/needle.js), and start
       the next one from here if the record is still playing. */
@@ -255,7 +256,7 @@ export default function AlbumPlayback({
               resumeRef.current = 0;
               setElapsed(durationRef.current);
               setRunout(true);
-              finishRef.current?.(heard);
+              reportFinish(heard);
               clearTimeout(runoutTimerRef.current);
               runoutTimerRef.current = setTimeout(() => {
                 setRunout(false);
@@ -330,18 +331,16 @@ export default function AlbumPlayback({
       : started
         ? "paused"
         : "off";
-  const deckRef = useRef(onDeckChange);
-  deckRef.current = onDeckChange;
+  const reportDeck = useEffectEvent((state) => onDeckChange?.(state));
   useEffect(() => {
-    deckRef.current?.(failed ? "off" : deck);
+    reportDeck(failed ? "off" : deck);
   }, [deck, failed]);
   // Unmounting — the Webamp view, a tab change — puts the record away.
-  useEffect(() => () => deckRef.current?.("off"), []);
+  useEffect(() => () => reportDeck("off"), []);
 
-  const progressRef = useRef(onProgress);
-  progressRef.current = onProgress;
+  const reportProgress = useEffectEvent((share) => onProgress?.(share));
   useEffect(() => {
-    progressRef.current?.(duration > 0 ? elapsed / duration : 0);
+    reportProgress(duration > 0 ? elapsed / duration : 0);
   }, [elapsed, duration]);
 
   /* Only tick while something is actually playing. Each tick also counts

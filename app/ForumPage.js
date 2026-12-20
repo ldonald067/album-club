@@ -567,7 +567,6 @@ function RateReveal({ albumKey }) {
       setRevealed(true);
       loadResults();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [albumKey]);
 
   const submit = async () => {
@@ -877,7 +876,6 @@ function PlaylistPoll({ albumKey }) {
       setSubmitted(true);
       loadResults();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [albumKey]);
 
   const submit = async (vote) => {
@@ -1037,7 +1035,6 @@ const VersusMatchup = memo(function VersusMatchup() {
       setSubmitted(true);
       loadResults();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todayKey]);
 
   const submit = async (pick) => {
@@ -1270,7 +1267,6 @@ const BlindTasteTest = memo(function BlindTasteTest() {
       setSubmitted(true);
       loadResults();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [todayKey]);
 
   /* The minute counts from real playback. A pause or stop from anywhere —
@@ -1303,6 +1299,42 @@ const BlindTasteTest = memo(function BlindTasteTest() {
     if (state === YTState.PAUSED || state === YTState.ENDED) setStarting(false);
     clearTimeout(timerRef.current);
     timerRef.current = null;
+  };
+
+  const startClip = (side) => {
+    const player = side === "A" ? playerARef.current : playerBRef.current;
+    const timerRef = side === "A" ? timerARef : timerBRef;
+    const otherPlayer = side === "A" ? playerBRef.current : playerARef.current;
+    const otherTimerRef = side === "A" ? timerBRef : timerARef;
+    if (!player) return;
+    pendingSideRef.current = null;
+
+    // Pause other player. Its timer has to go too: pausing does not cancel it,
+    // so it would still fire a minute later and mark that clip listened —
+    // crediting a clip the visitor switched away from after a few seconds.
+    if (otherPlayer?.pauseVideo) {
+      try {
+        otherPlayer.pauseVideo();
+      } catch {}
+    }
+    clearTimeout(otherTimerRef.current);
+    otherTimerRef.current = null;
+    if (side === "A") {
+      setPlayingB(false);
+      setStartingB(false);
+    } else {
+      setPlayingA(false);
+      setStartingA(false);
+    }
+
+    // Each play is a fresh minute from the top; onClipState starts it once
+    // YouTube confirms the sound is actually playing.
+    clearTimeout(timerRef.current);
+    timerRef.current = null;
+    if (side === "A") setStartingA(true);
+    else setStartingB(true);
+    player.seekTo(0, true);
+    player.playVideo();
   };
 
   // Load YouTube IFrame API + two players — only once a clip has been asked for
@@ -1399,8 +1431,8 @@ const BlindTasteTest = memo(function BlindTasteTest() {
 
     return () => {
       cancelled = true;
-      clearTimeout(timerARef.current);
-      clearTimeout(timerBRef.current);
+      // Timer ids, not nodes: the one live at teardown is the one to clear
+      [timerARef, timerBRef].forEach((ref) => clearTimeout(ref.current));
       [playerARef, playerBRef].forEach((ref) => {
         if (ref.current?.destroy) {
           try {
@@ -1410,7 +1442,6 @@ const BlindTasteTest = memo(function BlindTasteTest() {
         ref.current = null;
       });
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [armed, submitted, albumA.youtubeId, albumB.youtubeId]);
 
   /* First click builds the players and remembers what to do when they arrive;
@@ -1422,42 +1453,6 @@ const BlindTasteTest = memo(function BlindTasteTest() {
       return;
     }
     startClip(side);
-  };
-
-  const startClip = (side) => {
-    const player = side === "A" ? playerARef.current : playerBRef.current;
-    const timerRef = side === "A" ? timerARef : timerBRef;
-    const otherPlayer = side === "A" ? playerBRef.current : playerARef.current;
-    const otherTimerRef = side === "A" ? timerBRef : timerARef;
-    if (!player) return;
-    pendingSideRef.current = null;
-
-    // Pause other player. Its timer has to go too: pausing does not cancel it,
-    // so it would still fire a minute later and mark that clip listened —
-    // crediting a clip the visitor switched away from after a few seconds.
-    if (otherPlayer?.pauseVideo) {
-      try {
-        otherPlayer.pauseVideo();
-      } catch {}
-    }
-    clearTimeout(otherTimerRef.current);
-    otherTimerRef.current = null;
-    if (side === "A") {
-      setPlayingB(false);
-      setStartingB(false);
-    } else {
-      setPlayingA(false);
-      setStartingA(false);
-    }
-
-    // Each play is a fresh minute from the top; onClipState starts it once
-    // YouTube confirms the sound is actually playing.
-    clearTimeout(timerRef.current);
-    timerRef.current = null;
-    if (side === "A") setStartingA(true);
-    else setStartingB(true);
-    player.seekTo(0, true);
-    player.playVideo();
   };
 
   const submit = async (pick) => {
@@ -1770,7 +1765,6 @@ function VibeCheck({ albumKey }) {
     } catch {
       // Private mode or a mangled entry — an empty selection is fine
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [albumKey]);
 
   const toggle = (label) => {
@@ -1939,7 +1933,7 @@ function VibeCheck({ albumKey }) {
         {submitted && results && !roomHasOthers && (
           <div className="vibe-agreement">
             <span className="vibe-agree-item">
-              You're first to call it today.
+              You&apos;re first to call it today.
             </span>
           </div>
         )}
@@ -2829,7 +2823,7 @@ function LyricGame() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, []);
+  }, [dailyLyricAlbum]);
 
   useEffect(() => {
     const state = readSavedRound(
