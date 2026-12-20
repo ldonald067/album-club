@@ -4,6 +4,7 @@ import { SOUNDTRACK_OVERRIDES } from "../lib/soundtrack-corner-data.js";
 import { SECTIONS } from "../app/sections.js";
 import { catalogFingerprint } from "../lib/catalog-fingerprint.js";
 import { MAX_TRACKS } from "../lib/vinyl-bands.js";
+import { titlesAgree } from "../lib/title-match.js";
 import {
   buildSoundtrackCorner,
   getAngleLabel,
@@ -65,27 +66,6 @@ function groupCounts(items, getKey) {
 /* Mirrors scripts/fetch-album-facts.mjs. Deliberately a copy rather than an
    import: this exists to catch the fetcher's output being wrong, and a check
    that shares its subject's code cannot do that if the shared part is the bug. */
-function normalizeTitle(value) {
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/^the\s+/, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
-function titlesAgree(catalogTitle, candidateTitle) {
-  const left = normalizeTitle(catalogTitle);
-  const right = normalizeTitle(candidateTitle);
-  if (!left || !right) return false;
-  if (left === right) return true;
-  if (!left.includes(right) && !right.includes(left)) return false;
-  const [shorter, longer] =
-    left.length < right.length ? [left, right] : [right, left];
-  return longer.length <= shorter.length * 2;
-}
-
 function getDecadeLabel(year) {
   return `${Math.floor(year / 10) * 10}s`;
 }
@@ -449,9 +429,9 @@ printSection("Album facts");
        several catalog entries abbreviate a longer real title ("Bon Iver" for
        "Bon Iver, Bon Iver", "Plantasia" for "Mother Earth's Plantasia"). As a
        hard check this fired nine times and eight were benign, which is the
-       kind of guardrail people learn to scroll past. The strict title rule
-       still runs where it can act on the answer: inside the fetcher, before
-       anything is written. */
+       kind of guardrail people learn to scroll past. The same rule
+       (lib/title-match.js) turns a candidate down where it can act on the
+       answer: inside the fetcher, before anything is written. */
     if (facts.releaseTitle && !titlesAgree(album.title, facts.releaseTitle)) {
       factNotes.push(`${key} ← "${facts.releaseTitle}"`);
     }
