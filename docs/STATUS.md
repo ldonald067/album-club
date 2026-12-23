@@ -1,7 +1,7 @@
 # Project Status & Handoff
 
 Living snapshot of where the site is and what's next. Start here in a new
-session. Last updated: 2026-12-22.
+session. Last updated: 2026-12-23.
 
 This file holds **current state, open items and standing decisions** only.
 How things work lives in the topic docs; what happened and when lives in git
@@ -359,11 +359,6 @@ add new ones at the end.
    `.github/workflows/pages.yml` would close that. The cost is that a daily
    rebuild could then fail on a check, and the site would run on its day files
    until someone looked. Not raised with the owner before 2026-12-22.
-
-10. **Two skills are out of date (found 2026-12-22).** `/deploy` still
-    describes Railway and verifies with `/api/health` on the dead domain:
-    follow "Deploys" above instead. `/add-album` leaves `npm run lint` out of
-    its final checks.
 
 ## Standing decisions — do not "fix" these
 

@@ -36,7 +36,7 @@ The user provides album name(s) and/or artist(s). If details are incomplete, sea
 6. **Run `npm run eval-site`.** This is the guardrail for album data and it
    exits nonzero on real faults: duplicate accent colours or cover emoji, a
    missing or non-https image, and pool-size interactions with the game cadence.
-   `npm test && npm run build` too, per `CLAUDE.md`
+   `npm run lint && npm test && npm run build` too, per `CLAUDE.md`
 7. Report what was added and the new total album count
 8. Note: adding albums reshuffles every **unrecorded** day (the rotation is a year-seeded permutation over `ALBUMS.length`); recorded days, the Archive among them, stay put
 
