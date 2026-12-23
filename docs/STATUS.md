@@ -8,22 +8,23 @@ How things work lives in the topic docs; what happened and when lives in git
 history (`git log`, and this file's own history for the long-form narrative
 it used to carry).
 
-## Handoff — read this first (2026-12-22)
+## Handoff — read this first (2026-12-23)
 
 **The site is a free static copy on GitHub Pages:
 https://ldonald067.github.io/album-club/.** The owner works on it as a hobby,
 at no cost. The Railway server at littlealbumclub.net has been offline since
 2026-11-03.
 
-**Nothing is in flight.** Checked 2026-12-22: `master` is deployed, the daily
+**Nothing is in flight.** Checked 2026-12-23: `master` is deployed, the daily
 rebuild passes, and there are no open PRs. The site runs by itself.
 
-**The last work was a code audit (2026-12-19/20, `57e66c2..756e8d9`).** Nine
-findings were fixed, one commit each. What they changed for new code is in
-the rules below; what was left alone is open item 8.
+**The last work was a code, visual and UX audit (2026-12-23).** Its eight bugs
+and the copy that promised a crowd are fixed; the smaller polish the owner did
+not pick is open item 10. A code audit came just before it (2026-12-19/20,
+`57e66c2..756e8d9`); what that left alone is open item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are
-item 8 (code), item 1 (needs their ruling; the first deadline is 2027-05-12)
+items 8 (code) and 10 (polish), item 1 (needs their ruling; the first deadline is 2027-05-12)
 and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
@@ -71,6 +72,11 @@ and item 2 (needs their phone).
   `test/storage-keys.test.mjs`, or the tests fail. Never rename one.
 - A callback prop called from an effect goes through `useEffectEvent`, as in
   `app/AlbumPlayback.js`. Lint fails on a ref written during render.
+- Copy that mentions other voters has to be true on the static copy too, where
+  there never are any: gate it on a second vote, or read `STATIC_COPY` from
+  `lib/static-copy.js`.
+- Album titles and guesses are compared through `lib/guess-match.js`, never
+  with a bare `toLowerCase()`.
 - Page data comes from `dayProps()` in `lib/page-props.js`. Both the server
   page and the day files use it. eval-site checks its `playsWholeAlbum` and
   `albumSong` props there. Tab titles live in `app/section-copy.js`.
@@ -245,6 +251,8 @@ add new ones at the end.
      Verified on desktop with a simulated block; automation cannot produce a
      real phone tap. `docs/components.md` → "Blind Taste Test players are
      lazy".
+   - **Heardle** (12-24): "1s" should be a full second of sound, on the first
+     tap or a second one, and the video must not open full screen.
    - **A song day** (2027-01-05, 01-21, 01-30): press Play; tap near the gold
      band — on a phone any tap on the grooves should play the song, not spin
      the record; tap the arm without moving it and the song should carry on
@@ -359,6 +367,21 @@ add new ones at the end.
    `.github/workflows/pages.yml` would close that. The cost is that a daily
    rebuild could then fail on a check, and the site would run on its day files
    until someone looked. Not raised with the owner before 2026-12-22.
+
+10. **Polish left from the 2026-12-23 audit.** The owner chose "bugs and copy"
+    and was shown these; ask before starting one.
+    - No 404 page of the site's own (`app/not-found.js`), so a bad address has
+      no way home.
+    - The footer's email domain had no mail records, so mail to it is probably
+      lost.
+    - On phones, puzzle inputs are 12px, which makes iPhones zoom in; the red
+      button's text sits off centre; menu icons touch their labels.
+    - Default skin, measured: the visit rank text is 3.73:1 and the streak
+      badge 4.47:1, both under 4.5:1. Vintage passes.
+    - Keyboard focus drops to the top of the page after a rating or vibes are
+      submitted.
+    - Next.js 16.3.0 has security advisories fixed by 16.5.3. They matter for
+      a server, not the static copy: upgrade before Railway returns.
 
 ## Standing decisions — do not "fix" these
 

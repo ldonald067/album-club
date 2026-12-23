@@ -650,10 +650,30 @@ failures += printGuardrail(
   "Corner and daily loop cross-link both ways",
   "Home should tease the corner; the corner should hand people back to today's game.",
 );
+/* The guessing games' players are hidden, but YouTube titles an iframe with
+   its video's name and iOS opens a video full screen unless told not to.
+   Either one gives the answer away, and neither shows in a desktop browser. */
+{
+  const players = forumSource.match(/new window\.YT\.Player\(/g)?.length ?? 0;
+  const inline = forumSource.match(/playsinline: 1/g)?.length ?? 0;
+  const hosts = ["heardle-player", "taste-player-a"].filter((id) =>
+    new RegExp(`<div\\s+inert[^>]*>\\s*<div id="${id}"`).test(forumSource),
+  ).length;
+  failures += printGuardrail(
+    players > 0 && inline === players && hosts === 2,
+    "The hidden players do not give the answer away",
+    `${players} players, ${inline} with playsinline, ${hosts} of 2 mount points inert. A screen reader reads the iframe's title otherwise.`,
+  );
+}
 failures += printGuardrail(
-  forumSource.includes(
-    "Pick your number, lock it in, then see where the room landed.",
-  ) &&
+  !/totalPlayers > 0/.test(forumSource) &&
+    (forumSource.match(/results\.total > 1 \?/g)?.length ?? 0) >= 3 &&
+    soundtrackCornerSource.includes("results.total > 1 &&"),
+  "No activity reports a room of one",
+  "A single vote is the visitor's own. The split bars and the solve rate wait for a second one.",
+);
+failures += printGuardrail(
+  forumSource.includes("Pick your number and lock it in. No take-backs.") &&
     forumSource.includes("Pick up to 3 moods that actually fit the record.") &&
     forumSource.includes("Start broad, then tighten up."),
   "Core activity prompts have been tuned",

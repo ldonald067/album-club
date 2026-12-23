@@ -6,6 +6,8 @@
    Home and Soundtrack Corner are the two tabs that are genuinely about today's
    record, so those two carry it in the title. The rest are about the club. */
 
+import { STATIC_COPY } from "../lib/static-copy.js";
+
 const COPY = {
   home: (album) => ({
     title: `${album.title} by ${album.artist} — Album Of The Day Club`,
@@ -13,7 +15,7 @@ const COPY = {
   }),
   soundtrack: (album) => ({
     title: `Soundtrack Corner: ${album.title} — Album Of The Day Club`,
-    description: `Where does ${album.title} by ${album.artist} belong tonight — a game, a film, or a TV show? Cast today's cue and see what the room picked.`,
+    description: `Where does ${album.title} by ${album.artist} belong tonight — a game, a film, or a TV show? Cast today's cue, then read the club's case.`,
   }),
   cozy: () => ({
     title: "Cozy Vibes — Album Of The Day Club",
@@ -28,12 +30,13 @@ const COPY = {
   archive: () => ({
     title: "Archive — Album Of The Day Club",
     description:
-      "The last 30 days of the club: every album that has aired, with the cue each day was voted into.",
+      "The last 30 days of the club: every album that has aired, and the cues cast for them.",
   }),
   stats: () => ({
     title: "Club Stats — Album Of The Day Club",
-    description:
-      "How the room has voted so far — ratings, vibes, puzzle plays and the long game.",
+    description: STATIC_COPY
+      ? "Your own numbers so far: ratings, vibes, puzzle plays and your average."
+      : "How the room has voted so far — ratings, vibes, puzzle plays and the long game.",
   }),
   faq: () => ({
     title: "FAQ — Album Of The Day Club",

@@ -64,6 +64,13 @@ number four ways: Average (theirs), Total 1, **Rated Higher Than 0%**, and ten
 bars growing in one after another with nine at zero. Same rule Vibe Check
 already follows. The full view returns on its own once a second rating exists.
 
+**Every activity follows it now (2026-12-23):** the Playlist Poll, Taste Test
+and Soundtrack Corner bars, the "players solved it today" line, the Solve
+Distribution chart and the recap's Community figures all wait for a second
+voter. `eval-site` checks it. Where a line would promise a crowd that the
+static copy can never have, it reads `STATIC_COPY` (`lib/static-copy.js`) and
+says something true there instead; the server build keeps its wording.
+
 ### The record on the deck
 
 The hero's vinyl reflects playback. `AlbumPlayback` reports `onDeckChange`
@@ -310,6 +317,14 @@ verified by pointing today's ids at a dead video in a scratch edit: Heardle
 handed over to Cover Art, and the Taste Test showed its note with no stuck
 buttons and no React errors from the removed player nodes.
 
+### The hidden players must not give the answer away
+
+YouTube titles its iframe with the video's name and leaves it in the tab
+order, so a screen reader announced Heardle's answer and both Taste Test
+clips. The mount points sit inside an `inert` element, which hides them from
+both and does not stop the sound. `playsinline: 1` matters for the same
+reason: iOS otherwise opens the video full screen. `eval-site` checks both.
+
 ### Blind Taste Test players are lazy
 
 The two YouTube players are created on the **first Play click**, not on mount.
@@ -333,6 +348,8 @@ reads "Starting... tap if silent" and stays enabled: a second tap calls
 `playVideo()` inside a real gesture. The players carry `playsinline: 1` so iOS
 plays inline. Verified on desktop, including a simulated block (nothing
 credited after 73s, second tap plays); **not yet verified on a real phone.**
+Heardle works the same way since 2026-12-23, and also pauses a player that
+starts when no clip was asked for.
 
 ### `useDraft(key, value, setValue, active)`
 
@@ -369,15 +386,15 @@ Three small shared components eliminate duplication across the core game/activit
 
 ### `GuessHistory({ guesses, checkFn })`
 
-Renders guess attempt list with correct/wrong styling. `checkFn` defaults to exact title match, but LyricGame passes a custom `isCorrectGuess` that normalizes whitespace/punctuation.
+Renders guess attempt list with correct/wrong styling. `checkFn` defaults to exact title match, but LyricGame passes its own, `fillsBlanks` from `lib/lyric-puzzle.js`.
 
 ### `ActivityStatusNote({ children, tone })`
 
 Small inline status callout for authored loading/error/fallback states. Used for game detours and stats empty/error copy so those states feel like part of the site instead of generic placeholders.
 
-### `AlbumAutocomplete({ guesses, currentGuess, onGuessChange, onSubmit, shaking, inputRef })`
+### `AlbumAutocomplete({ guesses, currentGuess, onGuessChange, onSubmit, shaking, inputRef, nudge })`
 
-Filterable album dropdown with keyboard navigation. Uses `ALBUM_SEARCH` (pre-lowercased index). Excluded set (already-guessed titles) is computed internally from `guesses`. Used by GuessGame, CoverChallenge, HeardleGame, ScrambleGame. LyricGame uses free-text input instead. Dropdown escapes `.panel` container (panel has no `overflow: hidden`).
+Filterable album dropdown with keyboard navigation. Suggestions come from `searchAlbums` (`lib/guess-match.js`), which ignores accents and punctuation and leaves out titles already guessed. `nudge` is the line shown when a guess was turned away (`docs/games.md` → "What a guess costs"). Used by GuessGame, CoverChallenge and HeardleGame; ScrambleGame renders its own list from the same search. LyricGame uses free-text input instead. Dropdown escapes `.panel` container (panel has no `overflow: hidden`).
 
 ## Rate & Reveal UX (`RateReveal`)
 
@@ -670,7 +687,11 @@ fails on a raw light hex.
 
 ### Welcome-Back Banner
 
-Detects returning users (streak reset after gap). Old streak captured BEFORE `updateStreak()` call (critical — streak data gets overwritten). Shows days away + previous best streak. Dismissed via sessionStorage (`aotd_welcome_back_dismissed`).
+Detects returning users (streak reset after gap). Old streak captured BEFORE `updateStreak()` call (critical — streak data gets overwritten). Shows days away + previous best streak. Dismissed via sessionStorage (`aotd_welcome_back_dismissed`). The greeting is held in a module variable, not only in state: detecting it also moves the streak on to today, so it can be detected once, and the static copy mounts the page twice when its HTML is a day old.
+
+### Midnight
+
+The page reloads at midnight UTC so nothing keyed to the day drifts. **Not while something is playing** — midnight UTC is early evening in America, and the reload cut records off mid-song. While the hero or Webamp plays, `dayOver` takes the activities down (a vote then would be filed under the new day's album) and shows a line with a button to the new album. The hero reloads when it stops; Webamp waits for the button. A record already paused at midnight does not hold the page.
 
 ### NextAlbumCountdown (memo)
 
@@ -705,6 +726,7 @@ Shows tomorrow's album emoji + genre + decade (e.g., `🎷 Tomorrow's Album — 
   `{ day, id, t, heard, d }`, where today's needle was lifted;
   `aotd_full_plays` → `["artist::title", ...]`, albums heard all the way
   through
+- **Blocked storage** (`lib/storage-fallback.js`): with site data blocked, reading `localStorage` throws, and one throw in an effect used to replace the site with the error card. ForumPage installs an in-memory stand-in as it loads, so everything works for the visit and is then forgotten. Full storage is left alone
 - **Session state**: `sessionStorage` for welcome-back dismissal (resets per tab)
 - **Animation guards**: `justRevealed`/`justSubmitted` booleans prevent re-animating on reload
 
@@ -812,7 +834,7 @@ The logic is `lib/cue-sheet.js` (tested in `test/cue-sheet.test.mjs`).
 
 The Archive's **cue log** reads the same two records back: a `Room` column fed by `GET /api/soundtrack/history` (a 30-day window of `soundtrack_votes`, matching the 30 days the table already lists) and a `You` column from localStorage, hidden at mobile like genre and year. **Each half appears only once it has something to say (2026-08-21).** At this site's actual traffic a day rarely reaches the two votes the room floor needs, and a `Room` column showing "·" thirty rows deep reads as a broken feature rather than a quiet one. `showRoom` and `showMine` are computed after the history request settles, so the table does not shuffle its own columns mid-load, and with neither populated the Archive is exactly the table it was before. It shows words, not the vote's emoji — "🎮🎬" in an 11px table is a cipher with its meaning hiding in a title attribute. Its padding rule has to be written `.archive-table th.archive-cue-head`: a bare class loses to `.archive-table th` at (0,1,1), and without it the table overflows 375px by a pixel.
 
-The corner is cross-linked with the daily loop in both directions: `SoundtrackMini` on the home page (a `MiniTeaser` row) teases the vote and flips to "You cast it for X — see the room →" after voting, and the corner ends with a "play today's game" CTA (`onPlayToday`) that names the actual rotation game and jumps back to the home section.
+The corner is cross-linked with the daily loop in both directions: `SoundtrackMini` on the home page (a `MiniTeaser` row) teases the vote and flips to "You cast it for X — read the club's case →" after voting, and the corner ends with a "play today's game" CTA (`onPlayToday`) that names the actual rotation game and jumps back to the home section.
 
 Heardle and Lyric Challenge no longer fail over silently. If a game slot has to roll over, the user now sees a clear note explaining why Cover Art Challenge appeared. Lyric Challenge also picks from the lyric-backed subset first, so the fallback should be noticeably rarer instead of feeling random.
 

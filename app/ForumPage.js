@@ -5,6 +5,7 @@ import React, {
   useContext,
   useState,
   useEffect,
+  useEffectEvent,
   useRef,
   useMemo,
   memo,
@@ -27,6 +28,10 @@ import {
 } from "@/lib/albums";
 import { loadJson, postJson } from "@/lib/safe-fetch";
 import { withBase } from "@/lib/base-path";
+import { STATIC_COPY } from "@/lib/static-copy";
+import { installStorageFallback } from "@/lib/storage-fallback";
+import { checkAlbumGuess, sameTitle, searchAlbums } from "@/lib/guess-match";
+import { fillsBlanks, lyricHints, lyricPuzzle } from "@/lib/lyric-puzzle";
 import { songBandGradient, trackBandsGradient } from "@/lib/vinyl-bands";
 import {
   albumToSong,
@@ -69,8 +74,11 @@ const useDailyPicks = () => useContext(DailyPicksContext);
    onto the default view. See app/WebampView.js. */
 import WebampView from "./WebampView";
 
+/* Before anything below reads storage: a browser that blocks it throws, and
+   one throw in an effect used to replace the whole site with the error card. */
+installStorageFallback();
+
 /* ─── Constants ─── */
-const MAX_SUGGESTIONS = 5;
 const SHAKE_MS = 400;
 /* Code-split, but server-rendered. `ssr: false` was right while the corner was
    a hidden tab of the one home page — the server had no reason to render a
@@ -87,13 +95,6 @@ const SoundtrackCorner = dynamic(() => import("./SoundtrackCorner"), {
     <p className="soundtrack-intro">Opening Soundtrack Corner...</p>
   ),
 });
-
-/* ─── Pre-lowercased album search index (avoids repeated toLowerCase per keystroke) ─── */
-const ALBUM_SEARCH = ALBUMS.map((a) => ({
-  ...a,
-  _titleLc: a.title.toLowerCase(),
-  _artistLc: a.artist.toLowerCase(),
-}));
 
 /* ─── Confetti utility (cached dynamic import, respects reduced motion) ─── */
 let _confetti = null;
@@ -166,7 +167,7 @@ function SoundtrackMini() {
       title="Soundtrack Corner"
       subtitle={
         myPick
-          ? `You cast it for ${myPick} — see the room`
+          ? `You cast it for ${myPick} — read the club's case`
           : "Game, film, or TV? Cast today's cue"
       }
       href={sectionPath("soundtrack")}
@@ -190,6 +191,42 @@ function GuessHistory({ guesses, checkFn }) {
       ))}
     </div>
   );
+}
+
+/** How the room did on today's puzzle. Nothing for a room of one: "0/1
+    players solved it today (0%)" is the visitor's own miss read back to them,
+    and on the static copy it is all anyone would ever see. */
+function GuessCommunity({ stats }) {
+  if (!stats || stats.totalPlayers <= 1) return null;
+  return (
+    <div className="guess-community">
+      {stats.totalSolved}/{stats.totalPlayers} players solved it today (
+      {Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
+    </div>
+  );
+}
+
+/* After a vote nobody else has cast one with. On a server another may land
+   later; on the static copy none can, so it does not say to come back. */
+const ALONE_LINE = STATIC_COPY
+  ? "Locked in for today."
+  : "First one in today. Come back later and see whether the room backs you up.";
+
+/** Why a guess was turned away without costing a turn, until the box changes. */
+function useGuessNudge(currentGuess) {
+  const [nudge, setNudge] = useState(null);
+  return [
+    nudge?.text === currentGuess ? nudge.message : null,
+    (message) => setNudge({ text: currentGuess, message }),
+  ];
+}
+
+function GuessNudge({ message }) {
+  return message ? (
+    <p className="submit-error" role="alert">
+      {message}
+    </p>
+  ) : null;
 }
 
 function ActivityStatusNote({ children, tone = "default" }) {
@@ -238,114 +275,109 @@ function AlbumAutocomplete({
   onSubmit,
   shaking,
   inputRef,
+  nudge,
 }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestionIndex, setSuggestionIndex] = useState(-1);
 
-  const excluded = useMemo(
-    () => new Set(guesses.map((g) => g.toLowerCase())),
-    [guesses],
+  const filtered = useMemo(
+    () => searchAlbums(currentGuess, guesses),
+    [currentGuess, guesses],
   );
-  const filtered = useMemo(() => {
-    if (!currentGuess.trim()) return [];
-    const q = currentGuess.toLowerCase();
-    return ALBUM_SEARCH.filter(
-      (a) =>
-        !excluded.has(a._titleLc) &&
-        (a._titleLc.includes(q) || a._artistLc.includes(q)),
-    ).slice(0, MAX_SUGGESTIONS);
-  }, [currentGuess, excluded]);
 
   return (
-    <div className={`guess-input-wrap${shaking ? " shaking" : ""}`}>
-      <div className="guess-input-container">
-        <input
-          ref={inputRef}
-          type="text"
-          className="form-input"
-          value={currentGuess}
-          aria-label="Guess the album"
-          onChange={(e) => {
-            onGuessChange(e.target.value);
-            setShowSuggestions(true);
-            setSuggestionIndex(-1);
-          }}
-          onFocus={() => setShowSuggestions(true)}
-          onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-          placeholder="Type an album name..."
-          role="combobox"
-          aria-expanded={showSuggestions && filtered.length > 0}
-          aria-autocomplete="list"
-          aria-controls="album-suggestions"
-          aria-activedescendant={
-            suggestionIndex >= 0
-              ? `album-suggestion-${suggestionIndex}`
-              : undefined
-          }
-          onKeyDown={(e) => {
-            if (
-              showSuggestions &&
-              filtered.length > 0 &&
-              e.key === "ArrowDown"
-            ) {
-              e.preventDefault();
-              setSuggestionIndex((prev) =>
-                prev < filtered.length - 1 ? prev + 1 : 0,
-              );
-            } else if (
-              showSuggestions &&
-              filtered.length > 0 &&
-              e.key === "ArrowUp"
-            ) {
-              e.preventDefault();
-              setSuggestionIndex((prev) =>
-                prev > 0 ? prev - 1 : filtered.length - 1,
-              );
-            } else if (e.key === "Enter") {
-              if (suggestionIndex >= 0 && filtered[suggestionIndex]) {
-                onGuessChange(filtered[suggestionIndex].title);
-                setShowSuggestions(false);
-                setSuggestionIndex(-1);
-              } else {
-                onSubmit();
-              }
-            } else if (e.key === "Escape") {
-              setShowSuggestions(false);
+    <>
+      <GuessNudge message={nudge} />
+      <div className={`guess-input-wrap${shaking ? " shaking" : ""}`}>
+        <div className="guess-input-container">
+          <input
+            ref={inputRef}
+            type="text"
+            className="form-input"
+            value={currentGuess}
+            aria-label="Guess the album"
+            onChange={(e) => {
+              onGuessChange(e.target.value);
+              setShowSuggestions(true);
               setSuggestionIndex(-1);
+            }}
+            onFocus={() => setShowSuggestions(true)}
+            onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+            placeholder="Type an album name..."
+            role="combobox"
+            aria-expanded={showSuggestions && filtered.length > 0}
+            aria-autocomplete="list"
+            aria-controls="album-suggestions"
+            aria-activedescendant={
+              suggestionIndex >= 0
+                ? `album-suggestion-${suggestionIndex}`
+                : undefined
             }
-          }}
-        />
-        {showSuggestions && filtered.length > 0 && (
-          <div className="suggestions" role="listbox" id="album-suggestions">
-            {filtered.map((a, i) => (
-              <div
-                key={i}
-                id={`album-suggestion-${i}`}
-                className={`suggestion-item${i === suggestionIndex ? " highlighted" : ""}`}
-                role="option"
-                aria-selected={i === suggestionIndex}
-                onMouseDown={() => {
-                  onGuessChange(a.title);
+            onKeyDown={(e) => {
+              if (
+                showSuggestions &&
+                filtered.length > 0 &&
+                e.key === "ArrowDown"
+              ) {
+                e.preventDefault();
+                setSuggestionIndex((prev) =>
+                  prev < filtered.length - 1 ? prev + 1 : 0,
+                );
+              } else if (
+                showSuggestions &&
+                filtered.length > 0 &&
+                e.key === "ArrowUp"
+              ) {
+                e.preventDefault();
+                setSuggestionIndex((prev) =>
+                  prev > 0 ? prev - 1 : filtered.length - 1,
+                );
+              } else if (e.key === "Enter") {
+                if (suggestionIndex >= 0 && filtered[suggestionIndex]) {
+                  onGuessChange(filtered[suggestionIndex].title);
                   setShowSuggestions(false);
                   setSuggestionIndex(-1);
-                }}
-                onMouseEnter={() => setSuggestionIndex(i)}
-              >
-                {a.cover} <strong>{a.title}</strong>{" "}
-                <span className="muted-text">— {a.artist}</span>
-              </div>
-            ))}
-          </div>
-        )}
+                } else {
+                  onSubmit();
+                }
+              } else if (e.key === "Escape") {
+                setShowSuggestions(false);
+                setSuggestionIndex(-1);
+              }
+            }}
+          />
+          {showSuggestions && filtered.length > 0 && (
+            <div className="suggestions" role="listbox" id="album-suggestions">
+              {filtered.map((a, i) => (
+                <div
+                  key={i}
+                  id={`album-suggestion-${i}`}
+                  className={`suggestion-item${i === suggestionIndex ? " highlighted" : ""}`}
+                  role="option"
+                  aria-selected={i === suggestionIndex}
+                  onMouseDown={() => {
+                    onGuessChange(a.title);
+                    setShowSuggestions(false);
+                    setSuggestionIndex(-1);
+                  }}
+                  onMouseEnter={() => setSuggestionIndex(i)}
+                >
+                  {a.cover} <strong>{a.title}</strong>{" "}
+                  <span className="muted-text">— {a.artist}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <button
+          className="btn-submit"
+          onClick={onSubmit}
+          disabled={!currentGuess.trim()}
+        >
+          Guess
+        </button>
       </div>
-      <button
-        className="btn-submit"
-        onClick={onSubmit}
-        disabled={!currentGuess.trim()}
-      >
-        Guess
-      </button>
-    </div>
+    </>
   );
 }
 
@@ -698,8 +730,9 @@ function RateReveal({ albumKey }) {
                 <span className="rate-solo-of">/10</span>
               </div>
               <p className="rate-solo-line">
-                First number on the board today. Come back later and see where
-                the room lands around it.
+                {STATIC_COPY
+                  ? "Locked in. Your ratings add up on the Stats tab."
+                  : "First number on the board today. Come back later and see where the room lands around it."}
               </p>
             </div>
           ) : (
@@ -765,7 +798,7 @@ function RateReveal({ albumKey }) {
       </div>
       <div className="panel-body rate-input">
         <p className="activity-prompt">
-          Pick your number, lock it in, then see where the room landed.
+          Pick your number and lock it in. No take-backs.
         </p>
         <div className="star-row">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
@@ -944,24 +977,32 @@ function PlaylistPoll({ albumKey }) {
           {myVote ? "\ud83c\udfa7" : "\ud83d\udeab"} You voted{" "}
           <strong>{myVote ? "Yes" : "Nah"}</strong>
         </div>
-        <div className="playlist-bar-wrap">
-          <div
-            className={`playlist-bar-yes${justRevealed ? " animate-bar" : ""}`}
-            style={{ width: `${yesPct}%` }}
-          >
-            {yesPct > 15 && `${yesPct}%`}
-          </div>
-          <div
-            className={`playlist-bar-no${justRevealed ? " animate-bar" : ""}`}
-            style={{ width: `${noPct}%` }}
-          >
-            {noPct > 15 && `${noPct}%`}
-          </div>
-        </div>
-        <div className="playlist-labels">
-          <span>🎧 Add it ({results.yes})</span>
-          <span>🚫 Skip it ({results.no})</span>
-        </div>
+        {/* One vote is your own, as in Album vs Album: a full bar reading
+            100% against "(1)" and "(0)" is not a split */}
+        {results.total > 1 ? (
+          <>
+            <div className="playlist-bar-wrap">
+              <div
+                className={`playlist-bar-yes${justRevealed ? " animate-bar" : ""}`}
+                style={{ width: `${yesPct}%` }}
+              >
+                {yesPct > 15 && `${yesPct}%`}
+              </div>
+              <div
+                className={`playlist-bar-no${justRevealed ? " animate-bar" : ""}`}
+                style={{ width: `${noPct}%` }}
+              >
+                {noPct > 15 && `${noPct}%`}
+              </div>
+            </div>
+            <div className="playlist-labels">
+              <span>🎧 Add it ({results.yes})</span>
+              <span>🚫 Skip it ({results.no})</span>
+            </div>
+          </>
+        ) : (
+          <div className="matchup-alone">{ALONE_LINE}</div>
+        )}
         {(streakMsg || monthRate.total >= 2) && (
           <div className="playlist-meta">
             {streakMsg && <span className="playlist-streak">{streakMsg}</span>}
@@ -1148,10 +1189,7 @@ const VersusMatchup = memo(function VersusMatchup() {
             </div>
           </>
         ) : (
-          <div className="matchup-alone">
-            First one in today. Come back later and see whether the room backs
-            you up.
-          </div>
+          <div className="matchup-alone">{ALONE_LINE}</div>
         )}
       </div>
     );
@@ -1552,24 +1590,30 @@ const BlindTasteTest = memo(function BlindTasteTest() {
             </div>
           </div>
         </div>
-        <div className="matchup-bar-wrap">
-          <div
-            className={`matchup-bar-a${justRevealed ? " animate-bar" : ""}`}
-            style={{ width: `${aPct}%` }}
-          >
-            {aPct > 15 && `${aPct}%`}
-          </div>
-          <div
-            className={`matchup-bar-b${justRevealed ? " animate-bar" : ""}`}
-            style={{ width: `${bPct}%` }}
-          >
-            {bPct > 15 && `${bPct}%`}
-          </div>
-        </div>
-        <div className="matchup-labels">
-          <span>Clip A ({results.a})</span>
-          <span>Clip B ({results.b})</span>
-        </div>
+        {results.total > 1 ? (
+          <>
+            <div className="matchup-bar-wrap">
+              <div
+                className={`matchup-bar-a${justRevealed ? " animate-bar" : ""}`}
+                style={{ width: `${aPct}%` }}
+              >
+                {aPct > 15 && `${aPct}%`}
+              </div>
+              <div
+                className={`matchup-bar-b${justRevealed ? " animate-bar" : ""}`}
+                style={{ width: `${bPct}%` }}
+              >
+                {bPct > 15 && `${bPct}%`}
+              </div>
+            </div>
+            <div className="matchup-labels">
+              <span>Clip A ({results.a})</span>
+              <span>Clip B ({results.b})</span>
+            </div>
+          </>
+        ) : (
+          <div className="matchup-alone">{ALONE_LINE}</div>
+        )}
       </div>
     );
   }
@@ -1605,7 +1649,9 @@ const BlindTasteTest = memo(function BlindTasteTest() {
           {error}
         </p>
       )}
-      <div style={{ position: "absolute", left: -9999 }}>
+      {/* Inert: YouTube titles each iframe with its video's name, which told a
+          screen reader what both clips were */}
+      <div inert style={{ position: "absolute", left: -9999 }}>
         <div id="taste-player-a" />
         <div id="taste-player-b" />
       </div>
@@ -1933,7 +1979,9 @@ function VibeCheck({ albumKey }) {
         {submitted && results && !roomHasOthers && (
           <div className="vibe-agreement">
             <span className="vibe-agree-item">
-              You&apos;re first to call it today.
+              {STATIC_COPY
+                ? "Called it. Your moods add up on the Stats tab."
+                : "You're first to call it today."}
             </span>
           </div>
         )}
@@ -2067,6 +2115,7 @@ function GuessGame() {
   const [cluesRevealed, setCluesRevealed] = useState(2);
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState("");
+  const [nudge, turnAway] = useGuessNudge(currentGuess);
   const [gameOver, setGameOver] = useState(false);
   useDraft(
     `aotd_draft_guess_${todayKey}`,
@@ -2113,8 +2162,13 @@ function GuessGame() {
       .catch(() => {});
 
   const submitGuess = async () => {
-    const guess = currentGuess.trim();
-    if (!guess || gameOver) return;
+    if (!currentGuess.trim() || gameOver) return;
+    const { title: guess, problem } = checkAlbumGuess(currentGuess, guesses);
+    if (problem) {
+      turnAway(problem);
+      inputRef.current?.focus();
+      return;
+    }
 
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
@@ -2202,6 +2256,7 @@ function GuessGame() {
             onSubmit={submitGuess}
             shaking={shaking}
             inputRef={inputRef}
+            nudge={nudge}
           />
         )}
 
@@ -2235,15 +2290,10 @@ function GuessGame() {
               </a>
             )}
 
-            {stats && stats.totalPlayers > 0 && (
-              <div className="guess-community">
-                {stats.totalSolved}/{stats.totalPlayers} players solved it today
-                ({Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
-              </div>
-            )}
+            <GuessCommunity stats={stats} />
 
             {/* Attempt distribution chart */}
-            {stats && stats.attemptDist && (
+            {stats && stats.totalPlayers > 1 && stats.attemptDist && (
               <div className="attempt-chart">
                 <div className="attempt-chart-title">Solve Distribution</div>
                 {[1, 2, 3, 4, 5, 6].map((n) => {
@@ -2287,6 +2337,7 @@ function CoverChallenge({ fallbackNote = null }) {
 
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState("");
+  const [nudge, turnAway] = useGuessNudge(currentGuess);
   const [gameOver, setGameOver] = useState(false);
   useDraft(
     `aotd_draft_cover_${todayKey}`,
@@ -2331,8 +2382,13 @@ function CoverChallenge({ fallbackNote = null }) {
       .catch(() => {});
 
   const submitGuess = () => {
-    const guess = currentGuess.trim();
-    if (!guess || gameOver) return;
+    if (!currentGuess.trim() || gameOver) return;
+    const { title: guess, problem } = checkAlbumGuess(currentGuess, guesses);
+    if (problem) {
+      turnAway(problem);
+      inputRef.current?.focus();
+      return;
+    }
 
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
@@ -2425,6 +2481,7 @@ function CoverChallenge({ fallbackNote = null }) {
             onSubmit={submitGuess}
             shaking={shaking}
             inputRef={inputRef}
+            nudge={nudge}
           />
         )}
 
@@ -2455,12 +2512,7 @@ function CoverChallenge({ fallbackNote = null }) {
                 ▶ Listen on YouTube
               </a>
             )}
-            {stats && stats.totalPlayers > 0 && (
-              <div className="guess-community">
-                {stats.totalSolved}/{stats.totalPlayers} players solved it today
-                ({Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
-              </div>
-            )}
+            <GuessCommunity stats={stats} />
           </div>
         )}
       </div>
@@ -2486,6 +2538,7 @@ function HeardleGame() {
 
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState("");
+  const [nudge, turnAway] = useGuessNudge(currentGuess);
   const [gameOver, setGameOver] = useState(false);
   useDraft(
     `aotd_draft_heardle_${todayKey}`,
@@ -2496,11 +2549,18 @@ function HeardleGame() {
   const [solved, setSolved] = useState(false);
   const [stats, setStats] = useState(null);
   const [shaking, setShaking] = useState(false);
+  /* Asked to play, not yet heard — the same two states, for the same reason,
+     as Blind Taste Test's. The timer used to start at the click, so the time
+     YouTube takes to start came out of the clip: about 0.6s of the first "1s"
+     one was heard, and none on a phone that blocked the first play. */
+  const [starting, setStarting] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [playerReady, setPlayerReady] = useState(false);
   const inputRef = useRef(null);
   const playerRef = useRef(null);
   const timerRef = useRef(null);
+  // Seconds asked for by the play button; 0 when it has asked for nothing
+  const clipRef = useRef(0);
 
   useEffect(() => {
     const state = readSavedRound(
@@ -2515,6 +2575,39 @@ function HeardleGame() {
       .then((d) => setStats(d.stats))
       .catch(() => {});
   }, [todayKey]);
+
+  /* Every guess ends the clip. Leaving the timer pending let it fire after the
+     next, longer clip had already started and pause it early; `playing` also
+     stayed true until then, so the play button did nothing in the meantime. */
+  const stopClip = () => {
+    clearTimeout(timerRef.current);
+    timerRef.current = null;
+    clipRef.current = 0;
+    try {
+      playerRef.current?.pauseVideo?.();
+    } catch {}
+    setStarting(false);
+    setPlaying(false);
+  };
+
+  const onClipState = useEffectEvent((state) => {
+    const YTState = window.YT?.PlayerState;
+    if (state === YTState?.PLAYING) {
+      // Sound nobody asked for: a keyboard's play key, or a guess entered
+      // while the clip was still starting. Not a free listen.
+      if (!clipRef.current) return stopClip();
+      setStarting(false);
+      setPlaying(true);
+      timerRef.current ??= setTimeout(stopClip, clipRef.current * 1000);
+    } else if (
+      timerRef.current &&
+      (state === YTState?.PAUSED || state === YTState?.ENDED)
+    ) {
+      // Paused from outside the page mid-clip. Without a timer running it is
+      // only the seek back to the start, and the clip is still on its way.
+      stopClip();
+    }
+  });
 
   // Load YouTube IFrame API
   useEffect(() => {
@@ -2534,9 +2627,13 @@ function HeardleGame() {
           disablekb: 1,
           fs: 0,
           modestbranding: 1,
+          // iOS otherwise hands the video to its fullscreen player, which
+          // shows the answer
+          playsinline: 1,
         },
         events: {
           onReady: () => !cancelled && setPlayerReady(true),
+          onStateChange: (event) => !cancelled && onClipState(event.data),
           onError: () => !cancelled && setVideoFailed(true),
         },
       });
@@ -2575,29 +2672,14 @@ function HeardleGame() {
       Math.min(guesses.length, HEARDLE_CLIP_LENGTHS.length - 1)
     ];
 
+  // Asks; onClipState starts the clock once there is sound. Pressable again
+  // until then, because on a phone a second tap may be what starts it.
   const playClip = () => {
     if (!playerRef.current || playing) return;
-    const player = playerRef.current;
-    player.seekTo(0, true);
-    player.playVideo();
-    setPlaying(true);
-    timerRef.current = setTimeout(() => {
-      player.pauseVideo();
-      setPlaying(false);
-    }, clipLength * 1000);
-  };
-
-  /* Every guess ends the clip. Leaving the timer pending let it fire after the
-     next, longer clip had already started and pause it early; `playing` also
-     stayed true until then, so the play button did nothing in the meantime. */
-  const stopClip = () => {
-    clearTimeout(timerRef.current);
-    if (playerRef.current) {
-      try {
-        playerRef.current.pauseVideo();
-      } catch {}
-    }
-    setPlaying(false);
+    clipRef.current = clipLength;
+    setStarting(true);
+    playerRef.current.seekTo(0, true);
+    playerRef.current.playVideo();
   };
 
   const saveState = (newGuesses, isGameOver, isSolved) => {
@@ -2618,8 +2700,13 @@ function HeardleGame() {
       .catch(() => {});
 
   const submitGuess = () => {
-    const guess = currentGuess.trim();
-    if (!guess || gameOver) return;
+    if (!currentGuess.trim() || gameOver) return;
+    const { title: guess, problem } = checkAlbumGuess(currentGuess, guesses);
+    if (problem) {
+      turnAway(problem);
+      inputRef.current?.focus();
+      return;
+    }
 
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
@@ -2697,11 +2784,15 @@ function HeardleGame() {
           {clipLength}s clip give you one more clue.
         </p>
 
-        {/* Hidden YouTube player */}
+        {/* Hidden YouTube player. Inert, because YouTube titles its iframe
+            with the video's name: a screen reader read out the answer, and
+            Tab stopped on it. */}
         <div
-          id="heardle-player"
+          inert
           style={{ position: "absolute", opacity: 0, pointerEvents: "none" }}
-        />
+        >
+          <div id="heardle-player" />
+        </div>
 
         {/* Play button */}
         <div className="heardle-controls">
@@ -2712,7 +2803,9 @@ function HeardleGame() {
           >
             {playing
               ? `🔊 Playing ${clipLength}s...`
-              : `▶ Play ${clipLength}s clip`}
+              : starting
+                ? "Starting... tap if silent"
+                : `▶ Play ${clipLength}s clip`}
           </button>
           <div className="heardle-timeline">
             {HEARDLE_CLIP_LENGTHS.map((len, i) => (
@@ -2740,6 +2833,7 @@ function HeardleGame() {
             onSubmit={submitGuess}
             shaking={shaking}
             inputRef={inputRef}
+            nudge={nudge}
           />
         )}
 
@@ -2770,12 +2864,7 @@ function HeardleGame() {
                 ▶ Listen on YouTube
               </a>
             )}
-            {stats && stats.totalPlayers > 0 && (
-              <div className="guess-community">
-                {stats.totalSolved}/{stats.totalPlayers} players solved it today
-                ({Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
-              </div>
-            )}
+            <GuessCommunity stats={stats} />
           </div>
         )}
       </div>
@@ -2793,6 +2882,7 @@ function LyricGame() {
 
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState("");
+  const [nudge, turnAway] = useGuessNudge(currentGuess);
   const [gameOver, setGameOver] = useState(false);
   useDraft(
     `aotd_draft_lyric_${todayKey}`,
@@ -2876,56 +2966,13 @@ function LyricGame() {
   const lineIndex = dayOfYear % lyrics.lines.length;
   const fullLine = lyrics.lines[lineIndex];
 
-  // Blank out 1-2 significant words (>3 chars)
-  const words = fullLine.split(" ");
-  const blankableIndices = words
-    .map((w, i) => ({ w: w.replace(/[^a-zA-Z]/g, ""), i }))
-    .filter((x) => x.w.length > 3);
-
-  const seed = dayOfYear * 997 + puzzleAlbum.title.length;
-  const blankCount = blankableIndices.length;
-  const firstSlot = blankCount > 0 ? seed % blankCount : 0;
-  /* A second blank only when the line can spare the words. Two blanks on a
-     short line leaves nothing to reason from — "Dreams of loneliness" became
-     one visible word and a coin flip, and 27% of stored lines were down to
-     three words or fewer. Short lines now get a single blank instead. */
-  const MIN_VISIBLE_WORDS = 4;
-  const canSpareASecondBlank = words.length - 2 >= MIN_VISIBLE_WORDS;
-  // Offset the second blank by 1..blankCount-1 so it can never land on the
-  // first. A fixed +7 stride collided whenever a line had exactly 7 blankable
-  // words — 7 % 7 === 0 — silently turning a two-blank puzzle into a one-blank
-  // one, which affected 35 of the stored lines.
-  const secondSlot =
-    blankCount > 1 && canSpareASecondBlank
-      ? (firstSlot + 1 + (seed % (blankCount - 1))) % blankCount
-      : -1;
-  const blankIdx1 = blankCount > 0 ? blankableIndices[firstSlot].i : 0;
-  const blankIdx2 = secondSlot >= 0 ? blankableIndices[secondSlot].i : -1;
-
-  const blankedWords = words.map((w, i) => {
-    if (i === blankIdx1 || (i === blankIdx2 && blankIdx2 !== blankIdx1)) {
-      return "____";
-    }
-    return w;
-  });
-  const blankedLine = blankedWords.join(" ");
-
-  const answerWords = [];
-  if (blankIdx1 >= 0)
-    answerWords.push(words[blankIdx1].replace(/[^a-zA-Z']/g, "").toLowerCase());
-  if (blankIdx2 >= 0 && blankIdx2 !== blankIdx1)
-    answerWords.push(words[blankIdx2].replace(/[^a-zA-Z']/g, "").toLowerCase());
-
-  const checkAnswer = (guess) => {
-    const guessWords = guess
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-zA-Z' ]/g, "")
-      .split(/\s+/)
-      .filter(Boolean);
-    // Every answer word must appear as a whole word in the guess
-    return answerWords.every((a) => guessWords.some((w) => w === a));
-  };
+  // Which words go, and what counts as finding them (lib/lyric-puzzle.js)
+  const { blankedLine, answers } = lyricPuzzle(
+    fullLine,
+    dayOfYear,
+    puzzleAlbum.title,
+  );
+  const checkAnswer = (guess) => fillsBlanks(guess, answers);
 
   const saveState = (newGuesses, isGameOver, isSolved) => {
     localStorage.setItem(
@@ -2947,6 +2994,11 @@ function LyricGame() {
   const submitGuess = () => {
     const guess = currentGuess.trim();
     if (!guess || gameOver) return;
+    if (guesses.some((g) => sameTitle(g, guess))) {
+      turnAway("You already tried that one. No guess spent.");
+      inputRef.current?.focus();
+      return;
+    }
 
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
@@ -2972,15 +3024,9 @@ function LyricGame() {
     }
   };
 
-  // Hints based on attempts
-  const hints = [];
-  const firstAnswer = answerWords[0] || "";
-  if (guesses.length >= 1 && !gameOver && firstAnswer.length > 0)
-    hints.push(`The missing word has ${firstAnswer.length} letters`);
-  if (guesses.length >= 2 && !gameOver && firstAnswer.length > 0)
-    hints.push(`It starts with "${firstAnswer[0].toUpperCase()}"`);
-  if (guesses.length >= 3 && !gameOver)
-    hints.push(`From the album "${puzzleAlbum.title}"`);
+  const hints = gameOver
+    ? []
+    : lyricHints(answers, guesses.length, puzzleAlbum.title);
 
   return (
     <div className="panel">
@@ -3026,6 +3072,7 @@ function LyricGame() {
         )}
 
         {/* Input */}
+        {!gameOver && <GuessNudge message={nudge} />}
         {!gameOver && (
           <div className={`guess-input-wrap${shaking ? " shaking" : ""}`}>
             <input
@@ -3063,19 +3110,16 @@ function LyricGame() {
               </span>
             ) : (
               <span>
-                The answer was: <strong>{answerWords.join(", ")}</strong>
-                <br />
-                <em style={{ fontSize: 11 }}>
-                  From &ldquo;{puzzleAlbum.title}&rdquo; by {puzzleAlbum.artist}
-                </em>
+                The answer was: <strong>{answers.join(", ")}</strong>
               </span>
             )}
-            {stats && stats.totalPlayers > 0 && (
-              <div className="guess-community">
-                {stats.totalSolved}/{stats.totalPlayers} players solved it today
-                ({Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
-              </div>
-            )}
+            {/* Win or lose: solving it used to leave you never knowing
+                whose line it was */}
+            <br />
+            <em style={{ fontSize: 11 }}>
+              From &ldquo;{puzzleAlbum.title}&rdquo; by {puzzleAlbum.artist}
+            </em>
+            <GuessCommunity stats={stats} />
           </div>
         )}
       </div>
@@ -3094,6 +3138,7 @@ function ScrambleGame() {
 
   const [guesses, setGuesses] = useState([]);
   const [currentGuess, setCurrentGuess] = useState("");
+  const [nudge, turnAway] = useGuessNudge(currentGuess);
   const [gameOver, setGameOver] = useState(false);
   useDraft(
     `aotd_draft_scramble_${todayKey}`,
@@ -3155,8 +3200,13 @@ function ScrambleGame() {
       .catch(() => {});
 
   const submitGuess = async () => {
-    const guess = currentGuess.trim();
-    if (!guess || gameOver) return;
+    if (!currentGuess.trim() || gameOver) return;
+    const { title: guess, problem } = checkAlbumGuess(currentGuess, guesses);
+    if (problem) {
+      turnAway(problem);
+      inputRef.current?.focus();
+      return;
+    }
 
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
@@ -3185,19 +3235,10 @@ function ScrambleGame() {
     }
   };
 
-  const excluded = useMemo(
-    () => new Set(guesses.map((g) => g.toLowerCase())),
-    [guesses],
+  const filtered = useMemo(
+    () => searchAlbums(currentGuess, guesses),
+    [currentGuess, guesses],
   );
-  const filtered = useMemo(() => {
-    if (!currentGuess.trim()) return [];
-    const q = currentGuess.toLowerCase();
-    return ALBUM_SEARCH.filter(
-      (a) =>
-        !excluded.has(a._titleLc) &&
-        (a._titleLc.includes(q) || a._artistLc.includes(q)),
-    ).slice(0, MAX_SUGGESTIONS);
-  }, [currentGuess, excluded]);
 
   return (
     <div className="panel">
@@ -3257,6 +3298,7 @@ function ScrambleGame() {
         )}
 
         {/* Input */}
+        {!gameOver && <GuessNudge message={nudge} />}
         {!gameOver && (
           <div className="guess-input" style={{ position: "relative" }}>
             <input
@@ -3358,12 +3400,7 @@ function ScrambleGame() {
                 {scrambled} {"\u2192"} {puzzleAlbum.artist}
               </div>
             )}
-            {stats && stats.totalPlayers > 0 && (
-              <div className="guess-community">
-                {stats.totalSolved}/{stats.totalPlayers} players solved it today
-                ({Math.round((stats.totalSolved / stats.totalPlayers) * 100)}%)
-              </div>
-            )}
+            <GuessCommunity stats={stats} />
           </div>
         )}
       </div>
@@ -3413,11 +3450,7 @@ function YesterdayRecap() {
       myVibes: null,
       myGuess: null,
     };
-    if (vibed) {
-      try {
-        data.myVibes = JSON.parse(vibed);
-      } catch {}
-    }
+    data.myVibes = parseVibeRecord(vibed);
     for (const raw of [guessRaw, coverRaw, heardleRaw, lyricRaw, scrambleRaw]) {
       if (raw) {
         try {
@@ -3432,9 +3465,13 @@ function YesterdayRecap() {
       loadJson(`/api/rate?key=${yesterdayKey}`).catch(() => null),
       loadJson(`/api/vibe?key=${yesterdayKey}`).catch(() => null),
     ]).then(([rateData, vibeData]) => {
-      data.communityAvg = rateData?.average ?? null;
+      // Only once someone else is in it. One row is one mood, not one person,
+      // so the room's vibes start past the ones cast here (see VibeCheck).
+      const othersRated = (rateData?.total ?? 0) > (rated ? 1 : 0);
+      const othersVibed = (vibeData?.total ?? 0) > (data.myVibes?.length ?? 0);
+      data.communityAvg = othersRated ? rateData.average : null;
       data.communityTotal = rateData?.total ?? 0;
-      data.topVibe = vibeData?.distribution
+      data.topVibe = othersVibed
         ? Object.entries(vibeData.distribution).sort(
             (a, b) => b[1] - a[1],
           )[0]?.[0]
@@ -3496,6 +3533,17 @@ function YesterdayRecap() {
                 <div className="yesterday-stat-label">
                   Community ({yesterdayData.communityTotal} votes)
                 </div>
+              </div>
+            )}
+            {!yesterdayData.topVibe && yesterdayData.myVibes && (
+              <div className="yesterday-stat">
+                <div className="yesterday-stat-num">
+                  {yesterdayData.myVibes
+                    .map((v) => VIBES.find((vb) => vb.label === v)?.emoji)
+                    .join(" ")}{" "}
+                  {yesterdayData.myVibes.join(", ")}
+                </div>
+                <div className="yesterday-stat-label">Your Vibes</div>
               </div>
             )}
             {yesterdayData.topVibe && (
@@ -3735,7 +3783,7 @@ function StatsSection() {
         <div className="panel-body">
           {/* The static copy has no server adding up the room, so every
               number here is this browser's own (lib/local-api.js) */}
-          {process.env.NEXT_PUBLIC_STATIC_EXPORT === "1" ? (
+          {STATIC_COPY ? (
             <ActivityStatusNote tone="subtle">
               This copy of the club runs without a server, so these numbers are
               yours alone: your ratings, your vibes, your puzzles.
@@ -3743,18 +3791,25 @@ function StatsSection() {
           ) : null}
           {stats.totalRatings === 0 ? (
             <ActivityStatusNote tone="subtle">
-              Fresh sheet today. Be the first to rate the album and wake the
-              board up.
+              {STATIC_COPY
+                ? "Nothing on the board yet. Rate today's album to start it."
+                : "Fresh sheet today. Be the first to rate the album and wake the board up."}
             </ActivityStatusNote>
           ) : null}
           <div className="stats-grid">
             <div className="stat-card">
               <div className="stat-num">{stats.totalRatings}</div>
-              <div className="stat-label">Total Ratings</div>
+              <div className="stat-label">
+                {STATIC_COPY ? "Your Ratings" : "Total Ratings"}
+              </div>
             </div>
             <div className="stat-card">
-              <div className="stat-num">{stats.avgRating}/10</div>
-              <div className="stat-label">Global Average</div>
+              <div className="stat-num">
+                {stats.totalRatings > 0 ? `${stats.avgRating}/10` : "–"}
+              </div>
+              <div className="stat-label">
+                {STATIC_COPY ? "Your Average" : "Global Average"}
+              </div>
             </div>
             <div className="stat-card">
               <div className="stat-num">{stats.albumsRated}</div>
@@ -3769,7 +3824,9 @@ function StatsSection() {
               <div className="stat-label">Puzzles Played</div>
             </div>
             <div className="stat-card">
-              <div className="stat-num">{solveRate}%</div>
+              <div className="stat-num">
+                {stats.totalPuzzlePlayed > 0 ? `${solveRate}%` : "–"}
+              </div>
               <div className="stat-label">Puzzle Solve Rate</div>
             </div>
           </div>
@@ -3829,15 +3886,19 @@ const FAQ_ITEMS = [
   },
   {
     q: "What is Rate & Reveal?",
-    a: "Rate the daily album from 1-10, then see how everyone else rated it. Your rating is anonymous and permanent — no take-backs. Once you submit, you'll see the full distribution histogram and where you stand.",
+    a: STATIC_COPY
+      ? "Rate the daily album from 1-10. It's permanent — no take-backs. This copy of the club runs without a server, so nobody else's ratings can reach it: yours stay in your browser and add up to your own average on the Stats tab."
+      : "Rate the daily album from 1-10, then see how everyone else rated it. Your rating is anonymous and permanent — no take-backs. Once someone else has rated too, you'll see the full distribution histogram and where you stand.",
   },
   {
     q: "What are Vibes?",
-    a: "Vibes let you describe how the album made you feel. Pick up to 3 moods (like Melancholy, Energetic, Dreamy, etc.) and see what everyone else felt. It's a collective emotional fingerprint for each album.",
+    a: STATIC_COPY
+      ? "Vibes let you describe how the album made you feel. Pick up to 3 moods (like Melancholy, Energetic, Dreamy, etc.). The ones you reach for most collect on the Stats tab."
+      : "Vibes let you describe how the album made you feel. Pick up to 3 moods (like Melancholy, Energetic, Dreamy, etc.) and see what everyone else felt. It's a collective emotional fingerprint for each album.",
   },
   {
     q: "How does the daily puzzle work?",
-    a: "Guess the Album gives you 6 attempts to identify a mystery album from the rotation. You get progressive clues: genre, decade, title word count, artist initial, release year, and finally the full artist name. The puzzle album is always different from the featured album.",
+    a: "Five games take turns, one a day: Guess the Album (clues), Cover Art Challenge (a blurred cover), Lyric Challenge (a line with words missing), Heardle (the opening seconds) and Artist Scramble (a jumbled name). You get four to six guesses, and every miss gives you more to go on. The puzzle album is always different from the featured album.",
   },
   {
     q: "Do I need an account?",
@@ -4359,6 +4420,13 @@ function updateStreak(todayKey) {
   localStorage.setItem("aotd_streak", JSON.stringify(newStreak));
   return newStreak;
 }
+
+/* A returning visitor's greeting, held outside the component. Whether to greet
+   is read off the streak, and reading it also moves the streak on to today, so
+   only the first mount could ever tell. The static copy mounts twice when its
+   HTML was built the day before (app/StaticDay.js), and arriving on another
+   tab spends the mount on a page with no banner: both lost the greeting. */
+let greeting = null;
 
 /* ─── Main Page ─── */
 /* Puts back the real page title after a temporary one — the "now spinning"
@@ -4883,17 +4951,38 @@ export default function ForumPage({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allDone, fullPlay]);
 
-  // Reload at UTC midnight so a long-open tab rolls to the new day cleanly.
-  // Fixes the whole stale-memo class: album, puzzle/pair, gameType and the
-  // localStorage keys all re-derive together instead of drifting apart.
+  /* Reload at UTC midnight so a long-open tab rolls to the new day cleanly.
+     Fixes the whole stale-memo class: album, puzzle/pair, gameType and the
+     localStorage keys all re-derive together instead of drifting apart.
+
+     Not while something is playing: midnight UTC is early evening in America,
+     and the reload cut the record off mid-song. Then the day is over but the
+     page waits for Stop, the end of the record, or the button. The activities
+     come down while it waits, because a vote cast now would be filed under the
+     new day's album. Once waiting, a pause keeps waiting; a record that was
+     already paused at midnight does not hold the page. */
+  const webampRef = useRef(null);
+  const [dayOver, setDayOver] = useState(false);
+  const endDay = useEffectEvent(() => {
+    const listening =
+      albumView === "webamp"
+        ? webampRef.current?.getMediaStatus?.() === "PLAYING"
+        : deck !== "off" && deck !== "paused";
+    if (listening) setDayOver(true);
+    else window.location.reload();
+  });
   useEffect(() => {
     const now = new Date();
     const msToMidnight =
       Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) -
       now.getTime();
-    const t = setTimeout(() => window.location.reload(), msToMidnight + 1500);
+    const t = setTimeout(() => endDay(), msToMidnight + 1500);
     return () => clearTimeout(t);
   }, []);
+  useEffect(() => {
+    if (dayOver && albumView !== "webamp" && deck === "off")
+      window.location.reload();
+  }, [dayOver, albumView, deck]);
 
   useEffect(() => {
     // Visit rank tracking
@@ -4942,12 +5031,14 @@ export default function ForumPage({
       const today = new Date(todayKey + "T00:00:00");
       const daysAway = Math.round((today - last) / 86400000);
       if (daysAway > 1) {
-        setWelcomeBack({
+        greeting = {
+          dayKey: todayKey,
           daysAway,
           bestStreak: s.best || oldStreak.best || oldStreak.count,
-        });
+        };
       }
     }
+    if (greeting?.dayKey === todayKey) setWelcomeBack(greeting);
 
     // Check if all activities completed (check all game type keys)
     const checkDone = () => {
@@ -5213,6 +5304,7 @@ export default function ForumPage({
                   className="welcome-back-dismiss"
                   onClick={() => {
                     sessionStorage.setItem("aotd_welcome_back_dismissed", "1");
+                    greeting = null;
                     setWelcomeBack(null);
                   }}
                   aria-label="Dismiss welcome back message"
@@ -5245,6 +5337,7 @@ export default function ForumPage({
               {albumView === "webamp" ? (
                 <WebampView
                   album={album}
+                  controlRef={webampRef}
                   onClose={() => chooseAlbumView("album")}
                 />
               ) : (
@@ -5489,135 +5582,160 @@ export default function ForumPage({
               )}
             </div>
 
-            {/* The three activities come first: they are what the site is for,
+            {dayOver ? (
+              <ActivityStatusNote>
+                It&apos;s past midnight UTC and there&apos;s a new album. The
+                page turns over when this one stops.{" "}
+                <button
+                  type="button"
+                  className="results-pending-retry"
+                  onClick={() => window.location.reload()}
+                >
+                  Go to the new album
+                </button>
+              </ActivityStatusNote>
+            ) : (
+              <>
+                {/* The three activities come first: they are what the site is for,
                 and the intro line below promises them. They used to sit after
                 the poll, the matchup, the taste test and both teasers, which
                 put Rate & Reveal a screen and a half down and the daily puzzle
                 past two full screens. */}
-            <div className="activity-intro">
-              Three ways to join today &mdash; rate the album, pick your vibes,
-              or play today&apos;s puzzle.
-            </div>
-
-            <RateReveal albumKey={album.key} />
-            <VibeCheck albumKey={album.key} />
-            {gameType === "cover" ? (
-              <CoverChallenge />
-            ) : gameType === "lyric" ? (
-              <LyricGame />
-            ) : gameType === "heardle" ? (
-              <HeardleGame />
-            ) : gameType === "scramble" ? (
-              <ScrambleGame />
-            ) : (
-              <GuessGame />
-            )}
-
-            {/* Quick playlist poll */}
-            <PlaylistPoll albumKey={album.key} />
-
-            {/* Album vs Album matchup */}
-            <VersusMatchup />
-
-            {/* Blind Taste Test */}
-            <BlindTasteTest />
-
-            {/* Soundtrack Corner teaser */}
-            <SoundtrackMini />
-
-            {/* Cozy Vibes teaser — the game itself lives on its own tab so the
-                home page doesn't carry a game iframe */}
-            <CozyMini />
-
-            {/* Yesterday's Recap */}
-            <YesterdayRecap />
-
-            {/* Daily wrap-up — shows after all activities completed */}
-            {allDone && (
-              <div className="panel daily-wrap">
-                <div className="panel-header">
-                  <h2 className="panel-title">
-                    <i className="hn hn-star" aria-hidden="true" /> DAILY
-                    WRAP-UP
-                  </h2>
+                <div className="activity-intro">
+                  Three ways to join today &mdash; rate the album, pick your
+                  vibes, or play today&apos;s puzzle.
                 </div>
-                <div className="panel-body" style={{ textAlign: "center" }}>
-                  <div className="wrap-streak">
-                    {streak >= 3 ? "🔥" : "📅"} <strong>{streak}</strong>-day
-                    streak
-                    {bestStreak > streak && (
-                      <span className="best-streak"> (best: {bestStreak})</span>
-                    )}
-                  </div>
-                  <p
-                    className={`wrap-message${activeMilestone ? " wrap-milestone" : ""}`}
-                  >
-                    {activeMilestone
-                      ? `🏆 ${activeMilestone.msg}`
-                      : streak >= 7
-                        ? "Legendary listener! You're on fire."
-                        : streak >= 3
-                          ? "Nice streak going! Keep it up."
-                          : "Come back tomorrow to start a streak!"}
-                  </p>
-                  {/* Enhanced tomorrow teaser */}
-                  <div className="wrap-tomorrow enhanced">
-                    <div className="tomorrow-cover">{tomorrowAlbum.cover}</div>
-                    <div className="tomorrow-info">
-                      <div className="tomorrow-label">
-                        Tomorrow&apos;s Album
-                      </div>
-                      <div className="tomorrow-genre">
-                        {tomorrowAlbum.genre} &middot;{" "}
-                        {Math.floor(tomorrowAlbum.year / 10) * 10}s
-                      </div>
+
+                <RateReveal albumKey={album.key} />
+                <VibeCheck albumKey={album.key} />
+                {gameType === "cover" ? (
+                  <CoverChallenge />
+                ) : gameType === "lyric" ? (
+                  <LyricGame />
+                ) : gameType === "heardle" ? (
+                  <HeardleGame />
+                ) : gameType === "scramble" ? (
+                  <ScrambleGame />
+                ) : (
+                  <GuessGame />
+                )}
+
+                {/* Quick playlist poll */}
+                <PlaylistPoll albumKey={album.key} />
+
+                {/* Album vs Album matchup */}
+                <VersusMatchup />
+
+                {/* Blind Taste Test */}
+                <BlindTasteTest />
+
+                {/* Soundtrack Corner teaser */}
+                <SoundtrackMini />
+
+                {/* Cozy Vibes teaser — the game itself lives on its own tab so the
+                home page doesn't carry a game iframe */}
+                <CozyMini />
+
+                {/* Yesterday's Recap */}
+                <YesterdayRecap />
+
+                {/* Daily wrap-up — shows after all activities completed */}
+                {allDone && (
+                  <div className="panel daily-wrap">
+                    <div className="panel-header">
+                      <h2 className="panel-title">
+                        <i className="hn hn-star" aria-hidden="true" /> DAILY
+                        WRAP-UP
+                      </h2>
                     </div>
-                  </div>
-
-                  {/* Countdown to next album */}
-                  <NextAlbumCountdown />
-
-                  {/* Personal stats */}
-                  {personalStats &&
-                    (personalStats.ratedCount > 0 ||
-                      personalStats.fullPlays > 0) && (
-                      <div className="wrap-stats">
-                        <div className="wrap-stats-title">Your Stats</div>
-                        <div className="wrap-stats-grid">
-                          {personalStats.ratedCount > 0 && (
-                            <span>
-                              Rated <strong>{personalStats.ratedCount}</strong>{" "}
-                              album{personalStats.ratedCount !== 1 ? "s" : ""}
-                              {personalStats.avgRating &&
-                                ` (avg ${personalStats.avgRating}/10)`}
-                            </span>
-                          )}
-                          {personalStats.fullPlays > 0 && (
-                            <span>
-                              Heard all the way through:{" "}
-                              <strong>{personalStats.fullPlays}</strong> album
-                              {personalStats.fullPlays !== 1 ? "s" : ""}
-                            </span>
-                          )}
-                          {personalStats.puzzlesAttempted > 0 && (
-                            <span>
-                              Puzzles solved:{" "}
-                              <strong>{personalStats.puzzlesSolved}</strong> of{" "}
-                              {personalStats.puzzlesAttempted} attempted
-                            </span>
-                          )}
-                          {personalStats.favoriteVibe && (
-                            <span>
-                              Favorite vibe: {personalStats.favoriteVibe.emoji}{" "}
-                              {personalStats.favoriteVibe.label} (chosen{" "}
-                              {personalStats.favoriteVibe.count}x)
-                            </span>
-                          )}
+                    <div className="panel-body" style={{ textAlign: "center" }}>
+                      <div className="wrap-streak">
+                        {streak >= 3 ? "🔥" : "📅"} <strong>{streak}</strong>
+                        -day streak
+                        {bestStreak > streak && (
+                          <span className="best-streak">
+                            {" "}
+                            (best: {bestStreak})
+                          </span>
+                        )}
+                      </div>
+                      <p
+                        className={`wrap-message${activeMilestone ? " wrap-milestone" : ""}`}
+                      >
+                        {activeMilestone
+                          ? `🏆 ${activeMilestone.msg}`
+                          : streak >= 7
+                            ? "Legendary listener! You're on fire."
+                            : streak >= 3
+                              ? "Nice streak going! Keep it up."
+                              : "Come back tomorrow to start a streak!"}
+                      </p>
+                      {/* Enhanced tomorrow teaser */}
+                      <div className="wrap-tomorrow enhanced">
+                        <div className="tomorrow-cover">
+                          {tomorrowAlbum.cover}
+                        </div>
+                        <div className="tomorrow-info">
+                          <div className="tomorrow-label">
+                            Tomorrow&apos;s Album
+                          </div>
+                          <div className="tomorrow-genre">
+                            {tomorrowAlbum.genre} &middot;{" "}
+                            {Math.floor(tomorrowAlbum.year / 10) * 10}s
+                          </div>
                         </div>
                       </div>
-                    )}
-                </div>
-              </div>
+
+                      {/* Countdown to next album */}
+                      <NextAlbumCountdown />
+
+                      {/* Personal stats */}
+                      {personalStats &&
+                        (personalStats.ratedCount > 0 ||
+                          personalStats.fullPlays > 0) && (
+                          <div className="wrap-stats">
+                            <div className="wrap-stats-title">Your Stats</div>
+                            <div className="wrap-stats-grid">
+                              {personalStats.ratedCount > 0 && (
+                                <span>
+                                  Rated{" "}
+                                  <strong>{personalStats.ratedCount}</strong>{" "}
+                                  album
+                                  {personalStats.ratedCount !== 1 ? "s" : ""}
+                                  {personalStats.avgRating &&
+                                    ` (avg ${personalStats.avgRating}/10)`}
+                                </span>
+                              )}
+                              {personalStats.fullPlays > 0 && (
+                                <span>
+                                  Heard all the way through:{" "}
+                                  <strong>{personalStats.fullPlays}</strong>{" "}
+                                  album
+                                  {personalStats.fullPlays !== 1 ? "s" : ""}
+                                </span>
+                              )}
+                              {personalStats.puzzlesAttempted > 0 && (
+                                <span>
+                                  Puzzles solved:{" "}
+                                  <strong>{personalStats.puzzlesSolved}</strong>{" "}
+                                  of {personalStats.puzzlesAttempted} attempted
+                                </span>
+                              )}
+                              {personalStats.favoriteVibe && (
+                                <span>
+                                  Favorite vibe:{" "}
+                                  {personalStats.favoriteVibe.emoji}{" "}
+                                  {personalStats.favoriteVibe.label} (chosen{" "}
+                                  {personalStats.favoriteVibe.count}x)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </>
         )}

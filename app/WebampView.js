@@ -65,7 +65,9 @@ function loadWebamp() {
   return webampPromise;
 }
 
-export default function WebampView({ album, onClose }) {
+/* `controlRef` is handed the running Webamp, so the page can ask whether it is
+   playing before it reloads at midnight. */
+export default function WebampView({ album, onClose, controlRef }) {
   const hostRef = useRef(null);
   const [status, setStatus] = useState("loading");
   // Webamp boots once; its close button calls whatever onClose is current
@@ -97,6 +99,7 @@ export default function WebampView({ album, onClose }) {
           instance.dispose();
           return;
         }
+        if (controlRef) controlRef.current = instance;
         setStatus("ready");
       } catch (error) {
         if (!disposed) setStatus("failed");
@@ -107,13 +110,14 @@ export default function WebampView({ album, onClose }) {
 
     return () => {
       disposed = true;
+      if (controlRef) controlRef.current = null;
       try {
         instance?.dispose();
       } catch {
         // Disposing a half-initialised instance throws; nothing left to clean
       }
     };
-  }, []);
+  }, [controlRef]);
 
   return (
     <div className="webamp-view">

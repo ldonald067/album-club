@@ -413,34 +413,39 @@ function CueVote({
           <strong>
             {pickedCard ? pickedCard.label.toLowerCase() : myPick}
           </strong>{" "}
-          scene. The room so far:
+          scene.{results.total > 1 && " The room so far:"}
         </div>
-        <div className="soundtrack-vote-results">
-          {cards.map((card) => {
-            const count = results[card.key] || 0;
-            const pct =
-              results.total > 0 ? Math.round((count / results.total) * 100) : 0;
-            return (
-              <div
-                key={card.key}
-                className={`soundtrack-vote-row${card.key === myPick ? " mine" : ""}`}
-              >
-                <span className="soundtrack-vote-label">
-                  <span aria-hidden="true">{card.icon}</span> {card.label}
-                </span>
-                <span className="soundtrack-vote-bar-wrap">
-                  <span
-                    className={`soundtrack-vote-bar${justRevealed ? " animate-bar" : ""}`}
-                    style={{ width: `${Math.max(pct, 2)}%` }}
-                  />
-                </span>
-                <span className="soundtrack-vote-count">
-                  {pct}% ({count})
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        {/* One vote is your own: no split to draw until there is a second */}
+        {results.total > 1 && (
+          <div className="soundtrack-vote-results">
+            {cards.map((card) => {
+              const count = results[card.key] || 0;
+              const pct =
+                results.total > 0
+                  ? Math.round((count / results.total) * 100)
+                  : 0;
+              return (
+                <div
+                  key={card.key}
+                  className={`soundtrack-vote-row${card.key === myPick ? " mine" : ""}`}
+                >
+                  <span className="soundtrack-vote-label">
+                    <span aria-hidden="true">{card.icon}</span> {card.label}
+                  </span>
+                  <span className="soundtrack-vote-bar-wrap">
+                    <span
+                      className={`soundtrack-vote-bar${justRevealed ? " animate-bar" : ""}`}
+                      style={{ width: `${Math.max(pct, 2)}%` }}
+                    />
+                  </span>
+                  <span className="soundtrack-vote-count">
+                    {pct}% ({count})
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
         <CueAftermath
           myPick={myPick}
           results={results}
@@ -457,14 +462,11 @@ function CueVote({
     <div className="soundtrack-vote">
       <div className="soundtrack-vote-prompt">
         {skipped ? (
-          <>
-            Pitches are open — still worth calling it. One vote, then you see
-            the room.
-          </>
+          <>Pitches are open, but it&apos;s still worth calling it.</>
         ) : (
           <>
-            Where does this one belong tonight? Call it first — one vote, then
-            the room and the club&apos;s case.
+            Where does this one belong tonight? Call it first, then read the
+            club&apos;s case.
           </>
         )}
       </div>

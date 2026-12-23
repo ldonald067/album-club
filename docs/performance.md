@@ -52,7 +52,7 @@ setAllDone((prev) => (prev === done ? prev : done));
 **Pre-compute constants** outside components:
 
 - `STREAK_MILESTONES_DESC` — reversed milestone array (computed once at module scope)
-- `ALBUM_SEARCH` — pre-lowercased title+artist index (computed once at module scope)
+- `INDEX` in `lib/guess-match.js` — folded title+artist search index (computed once at module scope)
 
 **Split useMemo dependencies:**
 

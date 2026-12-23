@@ -10,17 +10,19 @@ Clue-based — starts with 2 clues (genre + decade), reveals progressively on wr
 
 ## Cover Art Challenge (5 attempts)
 
-Blurred cover art, blur decreases per wrong guess (`[5, 3, 2, 1, 0]`px). Uses `AlbumAutocomplete`.
+Blurred cover art, blur decreases per wrong guess (`BLUR_LEVELS`, `[2, 1.5, 1, 0.5, 0]`px — light on purpose). Uses `AlbumAutocomplete`.
 
 ## Lyric Fill-in-the-Blank (4 attempts)
 
-Random lyric line from `lyrics.json` with 1-2 words blanked. Hints after wrong guesses: word length, first letter, album title. Free-text input (not AlbumAutocomplete). Uses `GuessHistory` with custom `checkFn` that normalizes whitespace/punctuation.
+Random lyric line from `lyrics.json` with 1-2 words blanked. Hints after wrong guesses: word length, first letter, album title — each one covering **every** blank. Free-text input (not AlbumAutocomplete). Win or lose, the result names the album.
+
+The logic is `lib/lyric-puzzle.js`, tested in `test/lyric-puzzle.test.mjs`. **Which words go is a pure function of the line and the day; keep it that way**, or a half-played round changes under the player. Answers keep the lyric's own spelling and are compared folded, so "corazon" finds "corazón" and an iPhone's curly apostrophe is not a wrong answer.
 
 The two blanks are offset by `1 + (seed % (blankCount - 1))`, which cannot be zero, so they can never land on the same word. A fixed `+7` stride previously collided on any line with exactly 7 blankable words — 4.6% of line/seed pairs — halving the puzzle while still charging the player the same attempts.
 
 ## Heardle / Audio Intro (6 attempts)
 
-YouTube audio clips via IFrame API, progressively longer (`[1, 2, 4, 8, 16, 30]`s). Player + timer cleaned up on unmount. Global `window.onYouTubeIframeAPIReady` set/cleared per mount cycle. Uses `AlbumAutocomplete`. Requires `youtubeId` on the album; not all have one.
+YouTube audio clips via IFrame API, progressively longer (`[1, 2, 4, 8, 16, 30]`s). The clip's clock starts when YouTube reports `PLAYING`, not at the click (`docs/components.md` → "Blind Taste Test players are lazy"): counted from the click, the first "1s" clip was heard for about 0.6s. Player + timer cleaned up on unmount. Global `window.onYouTubeIframeAPIReady` set/cleared per mount cycle. Uses `AlbumAutocomplete`. Requires `youtubeId` on the album; not all have one.
 
 ## Artist Scramble (5 attempts)
 
@@ -31,7 +33,13 @@ Scrambled artist name displayed. Guess the album title. Progressive hints: Genre
 All games use extracted components (see `docs/components.md` for full API). No game ends in a share or copy-result button — that is a standing rule (`CLAUDE.md`), not a gap:
 
 - **`GuessHistory`** — attempt list with correct/wrong styling (all 5 games)
-- **`AlbumAutocomplete`** — filterable dropdown (4 games, not LyricGame)
+- **`AlbumAutocomplete`** — filterable dropdown (GuessGame, CoverChallenge, HeardleGame; ScrambleGame has its own markup over the same search)
+
+## What a guess costs
+
+`checkAlbumGuess` (`lib/guess-match.js`) decides, for the four games that ask for an album. A title that is not in the catalog, or was already tried, **costs nothing** and says so above the input until the text changes. Lyric Challenge has no list to check against, so only a repeat is free there.
+
+Search and matching both ignore accents, case and punctuation: "bjork", "maad city" and "what’s going on" all find their album. `test/guess-match.test.mjs` fails if two catalog titles would then become the same guess.
 
 ## Activity Completion Events
 
