@@ -1,48 +1,58 @@
 # Project Status & Handoff
 
 Living snapshot of where the site is and what's next. Start here in a new
-session. Last updated: 2026-12-20.
+session. Last updated: 2026-12-22.
 
 This file holds **current state, open items and standing decisions** only.
 How things work lives in the topic docs; what happened and when lives in git
 history (`git log`, and this file's own history for the long-form narrative
 it used to carry).
 
-## Handoff — read this first (2026-12-10)
+## Handoff — read this first (2026-12-22)
 
-**The site is a free static copy on GitHub Pages now:
-https://ldonald067.github.io/album-club/.** The owner ended Claude Pro and
-the Railway hosting in November. They still want to work on the site as a
-hobby, at no cost. Commit `9fa6172` converted it, and it went live on
-2026-12-10. That day the deployed page loaded today's album with no console
-errors, no failed requests and no broken images. Day files were served.
-Nothing is in flight: no open PRs, no uncommitted work, and `master` is
-deployed.
+**The site is a free static copy on GitHub Pages:
+https://ldonald067.github.io/album-club/.** The owner works on it as a hobby,
+at no cost. The Railway server at littlealbumclub.net has been offline since
+2026-11-03.
+
+**Nothing is in flight.** Checked 2026-12-22: `master` is deployed, the daily
+rebuild passes, and there are no open PRs. The site runs by itself.
+
+**The last work was a code audit (2026-12-19/20, `57e66c2..756e8d9`).** Nine
+findings were fixed, one commit each. What they changed for new code is in
+the rules below; what was left alone is open item 8.
+
+**If the owner has no task in mind,** the open pieces that need no server are
+item 8 (code), item 1 (needs their ruling; the first deadline is 2027-05-12)
+and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
 
 - **Deploys.** Pushing to `master` runs `.github/workflows/pages.yml`
-  ("Static copy"). The same workflow rebuilds daily at 00:07 UTC, and it can
-  be run by hand. It sits beside the existing "Build" CI.
+  ("Static copy"). The same workflow rebuilds daily at 00:07 UTC (GitHub often
+  starts it hours late), and it can be run by hand.
   - Check a deploy with `gh run list`, then load the URL.
-  - `/api/health` and Railway are gone.
+  - **It does not wait for the "Build" workflow**, which runs lint, tests,
+    `eval-site` and the server build. A push that fails those still deploys,
+    so the local checks are the gate.
 - **No server.** `lib/local-api.js` patches `window.fetch` and answers every
   `/api/…` call inside the browser, from that visitor's own votes. The votes
   are kept in localStorage under `aotd_local_votes`.
-  - It uses the server's tally code, which is now shared in `lib/tallies.js`.
+  - It uses the server's tally code, shared in `lib/tallies.js`.
   - Community gates (two or more voters) never open. The Stats tab says its
     numbers are the visitor's own.
 - **Days.** The HTML is baked at build time. Each build also writes
-  `days/<date>.json` for 120 days ahead (through 2027-04-09 as of the first
-  build), plus `aired.json`. `app/StaticDay.js` moves the page on to the
-  visitor's UTC day.
+  `days/<date>.json` for 120 days ahead, plus `aired.json`.
+  `app/StaticDay.js` moves the page on to the visitor's UTC day.
 - **The build.** `npm run build-static` (`scripts/build-static.mjs`) runs in a
   scratch copy of the repo and changes nothing in the checkout except `out/`.
   In that copy it:
   - deletes `app/api`;
   - swaps `force-dynamic` for `force-static`;
   - builds with `STATIC_EXPORT=1` (`next.config.mjs` adds `output: "export"`
-    and the `/album-club` basePath).
+    and the `/album-club` basePath);
+  - renames each social card to `opengraph-image.png`, because Pages types a
+    file by its extension.
 - **The server build is unchanged.** `npm run build` still builds the Railway
   site, so `docs/restart.md` still brings that back.
 
@@ -51,9 +61,16 @@ deployed.
 - Load a file from `public/` (an image src, a script src, a fetch) through
   `withBase()` from `lib/base-path.js`. A bare `"/x.svg"` breaks under
   `/album-club/`. Links and `router.push` add the base path by themselves.
+- Call an `/api/` route through `loadJson()` or `postJson()` in
+  `lib/safe-fetch.js`. Both throw on a refusal, and `postJson` throws with the
+  server's own message.
 - A new `/api/` route needs a matching branch in `answerLocal()` in
   `lib/local-api.js`, plus a test in `test/local-api.test.mjs`. Without one,
   the static copy answers 404. Client calls must start with `/api/`.
+- A new `aotd_*` storage key goes on the `KNOWN` list in
+  `test/storage-keys.test.mjs`, or the tests fail. Never rename one.
+- A callback prop called from an effect goes through `useEffectEvent`, as in
+  `app/AlbumPlayback.js`. Lint fails on a ref written during render.
 - Page data comes from `dayProps()` in `lib/page-props.js`. Both the server
   page and the day files use it. eval-site checks its `playsWholeAlbum` and
   `albumSong` props there. Tab titles live in `app/section-copy.js`.
@@ -61,8 +78,10 @@ deployed.
   - Build it with `BASE_PATH=/album-club npm run build-static`.
   - Serve it with the `static` entry in `.claude/launch.json` and open
     http://localhost:4173/album-club/.
-  - The usual `npm test && npm run build` (plus `eval-site` for data) still
-    applies.
+  - The usual `npm run lint && npm test && npm run build` (plus `eval-site`
+    for data) still applies.
+  - To see a day other than today, such as one with a video, shift the clock:
+    `docs/gotchas.md` → "Verifying with browser automation".
 
 **Known, accepted:**
 
@@ -74,75 +93,14 @@ deployed.
 - The day files reveal upcoming albums to anyone who reads them.
 - GitHub turns the daily cron off after 60 days without a commit. The 120
   days of files cover the gap. Re-enable it under Actions → Static copy.
-
-**Workflow actions are current (2026-12-10, `4719518`).** They are on
-their Node 24 majors:
-
-- `checkout@v7` and `setup-node@v7`;
-- `upload-pages-artifact@v5`, with `include-hidden-files: true`, because v4 on
-  drops dotfiles such as `out/.nojekyll`;
-- `deploy-pages@v5`;
-- `upload-artifact@v7`, in the backup job.
-
-Both the "Static copy" and the "Build" runs passed with no annotations, and
-the site, `/stats/`, the day files and Webamp all answered 200 afterwards.
-The backup job is manual-only and needs the Railway server, so its bump is
-untested. Its only change was the artifact action's version.
-
-**Open items for this phase:** none are required. The site runs by itself.
-
-- **The full-album refetch is done and applied (2026-12-10/11).**
-  - Day 4 searched the last 57 albums and kept 20 picks. Ten more were
-    wrong, and rules now turn them down: a non-stop version, game
-    playthroughs ("playthrough", "FC", osu!), drums only, added cassette
-    songs, plus four by id.
-  - Before applying, the audit found five ids that no longer play
-    embedded: four October picks and _Loveless_'s stored video. The player
-    API's `onError 150` confirmed each one, and they are in `TURNED_DOWN`.
-    The searches that followed replaced _Loveless_ and _Music for 18
-    Musicians_. _Currents_, _Rise and Fall of a Midwest Princess_ and
-    _Screamadelica_ have no video now.
-  - 147 albums took a new `youtubeId`, and 184 videos are now whole albums
-    or sessions. 45 of the next 122 days play a whole album, up from 12.
-    The Heardle and Taste Test picks are reshuffled from 2026-12-13.
-- **13 near misses were watched and applied (2026-12-12).** That makes
-  197 whole-album videos. The Heardle and Taste Test picks reshuffle again
-  from 12-14.
-  - Of 255 near misses, 145 belong to albums that already play whole. Most
-    of the rest say in their titles what they are: a reaction, a review, a
-    live show.
-  - 13 uploads were titled only "Artist – Album", had the right length,
-    and had tracklists that read right where they had one. The owner
-    watched each, and all 13 are in `REVIEWED_PICKS` in
-    `scripts/fetch-youtube-ids.mjs`:
-    - Alvvays, _Blue Rev_ `HhAR8w1MbI0`
-    - Clazziquai, _Instant Pig_ `lQahGt7xilY`
-    - Dijon, _Baby_ `w47H_7EHoSI`
-    - Jay-Z, _The Blueprint_ `W4av5-lYzww`
-    - Kendrick Lamar, _Mr. Morale_ `nhWwLKKhp24`
-    - Massive Attack, _Blue Lines_ `g9ZM8epuA1c`
-    - Miles Davis, _Bitches Brew_ `SFlXRcVnEHE`
-    - Miles Davis, _Kind of Blue_ `M9tpfzTBeq0`
-    - NewJeans, _Get Up_ `I5A5PXeYUEc`
-    - Oneohtrix Point Never, _R Plus Seven_ `jWXs80yTUik`
-    - Steve Roach, _Structures from Silence_ `jzaYQzbCCy8`
-    - The Microphones, _The Glow Pt. 2_ `9Sgq8l1m9W0`
-    - Macintosh Plus, _Floral Shoppe_ `qkrnOpd-ykY`
-- **_Floral Shoppe_'s facts are right. Its uploads are of other
-  editions.**
-  - In MusicBrainz, the original 2011 release has 11 songs in 47.7
-    minutes, and two of them are untitled (later named 月 and 海底).
-  - The 2012 cassette and the 2017 vinyl also have 11 songs, but run 42–43
-    minutes. They have ピコ and 外ギン Aviation in place of the two untitled
-    songs.
-  - Every upload found is one of the later editions. The owner approved
-    `qkrnOpd-ykY`, the 2012 cassette edition at 43:04. It also has 11
-    songs, so the rings still match.
+- `npm run lint` passes with warnings, all `react-hooks/set-state-in-effect`.
+  They are deliberate; the reason is in `eslint.config.mjs`.
 
 **Still offline:** littlealbumclub.net and the Railway project. The final
 database copy is local, dated 10-31; its GitHub artifact expires on
-2027-01-29. The backup job's schedule is off. Coming back to a real server
-starts at `docs/restart.md`.
+2027-01-29. The backup job's schedule is off, and its last action bump
+(`4719518`) is untested because it needs the server. Coming back to a real
+server starts at `docs/restart.md`.
 
 ## Standing guidance
 
@@ -182,32 +140,6 @@ screenshots, and a `pattern` or `limit` on `read_console_messages`.
 files by name and read `git status` first. The rules are in `CLAUDE.md` →
 Workflow; for long parallel work, use a worktree (verified to install, test
 and build cleanly).
-
-**What still needs a person rather than code:**
-
-1. **One phone check** (open item 2). On an iPhone and an Android phone:
-   - **Blind Taste Test.**
-   - **A song day:** press Play; tap near the gold band — on a phone any tap
-     on the grooves should play the song, not spin the record; tap the arm
-     without moving it and the song should carry on where it was; drag the
-     arm with a finger and watch the platter keep turning. Also a whole-album
-     day and a single.
-   - **A pattern day** (a picture disc, a zoetrope, a spiral): tap the record
-     and watch it spin.
-   - **Dead Air** (`/dead-air`): start the game in the frame; Full screen and
-     Esc on Android (iOS Safari should offer Play in New Tab instead); in
-     Safari, check a save made in the frame shows on a direct visit.
-2. **The catalog's remainder** (open item 1):
-   - Six entries need the owner's ruling. Ask them; don't decide. A rename
-     or removal has to come before the entry airs: Ravi Shankar (aired
-     2026-11-25), Lofi Girl 2027-05-12, jinsang 2027-06-14, Boiler Room:
-     Berlin 2027-07-23, Four Tet 2027-10-03, Liniker 2027-12-14.
-   - The _Wolf's Rain_ album facts describe OST 2 instead of the entry's
-     OST 1.
-
-**The one open action that needs a human rather than code: nobody has put
-the link anywhere** (open item 4). Re-measured 2026-10-20, the site's
-activity is exactly what it was on 2026-08-22.
 
 **Five things a new session will get wrong without warning:**
 
@@ -272,119 +204,99 @@ CI (`.github/workflows/build.yml`, Node 22) runs `npm run lint`, `npm test`,
 ## Open items
 
 Only what is still open. Completed work lives in git history and the topic
-docs.
+docs. Code comments and `docs/restart.md` cite items 1, 3 and 6 by number, so
+add new ones at the end.
 
-1. **Catalog identity — audited and ruled on (2026-09-27), a remainder to
-   confirm.** `npm run audit-catalog` (method and its pitfalls in
-   `docs/album-data.md`). The rulings are standing decisions below; the
-   metadata ones are: _Weightless_ is a single (fine under the mixes ruling)
-   and _Madvillainy_ stays 2004, the official release, though MusicBrainz
-   dates the 2002 leak. A year fix does not break recorded days; a rename or
-   removal does. Still open, none urgent:
-   - **The 33 "real but unconfirmed" were worked through on 2026-10-22.**
-     25 are confirmed, each with its source in the audit's `DECIDED` map,
-     alongside the four sessions confirmed on 10-07. Eight could not be
-     confirmed. The owner ruled on one: _Cercle: Nina Kraviz at Château de
-     Fontainebleau_ is renamed _Cercle: Nina Kraviz at Tour Eiffel_ (2018),
-     her documented Cercle set, and it has that set's cover back. It is
-     confirmed now and airs 10-26. On 10-30 they ruled on a second:
-     _KEXP Live Sessions: Khruangbin_ is the 2025-11-19 session, re-dated from
-     2019, and carries KEXP's own full performance (`0PsOJ_fRckg`). What
-     happens to the other six is **the owner's call**. Each could be renamed or
-     removed, and since none of them has aired, neither would break a recorded
-     day:
-     - _Essential Mix: Four Tet_ (2022): he has Essential Mixes from 2010,
-       2015 (with Jamie xx), 2018 and 2026, but none from 2022.
-     - _Boiler Room: Berlin_: a city's night, with no performer to tie it to.
-     - _jinsang — everything perfect is already here_: that title is claire
-       rousay's 2022 album. Jinsang's 2018 album is _in flight_.
-     - _Ravi Shankar — Midnight Ragas_, _Liniker — Mãe_ and _Lofi Girl —
-       Jazz Vibes_: no release by that name under that artist, in MusicBrainz
-       or Apple's catalog.
-   - **Covers: 21 of the 37 wore someone else's record** (list and method in
-     `docs/album-data.md` → "Catalog identity").
-     - 11 now carry their own cover.
-     - 10 lost their cover and went into `NO_COVER`: six sessions and
-       broadcasts, and the four releases that could not be found. Nina
-       Kraviz's came back with the rename, which leaves 9.
-     - _Cercle: Solomun at Théâtre Antique_ is now dated 2018, from Cercle's
-       dated announcement.
-     - **Every cover was then checked (also 10-22).** 22 more belonged to
-       someone else's record, and four were dead links:
-       - 13 were replaced, among them _MAYHEM_ (it had _Chromatica_), _SIMBI_,
-         _GOLLIWOG_ (it had Yo-Yo Ma) and _Debí Tirar Más Fotos_ (it had a
-         piano covers album).
-       - 13 mood mixes lost art that named somebody else's record.
-       - `NO_COVER` now has 23 entries.
-       - `fetch-covers` no longer takes Apple's first search result on
-         trust.
-       - The new `npm run audit-covers` fails on a dead cover. Method and
-         rules are in `docs/album-data.md` → "Catalog identity".
-     - **Found and not fixed:** `lib/album-facts.json` matched _Wolf's Rain
-       O.S.T._ (2003) to **O.S.T. 2** (2004, 23 tracks), so its track count
-       and runtime describe the wrong record. Its cover is now OST 1's.
+1. **Catalog identity — six entries need the owner's ruling.** Ask; don't
+   decide. No release by that name could be tied to that artist, in MusicBrainz
+   or Apple's catalog (`npm run audit-catalog`; method, covers and pitfalls in
+   `docs/album-data.md` → "Catalog identity"). Each could be renamed or
+   removed, best before it airs:
+   - _Lofi Girl — Jazz Vibes_, 2027-05-12.
+   - _Ravi Shankar — Midnight Ragas_, next on 2027-05-25. **It already aired
+     on 2026-11-25**, so a rename or removal also has to fix that recorded day
+     in `lib/schedule.json`; `eval-site` names it.
+   - _jinsang — everything perfect is already here_, 2027-06-14: that title is
+     claire rousay's 2022 album. Jinsang's 2018 album is _in flight_.
+   - _Boiler Room: Berlin_, 2027-07-23: a city's night, with no performer to
+     tie it to.
+   - _Essential Mix: Four Tet_ (2022), 2027-10-03: he has Essential Mixes from
+     2010, 2015 (with Jamie xx), 2018 and 2026, but none from 2022.
+   - _Liniker — Mãe_, 2027-12-14.
 
-   Adding albums is unblocked. Add each for a reason; a new 2026 release
-   should get a set air date or the yearly shuffle may not reach it while it
-   is new. Later ideas from the catalog reviewer: per-game eligibility instead
-   of one `recognizable` flag; distinct artists in Artist Scramble; measure
-   "the next 30 days are ready" rather than every field for every entry.
+   **Found and not fixed:** `lib/album-facts.json` matched _Wolf's Rain
+   O.S.T._ (2003) to **O.S.T. 2** (2004, 23 tracks), so its track count and
+   runtime describe the wrong record. Its cover is OST 1's.
 
-2. **A phone check only a person can do.** The dates to use are in "Where to
-   pick up" above.
-   - **Tap through the Blind Taste Test on an iPhone and an Android phone.**
-     "Playing" and the one-minute "heard" timer now start only when YouTube
-     reports PLAYING, and the button stays tappable until then, so a blocked
-     first play can be retried with a real tap. Verified on desktop with a
-     simulated block; automation cannot produce a real phone tap.
-     `docs/components.md` → "Blind Taste Test players are lazy".
-   - **The turntable on a real phone.** Verified in a 375px emulation
-     (centred, no sideways scroll, plays, needle drops) and with a mouse;
-     a finger dragging the arm has not been tried on a device.
-   - **Dead Air on a phone and in Safari (2026-10-18).** Full screen with a
-     real tap (the pane cannot grant it), iOS Safari's Play in New Tab, a
-     save shared between the frame and a direct visit in Safari, and a 360px
-     phone, whose 314px frame is under the 323px the game was tested at.
-   - **An arm held past the run-out** should stay held until playback
-     starts. Not browser-checked — it needs a whole-album day and a
-     seven-second hold.
+   Already ruled: _Weightless_ is a single (fine under the mixes ruling), and
+   _Madvillainy_ stays 2004, the official release, though MusicBrainz dates
+   the 2002 leak. A year fix does not break recorded days.
 
-3. **Album audio: the full-album refetch (started 2026-10-20) was applied
-   on 2026-12-11** — see the handoff at the top. What follows is how it
-   ran, kept for the next time videos die and the routine runs again.
-   Most stored videos are one song, not the whole album (details in
-   `docs/album-data.md`), so most days have no video and wear a pattern
-   instead of the turntable. `scripts/fetch-youtube-ids.mjs` is rewritten:
-   it searches the whole catalog for full albums and keeps one only if its
-   title and length check out (`lib/youtube-match.js`, tested). It never
-   edits the catalog — every search, pick and rejection is logged in
-   `scripts/youtube-refetch.json`, how it works is in `docs/album-data.md`.
-   The key is in `.env` and works (this item once said it was blocked on
-   one). The free tier's 100 searches a day make it about four days of runs;
-   `npm run fetch-youtube-ids -- --plan` shows what is left. **Run
-   `npm run fetch-youtube-ids` once a day** and commit the log. When nothing
-   is left:
-   - read `--near-misses`, and approve any in `REVIEWED_PICKS` only after
-     watching it;
-   - write the candidate with `--candidate <file>` and audit it with
-     `npm run audit-youtube-ids -- --albums <file>`;
-   - copy it over `lib/albums.json`, re-record with
+   Adding albums is unblocked. Add each for a reason; a new release should get
+   a set air date or the yearly shuffle may not reach it while it is new. Later
+   ideas from the catalog reviewer: per-game eligibility instead of one
+   `recognizable` flag; distinct artists in Artist Scramble; measure "the next
+   30 days are ready" rather than every field for every entry.
+
+2. **A phone check only a person can do**, on an iPhone and an Android phone.
+   - **Blind Taste Test, any day.** "Playing" and the one-minute "heard" timer
+     start only when YouTube reports PLAYING, and the button stays tappable
+     until then, so a blocked first play can be retried with a real tap.
+     Verified on desktop with a simulated block; automation cannot produce a
+     real phone tap. `docs/components.md` → "Blind Taste Test players are
+     lazy".
+   - **A song day** (2027-01-05, 01-21, 01-30): press Play; tap near the gold
+     band — on a phone any tap on the grooves should play the song, not spin
+     the record; tap the arm without moving it and the song should carry on
+     where it was; drag the arm with a finger and watch the platter keep
+     turning.
+   - **A whole-album day** (12-27, 12-28, 12-30): the same, plus an arm held
+     past the run-out for seven seconds should stay held until playback
+     starts. **A single** is 2027-01-06.
+   - **A pattern day** (picture disc 12-23, zoetrope 12-24, spiral 12-25): tap
+     the record and watch it spin.
+   - **Dead Air** (`/dead-air`): start the game in the frame; Full screen and
+     Esc on Android with a real tap (iOS Safari should offer Play in New Tab
+     instead); in Safari, a save made in the frame should show on a direct
+     visit; and a 360px phone, whose 314px frame is under the 323px the game
+     was tested at.
+
+   After a catalog or video edit those dates move. `days/<date>.json` on the
+   site has each day's `album.youtubeId`, `playsWholeAlbum` and `albumSong`.
+
+3. **Album audio — the full-album refetch is done (applied 2026-12-11/12).**
+   Nothing is left to run. Videos die, so when `npm run audit-youtube-ids`
+   finds gone ones, this is the routine; how it works is in
+   `docs/album-data.md`, and the key is in `.env`.
+   - `npm run fetch-youtube-ids -- --plan` shows what is left to search. Run
+     `npm run fetch-youtube-ids` once a day (the free tier is 100 searches)
+     and commit the log, `scripts/youtube-refetch.json`.
+   - Read `--near-misses`. Add one to `REVIEWED_PICKS` only after the owner
+     has watched it.
+   - Write the candidate with `--candidate <file>` and audit it with
+     `npm run audit-youtube-ids -- --albums <file>`. An id that no longer
+     plays embedded goes in `TURNED_DOWN` (`lib/youtube-match.js`).
+   - Copy it over `lib/albums.json`, re-record with
      `npm run audit-youtube-ids -- --record` and read every placement it
-     prints;
-   - run `npm run pin-schedule` and commit `lib/schedule.json` with it: an
-     album gaining an id changes the catalog fingerprint and reshuffles
-     future Heardle and Taste Test picks.
+     prints.
+   - Run `npm run pin-schedule` and commit `lib/schedule.json` with it: an
+     album gaining or losing an id changes the catalog fingerprint and
+     reshuffles future Heardle and Taste Test picks.
 
-4. **There is no audience yet, and that governs what is worth building.**
-   `GET /api/stats` reported **one rating, one puzzle play and zero vibes** on
-   2026-08-22, and exactly the same on 2026-10-20, two months and ~30
-   feature commits later (judge pageviews by GoatCounter). Every community
-   gate holds back below two participants, correctly, so the cue vote's room
-   split, the Archive's Room column and "what the club is hearing" all render
-   nothing. **The bar for the next community feature is not "is it good" but
-   "who is in the room".** Solo-working features still pay off. **What would
-   move it is not code:** submitting the sitemap and putting the link in
-   front of anyone needs a human with the accounts.
+   Two results that look like mistakes and are not:
+   - _Floral Shoppe_'s facts describe the 2011 original (11 songs, 47.7
+     minutes), and its video is the 2012 cassette edition (11 songs, 43:04),
+     which the owner approved. Every upload found is a later edition.
+   - _Currents_ and _Screamadelica_ have no video. The picks found for them
+     stopped playing embedded, and the search that followed found no other.
+
+4. **There is no audience yet, and that governs what is worth building.** On
+   Railway, `GET /api/stats` reported one rating, one puzzle play and zero
+   vibes on 2026-08-22, and exactly the same on 2026-10-20. The static copy
+   cannot count votes at all, so GoatCounter's pageviews are the only measure
+   now. Solo-working features still pay off. **What would move it is not
+   code:** submitting the sitemap and putting the link in front of anyone
+   needs a human with the accounts.
 
 5. **Shared layout — measure before building (raised 2026-09-09).** Every tab
    route renders the whole `ForumPage`, so a tab change remounts the banner,
@@ -394,7 +306,8 @@ docs.
    cold tab click costs a real visitor. Measure that on a real device first;
    build only if it is felt.
 
-6. **Deferred by decision — community gates count rows, not people.** Neither
+6. **Deferred by decision — community gates count rows, not people** (the
+   server build only; the static copy has one voter). Neither
    `matchup_votes` nor `vibes` has a voter column or uniqueness constraint, and
    `checkDailyLimit` allows several submissions per IP per day, so one person
    can produce several rows (two tabs opened before voting, a retry, cleared
@@ -420,6 +333,37 @@ docs.
    - The Hayley Williams "full album" (`bVQ-J6J44Ts`) was removed as an
      unofficial upload (2026-09-30). If a fetch ever offers that id again, it
      is the same bootleg.
+
+8. **Left from the 2026-12 code audit.** The owner chose to leave these when
+   the rest was fixed, so ask before starting one.
+   - **Raw text colours.** `CLAUDE.md` says every text colour resolves through
+     a token, but `globals.css` still has bare `color: #fff` and `#bbb` on
+     dark bars, and `eval-site` checks only light backgrounds. List them:
+     `awk '/VINTAGE SKIN — opt-in/{exit} /^ *color: *#/{print NR": "$0}' app/globals.css`.
+     Either add a text-on-dark token and measure the pixels in both skins, or
+     narrow the rule to what is enforced.
+   - **Saved state read in effects** (the lint warnings).
+     `useSyncExternalStore` is React's own shape for it. A refactor across
+     every activity, with no visible change.
+   - **Small leftovers, harmless:** `--bg-sidebar` and `--text-muted-inline`
+     are defined and never used; two `typeof window` checks in
+     `app/ForumPage.js` guard code that only runs in the browser; a few
+     `lib/` exports are used only inside their own file.
+   - **Splitting `app/ForumPage.js`: recommended against.** It is very large,
+     but `eval-site` reads its source as text in dozens of places, so moving
+     code breaks guards. If it is ever done, move one game at a time and point
+     its guards at the new file in the same commit.
+
+9. **Should a failed "Build" stop a deploy?** Today it does not (see
+   "Deploys" above). Running lint, tests and `eval-site` inside
+   `.github/workflows/pages.yml` would close that. The cost is that a daily
+   rebuild could then fail on a check, and the site would run on its day files
+   until someone looked. Not raised with the owner before 2026-12-22.
+
+10. **Two skills are out of date (found 2026-12-22).** `/deploy` still
+    describes Railway and verifies with `/api/health` on the dead domain:
+    follow "Deploys" above instead. `/add-album` leaves `npm run lint` out of
+    its final checks.
 
 ## Standing decisions — do not "fix" these
 

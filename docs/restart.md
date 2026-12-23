@@ -111,6 +111,7 @@ Starting with an empty database loses only the rows above. The app creates
 
    ```bash
    npm ci
+   npm run lint
    npm test
    npm run build
    npm run eval-site
@@ -171,7 +172,8 @@ everything that points outside:
 - **The full-album refetch was finished and applied on 2026-12-11**
   (`docs/STATUS.md`, open item 3). Whole-album videos die like any others,
   so the audit above is how to find the ones that have gone.
-- **The pinned schedule** covers days through 2026-10-31. Days after that are
+- **The pinned schedule** covers days through `pinnedThrough` in
+  `lib/schedule.json`. Days after that are
   worked out from the catalog, the same as before. Run `npm run pin-schedule`
   with the first catalog edit, as always.
 

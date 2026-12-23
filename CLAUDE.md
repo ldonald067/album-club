@@ -20,7 +20,8 @@ npm run eval-site        # data guardrails; also prints live pool counts
 
 **The Railway site has been offline since 2026-11-03.** Before anything else, read
 `docs/restart.md`. Pushing to `master` deploys only the free static copy on GitHub
-Pages (`.github/workflows/pages.yml`; `docs/restart.md` → the static copy). Once
+Pages (`.github/workflows/pages.yml`; `docs/restart.md` → the static copy). That
+deploy does not wait for the "Build" checks, so the local run below is the gate. Once
 Railway is back, a push deploys production there again (`docs/project.md`).
 
 YOU MUST run `npm run lint && npm test && npm run build` before committing, plus `npm run eval-site`
@@ -45,7 +46,7 @@ and builds cleanly and does not disturb the main checkout (checked 2026-09-29).
 Each of these has already cost real time or shipped a live bug.
 
 - **Escapes never decode in JSX.** Not in bare text, not in attribute values —
-  `label="📋 Share"` ships those characters verbatim. Use the real
+  `label="\u{1F4CB} Share"` ships those characters verbatim. Use the real
   character. This shipped **twice**.
 - **Never index a per-game pool by `dayOfYear`.** Each game airs every
   `GAME_TYPES.length` days, so that samples the pool at a stride and silently
@@ -90,8 +91,8 @@ The tree is mostly self-explanatory. The parts that aren't:
 - `app/ForumPage.js` — one client component holding every game and all UI,
   rendered by every tab route; the tab it shows comes from the URL
 - `app/sections.js` — the tab list the nav, the routes and the sitemap share
-- `lib/safe-fetch.js` — `loadJson()` throws on non-2xx so a bad response can't
-  poison client state
+- `lib/safe-fetch.js` — `loadJson()` and `postJson()` throw on non-2xx so a bad
+  response can't poison client state; every client `/api/` call goes through them
 - `lib/albums.js` — seeded shuffle, daily rotation, and the game samplers
 - `lib/soundtrack-corner*.js` — generator + curated overrides; large, and kept
   off the home path behind `next/dynamic` on purpose

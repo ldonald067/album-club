@@ -95,12 +95,12 @@ storage bucket + credentials and a container change (run `litestream replicate
 
 ## Recommended Git Flow
 
-Small changes go straight to `master` once `npm test && npm run build` pass
+Small changes go straight to `master` once `npm run lint && npm test && npm run build` pass
 (`CLAUDE.md` → Workflow). Risky changes take a branch and a PR:
 
 1. Start from an up-to-date `master`.
 2. Create a short-lived feature branch.
-3. Make the change and run `npm test && npm run build` (plus `npm run eval-site` for album or lyric data).
+3. Make the change and run `npm run lint && npm test && npm run build` (plus `npm run eval-site` for album or lyric data).
 4. Push the branch and open a pull request.
 5. Merge to `master` only after the build check passes and the live-site risk feels understood.
 6. Smoke-test the deployed site after merge.
@@ -108,7 +108,7 @@ Small changes go straight to `master` once `npm test && npm run build` pass
 ## Merge Checklist
 
 - `npm install` has been run if dependencies changed.
-- `npm test`, `npm run eval-site` and `npm run build` pass locally.
+- `npm run lint`, `npm test`, `npm run eval-site` and `npm run build` pass locally.
 - Catalog or lyrics changed? `npm run pin-schedule` has been re-run and `lib/schedule.json` is committed (re-run it if the PR sat overnight).
 - PR description explains what changed, why, and how it was validated.
 - The branch merges cleanly into `master`.
@@ -116,7 +116,7 @@ Small changes go straight to `master` once `npm test && npm run build` pass
 
 ## CI Guardrails
 
-- GitHub Actions (`.github/workflows/build.yml`, Node 22) runs `npm ci`, `npm test`, `npm run eval-site` and `npm run build` on pull requests and pushes to `master`, with full git history so `eval-site` can compare the pinned schedule against `origin/master`.
+- GitHub Actions (`.github/workflows/build.yml`, Node 22) runs `npm ci`, `npm run lint`, `npm test`, `npm run eval-site` and `npm run build` on pull requests and pushes to `master`, with full git history so `eval-site` can compare the pinned schedule against `origin/master`. It does not hold back the Pages deploy, which is a separate workflow (`docs/STATUS.md`, open item 9).
 - If you want stronger protection, enable a required status check on `master` in the GitHub branch protection settings.
 
 ## Skills

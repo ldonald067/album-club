@@ -6,15 +6,15 @@
 
 ## Next.js / Build
 
-- **`allowedDevOrigins`** in `next.config.mjs`: Required to suppress "Cross origin request detected" warnings when dev server runs on `127.0.0.1` vs `localhost`
+- **`allowedDevOrigins`** in `next.config.mjs`: Lets the dev server be opened at `127.0.0.1`; `localhost` is allowed already. Entries are bare hostnames: with a scheme or a port they match nothing, which is how the setting did nothing until 2026-12-20
 - **Stale `.next` cache**: If you see `Cannot find module` or EBUSY errors (especially on OneDrive-synced folders), delete `.next/` and restart: `rm -rf .next && npm run dev`
 - **Path alias**: `@/*` maps to project root via `jsconfig.json`
 - **`next/dynamic` is not a bundle guarantee.** Turbopack prefetches dynamic chunks, so a "lazy" 295KB Webamp chunk shipped on the default view to everyone who never opened it. For anything genuinely heavy, load it from `/vendor` with a script tag and **measure a fresh production visit** — chunk names are hashed, so grepping for the library's name proves nothing. See `docs/components.md` → Webamp view
 
 ## JSX text
 
-- **Escapes do not decode in bare JSX text**: `›` written as JSX text ships those six characters to the page. Use the real character. This shipped twice.
-- **Escapes do not decode in JSX attribute values either**: `label="📋 Share"` also ships verbatim, because attribute quotes are not a JS string literal. `label={"📋 Share"}` (inside braces) does decode. A grep for escapes must cover both forms
+- **Escapes do not decode in bare JSX text**: `\u203a` written as JSX text ships those six characters to the page. Use the real character. This shipped twice.
+- **Escapes do not decode in JSX attribute values either**: `label="\u{1F4CB} Share"` also ships verbatim, because attribute quotes are not a JS string literal. `label={"\u{1F4CB} Share"}` (inside braces) does decode. A grep for escapes must cover both forms
 - **JSX decodes only HTML 4 named entities.** `&check;` is HTML5, so the Taste Test's badge shipped the literal text `&check; heard` until 2026-09-28. `eval-site` now fails on any named entity outside a known-safe list; write the real character (✓)
 - **JSX can eat a leading space** before text that follows an element when that text contains an HTML entity: `<strong>{pct}%</strong> of today&apos;s vibes` rendered as `71%of`. Prettier collapses a `{" "}` fix back onto one line, so put the whole run in an expression: `{" of today's vibes"}`
 
@@ -170,6 +170,25 @@ the finding is about the tool. If you cannot, the finding is real and you have
 learned nothing yet: automation surfaces genuine timing, focus, and ordering
 bugs precisely because it is faster and more repeatable than a person. "Only
 reproduces under automation" is a prompt to go looking, not a verdict.
+
+- **To see another day in the static copy, shift the page's clock.** Today's album may have no video, so the hero player never mounts. Build and serve the static copy, then put this right after `<head>` in the gitignored `out/index.html` (here, one day ahead); `StaticDay` loads that day's file. One React #418 in the console is expected. Rebuild, or restore the file, when done.
+
+  ```html
+  <script>
+    (() => {
+      const D = Date,
+        off = 86400000;
+      window.Date = class extends D {
+        constructor(...a) {
+          super(...(a.length ? a : [D.now() + off]));
+        }
+        static now() {
+          return D.now() + off;
+        }
+      };
+    })();
+  </script>
+  ```
 
 ## Docs
 

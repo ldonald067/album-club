@@ -78,7 +78,7 @@ import {
    any automatic pick for that album. */
 const REVIEWED_PICKS = {
   // Watched by the owner on 2026-12-12, after the tracklists and lengths
-  // were checked against album-facts (docs/STATUS.md).
+  // were checked against album-facts.
   "Alvvays::Blue Rev::HhAR8w1MbI0": "genre tags in the title",
   "Clazziquai::Instant Pig::lQahGt7xilY": "a vinyl copy, all 15 songs",
   "Dijon::Baby::w47H_7EHoSI": "a Korean lyric translation",
