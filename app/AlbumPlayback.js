@@ -422,6 +422,13 @@ export default function AlbumPlayback({
       lift() {
         if (playing) playerRef.current?.pauseVideo?.();
       },
+      /* Asked at midnight, before the page reloads. A stall to buffer is
+         still listening, though the deck shows it as a pause. */
+      listening() {
+        const state = playerRef.current?.getPlayerState?.();
+        const PS = window.YT?.PlayerState;
+        return Boolean(PS) && (state === PS.PLAYING || state === PS.BUFFERING);
+      },
       stop,
     }),
     [ready, failed, playing, duration, stop],

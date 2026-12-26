@@ -17,6 +17,7 @@ import {
 import { getGameType, getTodayKey, VIBES } from "@/lib/albums";
 import { loadJson, postJson } from "@/lib/safe-fetch";
 import { readStoredVote } from "@/lib/stored-vote";
+import { isTemporary } from "@/lib/storage-fallback";
 import { getRoomCue } from "@/lib/tallies";
 
 const GAME_LABELS = {
@@ -242,7 +243,10 @@ function PitchBox({ pitch, myPick, onSave }) {
         </p>
       )}
       <div className="cue-pitch-note" id={noteId}>
-        One line, kept in this browser only.{" "}
+        {/* Only ever rendered after a vote, so never on the server */}
+        {isTemporary(window.localStorage)
+          ? "One line. Your browser is blocking site data, so it goes when this page does."
+          : "One line, kept in this browser only."}{" "}
         {/* Not announced keystroke by keystroke inside the live region */}
         <span aria-live="off">
           {draft.length}/{PITCH_MAX}
@@ -657,8 +661,10 @@ function CueSheet({ resolved, cards }) {
     <div className="soundtrack-corner-section soundtrack-cue-sheet">
       <div className="soundtrack-section-title">Your cue sheet</div>
       <p className="soundtrack-cue-sheet-intro">
-        Every album you have called, filed where you put it. It lives in this
-        browser and nowhere else.
+        Every album you have called, filed where you put it.{" "}
+        {isTemporary(window.localStorage)
+          ? "Your browser is blocking site data, so it goes when this page does."
+          : "It lives in this browser and nowhere else."}
         {anyMatched && " A gold edge means the club made the same call."}
       </p>
       {CUE_PICKS.map((pick) => {

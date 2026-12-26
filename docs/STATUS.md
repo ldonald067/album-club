@@ -20,7 +20,9 @@ rebuild passes, and there are no open PRs. The site runs by itself.
 
 **The last work was a code, visual and UX audit (2026-12-23).** Its eight bugs
 and the copy that promised a crowd are fixed; the smaller polish the owner did
-not pick is open item 10. A code audit came just before it (2026-12-19/20,
+not pick is open item 10. A review of that work found five bugs in it, in
+Lyric Challenge, the midnight rollover and blocked storage, fixed 2026-12-26.
+A code audit came just before (2026-12-19/20,
 `57e66c2..756e8d9`); what that left alone is open item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are

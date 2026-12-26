@@ -691,7 +691,7 @@ Detects returning users (streak reset after gap). Old streak captured BEFORE `up
 
 ### Midnight
 
-The page reloads at midnight UTC so nothing keyed to the day drifts. **Not while something is playing** — midnight UTC is early evening in America, and the reload cut records off mid-song. While the hero or Webamp plays, `dayOver` takes the activities down (a vote then would be filed under the new day's album) and shows a line with a button to the new album. The hero reloads when it stops; Webamp waits for the button. A record already paused at midnight does not hold the page.
+The page reloads at midnight UTC so nothing keyed to the day drifts. **Not while something is playing** — midnight UTC is early evening in America, and the reload cut records off mid-song. While the hero or Webamp plays, `dayOver` takes the activities down (a vote then would be filed under the new day's album) and shows a line with a button to the new album. The page turns over when the music stops, or after 15 minutes on pause (`lib/day-over.js`, tested in `test/day-over.test.mjs`), so a tab left open overnight is never stuck on the old day. Webamp sends no event for a stop, so its status is asked every 3 seconds. A record already paused at midnight does not hold the page; one that is only buffering does — the deck shows both as "paused", so `controlRef.listening()` asks the player.
 
 ### NextAlbumCountdown (memo)
 
@@ -726,7 +726,7 @@ Shows tomorrow's album emoji + genre + decade (e.g., `🎷 Tomorrow's Album — 
   `{ day, id, t, heard, d }`, where today's needle was lifted;
   `aotd_full_plays` → `["artist::title", ...]`, albums heard all the way
   through
-- **Blocked storage** (`lib/storage-fallback.js`): with site data blocked, reading `localStorage` throws, and one throw in an effect used to replace the site with the error card. ForumPage installs an in-memory stand-in as it loads, so everything works for the visit and is then forgotten. Full storage is left alone
+- **Blocked storage** (`lib/storage-fallback.js`): with site data blocked, reading `localStorage` throws, and one throw in an effect used to replace the site with the error card. ForumPage installs an in-memory stand-in as it loads, so everything works for the visit and is then forgotten. Writes to it succeed, so nothing fails to warn anyone: every tab shows a line saying so, and anything that says "kept in this browser" asks `isTemporary()` first. Full storage is left alone
 - **Session state**: `sessionStorage` for welcome-back dismissal (resets per tab)
 - **Animation guards**: `justRevealed`/`justSubmitted` booleans prevent re-animating on reload
 

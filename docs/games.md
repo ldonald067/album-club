@@ -37,7 +37,7 @@ All games use extracted components (see `docs/components.md` for full API). No g
 
 ## What a guess costs
 
-`checkAlbumGuess` (`lib/guess-match.js`) decides, for the four games that ask for an album. A title that is not in the catalog, or was already tried, **costs nothing** and says so above the input until the text changes. Lyric Challenge has no list to check against, so only a repeat is free there.
+`checkAlbumGuess` (`lib/guess-match.js`) decides, for the four games that ask for an album. A title that is not in the catalog, or was already tried, **costs nothing** and says so above the input until the text changes. Lyric Challenge has no list to check against, so only a repeat is free there — and it has its own test for one, `sameTry` (`lib/lyric-puzzle.js`). Titles are compared with the spaces out; a lyric guess must not be, or "every one" blocks "everyone".
 
 Search and matching both ignore accents, case and punctuation: "bjork", "maad city" and "what’s going on" all find their album. `test/guess-match.test.mjs` fails if two catalog titles would then become the same guess.
 

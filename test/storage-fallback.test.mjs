@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   installStorageFallback,
+  isTemporary,
   memoryStorage,
 } from "../lib/storage-fallback.js";
 
@@ -44,6 +45,16 @@ test("working storage is left alone, and so is the server", () => {
   installStorageFallback(win);
   assert.equal(win.localStorage, real);
   installStorageFallback();
+});
+
+test("the stand-in can be told from real storage", () => {
+  const win = blocked();
+  installStorageFallback(win);
+  assert.equal(isTemporary(win.localStorage), true);
+  // A real Storage hands back strings, even for a key of that name
+  assert.equal(isTemporary({ temporary: "true" }), false);
+  assert.equal(isTemporary({}), false);
+  assert.equal(isTemporary(undefined), false);
 });
 
 test("it can be walked by index, as Your Stats does", () => {

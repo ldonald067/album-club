@@ -8,6 +8,7 @@ import React, {
   useEffectEvent,
   useRef,
   useMemo,
+  useSyncExternalStore,
   memo,
 } from "react";
 import dynamic from "next/dynamic";
@@ -29,9 +30,15 @@ import {
 import { loadJson, postJson } from "@/lib/safe-fetch";
 import { withBase } from "@/lib/base-path";
 import { STATIC_COPY } from "@/lib/static-copy";
-import { installStorageFallback } from "@/lib/storage-fallback";
-import { checkAlbumGuess, sameTitle, searchAlbums } from "@/lib/guess-match";
-import { fillsBlanks, lyricHints, lyricPuzzle } from "@/lib/lyric-puzzle";
+import { installStorageFallback, isTemporary } from "@/lib/storage-fallback";
+import { checkAlbumGuess, searchAlbums } from "@/lib/guess-match";
+import {
+  fillsBlanks,
+  lyricHints,
+  lyricPuzzle,
+  sameTry,
+} from "@/lib/lyric-puzzle";
+import { CHECK_MS, pageTurner, PAUSE_HOLD_MINUTES } from "@/lib/day-over";
 import { songBandGradient, trackBandsGradient } from "@/lib/vinyl-bands";
 import {
   albumToSong,
@@ -77,6 +84,7 @@ import WebampView from "./WebampView";
 /* Before anything below reads storage: a browser that blocks it throws, and
    one throw in an effect used to replace the whole site with the error card. */
 installStorageFallback();
+const neverChanges = () => () => {};
 
 /* ─── Constants ─── */
 const SHAKE_MS = 400;
@@ -2994,7 +3002,7 @@ function LyricGame() {
   const submitGuess = () => {
     const guess = currentGuess.trim();
     if (!guess || gameOver) return;
-    if (guesses.some((g) => sameTitle(g, guess))) {
+    if (guesses.some((g) => sameTry(g, guess))) {
       turnAway("You already tried that one. No guess spent.");
       inputRef.current?.focus();
       return;
@@ -4959,16 +4967,23 @@ export default function ForumPage({
      and the reload cut the record off mid-song. Then the day is over but the
      page waits for Stop, the end of the record, or the button. The activities
      come down while it waits, because a vote cast now would be filed under the
-     new day's album. Once waiting, a pause keeps waiting; a record that was
-     already paused at midnight does not hold the page. */
+     new day's album. Once waiting, a pause holds it for a while longer
+     (lib/day-over.js); a record already paused at midnight does not. */
   const webampRef = useRef(null);
   const [dayOver, setDayOver] = useState(false);
+  const playback = useEffectEvent(() => {
+    if (albumView === "webamp") {
+      const status = webampRef.current?.getMediaStatus?.();
+      if (status === "PLAYING") return "playing";
+      return status === "PAUSED" ? "paused" : "stopped";
+    }
+    if (deck === "off") return "stopped";
+    return deck === "paused" && !playbackRef.current?.listening?.()
+      ? "paused"
+      : "playing";
+  });
   const endDay = useEffectEvent(() => {
-    const listening =
-      albumView === "webamp"
-        ? webampRef.current?.getMediaStatus?.() === "PLAYING"
-        : deck !== "off" && deck !== "paused";
-    if (listening) setDayOver(true);
+    if (playback() === "playing") setDayOver(true);
     else window.location.reload();
   });
   useEffect(() => {
@@ -4979,10 +4994,27 @@ export default function ForumPage({
     const t = setTimeout(() => endDay(), msToMidnight + 1500);
     return () => clearTimeout(t);
   }, []);
+  // The record being put away turns the page at once...
   useEffect(() => {
     if (dayOver && albumView !== "webamp" && deck === "off")
       window.location.reload();
   }, [dayOver, albumView, deck]);
+  // ...but Webamp announces nothing, and a pause has to run out, so ask
+  useEffect(() => {
+    if (!dayOver) return undefined;
+    const turn = pageTurner();
+    const t = setInterval(() => {
+      if (turn(playback(), Date.now())) window.location.reload();
+    }, CHECK_MS);
+    return () => clearInterval(t);
+  }, [dayOver]);
+
+  // Never on the server's HTML, which cannot know
+  const storageBlocked = useSyncExternalStore(
+    neverChanges,
+    () => isTemporary(window.localStorage),
+    () => false,
+  );
 
   useEffect(() => {
     // Visit rank tracking
@@ -5282,6 +5314,13 @@ export default function ForumPage({
         {/* Where "Skip to main content" lands: past the margin rails, which
             come first in <main> and are ten tab stops of parody */}
         <span id="page-content" />
+        {storageBlocked && (
+          <ActivityStatusNote>
+            Your browser is blocking site data. The club still works, but your
+            votes, games and streak are forgotten when this page reloads or
+            closes.
+          </ActivityStatusNote>
+        )}
         {activeSection === "home" && (
           <>
             {/* Marquee */}
@@ -5585,7 +5624,8 @@ export default function ForumPage({
             {dayOver ? (
               <ActivityStatusNote>
                 It&apos;s past midnight UTC and there&apos;s a new album. The
-                page turns over when this one stops.{" "}
+                page turns over when this one stops, or after{" "}
+                {PAUSE_HOLD_MINUTES} minutes on pause.{" "}
                 <button
                   type="button"
                   className="results-pending-retry"

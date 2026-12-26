@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { fillsBlanks, lyricHints, lyricPuzzle } from "../lib/lyric-puzzle.js";
+import {
+  fillsBlanks,
+  lyricHints,
+  lyricPuzzle,
+  sameTry,
+} from "../lib/lyric-puzzle.js";
 
 /* Made-up lines, not lyrics. */
 const LONG = "every little window opens toward the quiet harbour";
@@ -54,6 +59,20 @@ test("part of a word, or one of two, is not enough", () => {
   assert.equal(fillsBlanks("wind", ["window"]), false);
   assert.equal(fillsBlanks("window", ["window", "quiet"]), false);
   assert.equal(fillsBlanks("", ["window"]), false);
+});
+
+test("a repeat is the same words, never the right answer respaced", () => {
+  assert.ok(sameTry("Window", " window! "));
+  assert.ok(sameTry("don’t", "dont"));
+  assert.equal(sameTry("!!!", "???"), false);
+  for (const [wrong, right, answers] of [
+    ["every one", "everyone", ["everyone"]],
+    ["quietwindow", "quiet window", ["quiet", "window"]],
+  ]) {
+    assert.equal(fillsBlanks(wrong, answers), false);
+    assert.ok(fillsBlanks(right, answers));
+    assert.equal(sameTry(wrong, right), false, `${wrong} blocks ${right}`);
+  }
 });
 
 test("every stored line makes a puzzle its own answers solve", () => {
