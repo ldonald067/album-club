@@ -26,7 +26,7 @@ before (2026-12-19/20, `57e66c2..756e8d9`); what that left alone is open
 item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are
-items 10 (a skin bug) and 8 (code), item 1 (needs their ruling; the first
+items 10 and 11 (two small bugs) and 8 (code), item 1 (needs their ruling; the first
 deadline is 2027-05-12) and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
@@ -380,6 +380,13 @@ add new ones at the end.
     Next.js 16.5.3; the FAQ tab keeps its skin. Likely fix: `ThemePicker`
     reads `aotd_theme` when it mounts and puts the attribute back before
     paint. Not started.
+
+11. **Album vs Album and the Taste Test show a broken picture for an album
+    with no cover.** 23 mixes and sessions have none, on purpose (`NO_COVER`
+    in `scripts/eval-site.mjs`). In the 120 days from 2026-12-27 that is 14
+    Album vs Album days, the first being 12-27, and one Taste Test. The main
+    album panel falls back to the album's emoji (`cover-emoji`); these cards
+    could do the same. Not started.
 
 ## Standing decisions — do not "fix" these
 
