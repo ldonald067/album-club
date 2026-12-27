@@ -2693,6 +2693,14 @@ body {
   padding: 6px 14px;
 }
 
+/* On its own line: beside the answer, it ran into the artist's name */
+.guess-result .guess-listen-btn {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 8px auto 0;
+}
+
 /* ─── Attempt Distribution Chart ─── */
 .attempt-chart {
   margin-top: 12px;
@@ -2879,7 +2887,7 @@ body {
 
 .scramble-reveal {
   font-size: 13px;
-  color: var(--text-quiet);
+  color: var(--text-muted);
   margin-top: 8px;
   text-align: center;
 }
@@ -5712,12 +5720,7 @@ body {
   .nav-item,
   .listen-btn,
   .theme-select,
-  /* Both containers. `.guess-input` is ScrambleGame alone; the shared
-     AlbumAutocomplete (Guess, Cover, Heardle) and LyricGame both render
-     `.guess-input-wrap`, so four of the five games sat at 33px on touch while
-     this rule looked like it covered them. Measured at 375px, not read. */
-  .guess-input input,
-  .guess-input button,
+  /* Every puzzle's answer row, whether from AlbumAutocomplete or LyricGame */
   .guess-input-wrap input,
   .guess-input-wrap .btn-submit,
   .soundtrack-vote-skip {
@@ -5736,8 +5739,7 @@ body {
 
   /* iPhones zoom the page in on a focused field under 16px, and leave it
      zoomed. */
-  .form-input,
-  .guess-input input {
+  .form-input {
     font-size: 16px;
   }
 

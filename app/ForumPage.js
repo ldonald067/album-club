@@ -3197,8 +3197,6 @@ function ScrambleGame() {
   const [solved, setSolved] = useState(false);
   const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const [suggestionIndex, setSuggestionIndex] = useState(-1);
   const [shaking, setShaking] = useState(false);
   const inputRef = useRef(null);
 
@@ -3260,7 +3258,6 @@ function ScrambleGame() {
     const newGuesses = [...guesses, guess];
     setGuesses(newGuesses);
     setCurrentGuess("");
-    setShowSuggestions(false);
 
     const isCorrect = guess.toLowerCase() === puzzleAlbum.title.toLowerCase();
 
@@ -3286,10 +3283,8 @@ function ScrambleGame() {
     }
   };
 
-  const filtered = useMemo(
-    () => searchAlbums(currentGuess, guesses),
-    [currentGuess, guesses],
-  );
+  const isCorrectGuess = (g) =>
+    g.toLowerCase() === puzzleAlbum.title.toLowerCase();
 
   return (
     <div className="panel">
@@ -3333,130 +3328,58 @@ function ScrambleGame() {
 
         {/* Guess history */}
         {guesses.length > 0 && (
-          <div className="guess-history">
-            {guesses.map((g, i) => (
-              <div key={i} className="guess-row">
-                <span className="guess-num">#{i + 1}</span>
-                <span className="guess-text">{g}</span>
-                <span className="guess-icon">
-                  {g.toLowerCase() === puzzleAlbum.title.toLowerCase()
-                    ? "\u2705"
-                    : "\u274c"}
-                </span>
-              </div>
-            ))}
-          </div>
+          <GuessHistory guesses={guesses} checkFn={isCorrectGuess} />
         )}
 
         {/* Input */}
-        {!gameOver && <GuessNudge message={nudge} />}
         {!gameOver && (
-          <div className="guess-input" style={{ position: "relative" }}>
-            <input
-              ref={inputRef}
-              type="text"
-              aria-label="Guess the album"
-              placeholder="Type an album name..."
-              value={currentGuess}
-              role="combobox"
-              aria-expanded={showSuggestions && filtered.length > 0}
-              aria-autocomplete="list"
-              aria-controls="scramble-suggestions"
-              aria-activedescendant={
-                suggestionIndex >= 0
-                  ? `scramble-suggestion-${suggestionIndex}`
-                  : undefined
-              }
-              onChange={(e) => {
-                setCurrentGuess(e.target.value);
-                setShowSuggestions(true);
-                setSuggestionIndex(-1);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowDown") {
-                  e.preventDefault();
-                  setSuggestionIndex((prev) =>
-                    Math.min(prev + 1, filtered.length - 1),
-                  );
-                } else if (e.key === "ArrowUp") {
-                  e.preventDefault();
-                  setSuggestionIndex((prev) => Math.max(prev - 1, -1));
-                } else if (e.key === "Enter") {
-                  if (suggestionIndex >= 0 && filtered[suggestionIndex]) {
-                    setCurrentGuess(filtered[suggestionIndex].title);
-                    setShowSuggestions(false);
-                  } else {
-                    submitGuess();
-                  }
-                }
-              }}
-              onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
-              onFocus={() => currentGuess.trim() && setShowSuggestions(true)}
-              className={shaking ? "shaking" : ""}
-            />
-            <button onClick={submitGuess} disabled={!currentGuess.trim()}>
-              Guess
-            </button>
-            {showSuggestions && filtered.length > 0 && (
-              <div
-                className="suggestions"
-                role="listbox"
-                id="scramble-suggestions"
-              >
-                {filtered.map((a, i) => (
-                  <div
-                    key={a.title}
-                    id={`scramble-suggestion-${i}`}
-                    role="option"
-                    aria-selected={i === suggestionIndex}
-                    className={`suggestion-item${i === suggestionIndex ? " active" : ""}`}
-                    onMouseDown={() => {
-                      setCurrentGuess(a.title);
-                      setShowSuggestions(false);
-                    }}
-                  >
-                    {a.cover} {a.title} &mdash; {a.artist}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <AlbumAutocomplete
+            guesses={guesses}
+            currentGuess={currentGuess}
+            onGuessChange={setCurrentGuess}
+            onSubmit={submitGuess}
+            shaking={shaking}
+            inputRef={inputRef}
+            nudge={nudge}
+          />
         )}
 
-        {/* Game over results */}
+        {/* Game over */}
         {gameOver && (
           <div
             ref={resultRef}
             tabIndex={-1}
-            className="guess-result"
+            className={`guess-result ${solved ? "solved" : "failed"}`}
             role="status"
             aria-live="polite"
           >
             {solved ? (
-              <div className="guess-correct">
-                {"\ud83c\udf89"} You got it in {guesses.length}/{maxAttempts}!
-              </div>
+              <span>
+                🎉 You got it in{" "}
+                <strong>
+                  {guesses.length}/{maxAttempts}
+                </strong>
+                !
+              </span>
             ) : (
-              <div className="guess-wrong">
+              <span>
                 The answer was: <strong>{puzzleAlbum.title}</strong> by{" "}
                 {puzzleAlbum.artist}
-              </div>
+              </span>
             )}
-            {!solved && puzzleAlbum.youtubeId && (
+            {!solved && (
               <a
-                href={`https://www.youtube.com/watch?v=${puzzleAlbum.youtubeId}`}
+                href={getListenUrl(puzzleAlbum)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="listen-link"
+                className="listen-btn guess-listen-btn"
               >
-                {"\u25b6"} Listen on YouTube
+                ▶ Listen on YouTube
               </a>
             )}
-            {gameOver && (
-              <div className="scramble-reveal">
-                {scrambled} {"\u2192"} {puzzleAlbum.artist}
-              </div>
-            )}
+            <div className="scramble-reveal">
+              {scrambled.toUpperCase()} → {puzzleAlbum.artist}
+            </div>
             <GuessCommunity stats={stats} />
           </div>
         )}

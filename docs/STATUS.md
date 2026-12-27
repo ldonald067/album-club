@@ -8,25 +8,26 @@ How things work lives in the topic docs; what happened and when lives in git
 history (`git log`, and this file's own history for the long-form narrative
 it used to carry).
 
-## Handoff — read this first (2026-12-26)
+## Handoff — read this first (2026-12-27)
 
 **The site is a free static copy on GitHub Pages:
 https://ldonald067.github.io/album-club/.** The owner works on it as a hobby,
 at no cost. The Railway server at littlealbumclub.net has been offline since
 2026-11-03.
 
-**Nothing is in flight.** Checked 2026-12-26: `master` is deployed, the daily
+**Nothing is in flight.** Checked 2026-12-27: `master` is deployed, the daily
 rebuild passes, and there are no open PRs. The site runs by itself.
 
 **The last work was a code, visual and UX audit (2026-12-23).** All of it is
 fixed: the eight bugs, the copy that promised a crowd, five bugs a review
-found in those fixes, and on 2026-12-26 the smaller polish, which included
-Next.js 16.5.3. A code audit came just before (2026-12-19/20,
-`57e66c2..756e8d9`); what that left alone is open item 8.
+found in those fixes, the smaller polish (2026-12-26, with Next.js 16.5.3),
+and Artist Scramble's bare answer box (2026-12-27). A code audit came just
+before (2026-12-19/20, `57e66c2..756e8d9`); what that left alone is open
+item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are
-items 8 (code) and 10 (one puzzle's looks), item 1 (needs their ruling; the
-first deadline is 2027-05-12) and item 2 (needs their phone).
+items 10 (a skin bug) and 8 (code), item 1 (needs their ruling; the first
+deadline is 2027-05-12) and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
 
@@ -369,11 +370,16 @@ add new ones at the end.
    rebuild could then fail on a check, and the site would run on its day files
    until someone looked. Not raised with the owner before 2026-12-22.
 
-10. **Artist Scramble's answer row is unstyled.** Its box and button carry
-    none of the shared classes (`form-input`, `btn-submit`), so beside the
-    other four puzzles they look like bare browser controls, and on a phone
-    the box is about half the width of the panel. Seen 2026-12-26, not
-    started.
+10. **The Vintage skin drops off the home page until the daily rebuild.**
+    When the page was built on an earlier day, the hydration mismatch makes
+    React render the whole document again, and `<html>` loses the `data-theme`
+    that `app/layout.js` set. The visitor sees the default skin, and the
+    picker says "Default", while `aotd_theme` still says vintage. That is
+    every day from midnight UTC until the rebuild, which has been landing near
+    05:50 UTC. Reproduced 2026-12-27 on this build and on the one before
+    Next.js 16.5.3; the FAQ tab keeps its skin. Likely fix: `ThemePicker`
+    reads `aotd_theme` when it mounts and puts the attribute back before
+    paint. Not started.
 
 ## Standing decisions — do not "fix" these
 

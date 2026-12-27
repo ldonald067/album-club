@@ -33,7 +33,7 @@ Scrambled artist name displayed. Guess the album title. Progressive hints: Genre
 All games use extracted components (see `docs/components.md` for full API). No game ends in a share or copy-result button — that is a standing rule (`CLAUDE.md`), not a gap:
 
 - **`GuessHistory`** — attempt list with correct/wrong styling (all 5 games)
-- **`AlbumAutocomplete`** — filterable dropdown (GuessGame, CoverChallenge, HeardleGame; ScrambleGame has its own markup over the same search)
+- **`AlbumAutocomplete`** — filterable dropdown (the four games that ask for an album; LyricGame has a plain box)
 
 ## What a guess costs
 
