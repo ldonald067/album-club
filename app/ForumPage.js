@@ -67,7 +67,15 @@ import { readFullPlays, recordFullPlay } from "@/lib/needle";
 import { recordArt, SPIRAL_PATH, ZOETROPE_FRAMES } from "@/lib/record-art";
 import { readStoredVote } from "@/lib/stored-vote";
 import { getRoomCue } from "@/lib/tallies";
+import {
+  openScenes,
+  placementOn,
+  readProjects,
+  scenesByDate,
+} from "@/lib/scoring";
 import AlbumPlayback from "./AlbumPlayback";
+import AlbumSleeve from "./AlbumSleeve";
+import { fireConfetti } from "./confetti";
 
 /* The day's picks — every game's album and both pairs — decided once on the
    server from the recorded schedule (lib/daily-picks.js) and provided here.
@@ -106,24 +114,6 @@ const SoundtrackCorner = dynamic(() => import("./SoundtrackCorner"), {
   ),
 });
 
-/* ─── Confetti utility (cached dynamic import, respects reduced motion) ─── */
-let _confetti = null;
-async function fireConfetti(options = {}) {
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return;
-  }
-  if (!_confetti) _confetti = (await import("canvas-confetti")).default;
-  _confetti({
-    particleCount: 80,
-    spread: 70,
-    origin: { y: 0.6 },
-    ...options,
-  });
-}
-
 /* ─── Shared Components ─── */
 
 /** Vote is locked in but community results haven't arrived yet */
@@ -138,7 +128,7 @@ function ResultsPending({ label, onRetry }) {
   );
 }
 
-/** Soundtrack Corner — today's album as game / film / TV cue music */
+/** Soundtrack Corner — soundtrack a film, a game or a show, one album a day */
 function SoundtrackCornerPanel({ album }) {
   const router = useRouter();
 
@@ -149,7 +139,7 @@ function SoundtrackCornerPanel({ album }) {
           <i className="hn hn-headphones" aria-hidden="true" /> SOUNDTRACK
           CORNER
         </h2>
-        <span className="panel-header-note">Game / film / TV</span>
+        <span className="panel-header-note">One album a day</span>
       </div>
       <div className="panel-body">
         <SoundtrackCorner
@@ -164,22 +154,35 @@ function SoundtrackCornerPanel({ album }) {
 }
 
 /** Home-page teaser row for the Soundtrack Corner tab */
-function SoundtrackMini() {
-  const todayKey = getTodayKey();
-  const [myPick, setMyPick] = useState(null);
+function SoundtrackMini({ album }) {
+  const [line, setLine] = useState("Soundtrack your own film, one album a day");
   useEffect(() => {
-    setMyPick(localStorage.getItem(`aotd_soundtrack_${todayKey}`));
-  }, [todayKey]);
+    const state = readProjects(window.localStorage);
+    const today = placementOn(state, album.key || getTodayKey());
+    // A finished poster only holds the page until the next project is picked
+    if (today && !(today.finished && state.current)) {
+      setLine(
+        today.finished
+          ? `${today.project.title} is finished. See the poster`
+          : `Playing under "${today.scene.name}" in ${today.project.title}`,
+      );
+    } else if (state.current) {
+      const open = openScenes(state.current);
+      setLine(
+        open.length === 1
+          ? `${state.current.title} is one album from finished`
+          : `${state.current.title} has ${open.length} scenes to fill`,
+      );
+    } else if (state.shelf.length > 0) {
+      setLine("Your next project is waiting");
+    }
+  }, [album.key]);
 
   return (
     <MiniTeaser
       icon="🎧"
       title="Soundtrack Corner"
-      subtitle={
-        myPick
-          ? `You cast it for ${myPick} — read the club's case`
-          : "Game, film, or TV? Cast today's cue"
-      }
+      subtitle={line}
       href={sectionPath("soundtrack")}
     />
   );
@@ -1080,30 +1083,6 @@ function PlaylistPoll({ albumKey }) {
   );
 }
 
-/** A matchup card's cover. Some mixes and sessions have none on purpose
-    (NO_COVER in scripts/eval-site.mjs), and a link can break: either way the
-    album's emoji stands in, as it does on the main panel. The card names the
-    album in text right below, so the emoji says nothing to a screen reader. */
-function MatchupCover({ album, loading }) {
-  const [failed, setFailed] = useState(false);
-  if (!album.image || failed) {
-    return (
-      <span className="versus-cover versus-cover-emoji" aria-hidden="true">
-        {album.cover}
-      </span>
-    );
-  }
-  return (
-    <img
-      src={album.image}
-      alt={`${album.title} by ${album.artist}`}
-      className="versus-cover"
-      loading={loading}
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
 /* ─── Album vs Album ─── */
 const VersusMatchup = memo(function VersusMatchup() {
   const todayKey = getTodayKey();
@@ -1167,7 +1146,7 @@ const VersusMatchup = memo(function VersusMatchup() {
       {/* Eager, not lazy: Album vs Album sits in the first screenful, and a
           lazy image there does not fetch until something makes the browser
           re-evaluate — so both covers sat as empty white squares on load. */}
-      <MatchupCover album={album} loading="eager" />
+      <AlbumSleeve album={album} className="versus-cover" loading="eager" />
       <div className="versus-info">
         <strong>{album.title}</strong>
         <br />
@@ -1615,7 +1594,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
           <div
             className={`taste-reveal-card${myPick === "A" ? " selected" : ""}`}
           >
-            <MatchupCover album={albumA} loading="lazy" />
+            <AlbumSleeve album={albumA} className="versus-cover" />
             <div className="versus-info">
               <strong>{albumA.title}</strong>
               <br />
@@ -1625,7 +1604,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
           <div
             className={`taste-reveal-card${myPick === "B" ? " selected" : ""}`}
           >
-            <MatchupCover album={albumB} loading="lazy" />
+            <AlbumSleeve album={albumB} className="versus-cover" />
             <div className="versus-info">
               <strong>{albumB.title}</strong>
               <br />
@@ -3585,9 +3564,9 @@ function YesterdayRecap() {
    point of putting it in a table. */
 const CUE_NAMES = { game: "Game", film: "Film", tv: "TV" };
 
-/** One cue cell: a medium, or a mark that nothing is on record. */
-function ArchiveCue({ pick }) {
-  if (!pick) {
+/** One cue cell: what is on record for the day, or a mark that nothing is. */
+function ArchiveCue({ cue }) {
+  if (!cue) {
     return (
       <span className="archive-cue-empty" aria-label="Nothing on record">
         ·
@@ -3595,7 +3574,7 @@ function ArchiveCue({ pick }) {
     );
   }
 
-  return <span className="archive-cue">{CUE_NAMES[pick]}</span>;
+  return <span className="archive-cue">{cue}</span>;
 }
 
 function ArchiveSection() {
@@ -3626,10 +3605,14 @@ function ArchiveSection() {
   }, []);
 
   useEffect(() => {
+    // The scene each day's album went under, or the game / film / TV call that
+    // the corner asked for before it had scenes
+    const scenes = scenesByDate(readProjects(window.localStorage));
     const mine = {};
     for (const row of rows) {
       const pick = localStorage.getItem(`aotd_soundtrack_${row.key}`);
-      if (pick) mine[row.key] = pick;
+      const cue = scenes[row.key] || CUE_NAMES[pick];
+      if (cue) mine[row.key] = cue;
     }
     setMyCues(mine);
   }, [rows]);
@@ -3703,12 +3686,12 @@ function ArchiveSection() {
                 <td className="archive-year archive-hide-mobile">{row.year}</td>
                 {showRoom && (
                   <td className="archive-cue-cell">
-                    <ArchiveCue pick={getRoomCue(history[row.key])} />
+                    <ArchiveCue cue={CUE_NAMES[getRoomCue(history[row.key])]} />
                   </td>
                 )}
                 {showMine && (
                   <td className="archive-cue-cell archive-hide-mobile">
-                    <ArchiveCue pick={myCues[row.key]} />
+                    <ArchiveCue cue={myCues[row.key]} />
                   </td>
                 )}
               </tr>
@@ -5664,7 +5647,7 @@ export default function ForumPage({
                 <BlindTasteTest />
 
                 {/* Soundtrack Corner teaser */}
-                <SoundtrackMini />
+                <SoundtrackMini album={album} />
 
                 {/* Cozy Vibes teaser — the game itself lives on its own tab so the
                 home page doesn't carry a game iframe */}

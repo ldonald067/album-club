@@ -2,16 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildShelves,
-  cleanPitch,
-  clubTally,
-  PITCH_MAX,
-  pitchKey,
-  readPitch,
   readStoredCues,
   readStoredPitches,
   resolveCues,
   resolvePitches,
-  savePitch,
 } from "../lib/cue-sheet.js";
 import { FIRST_RECORDED_DAY, getAiredAlbums } from "../lib/daily-picks.js";
 import { getTodayKey } from "../lib/albums.js";
@@ -70,7 +64,7 @@ test("a cue on a day the server did not name is left out, not guessed", () => {
   assert.equal(resolved[0].album, CALLED);
 });
 
-test("the tally counts only days the club made a call", () => {
+test("each cue carries the club's call, or none, and files on its shelf", () => {
   assert.equal(getClubCall(CALLED).pick, "tv");
   assert.equal(getClubCall(UNCALLED), null);
 
@@ -82,8 +76,10 @@ test("the tally counts only days the club made a call", () => {
     ],
     { "2026-10-03": CALLED, "2026-10-02": CALLED, "2026-10-01": UNCALLED },
   );
-  assert.deepEqual(clubTally(resolved), { agree: 1, total: 2 });
-  assert.deepEqual(clubTally([]), { agree: 0, total: 0 });
+  assert.deepEqual(
+    resolved.map((cue) => cue.club),
+    ["tv", "tv", null],
+  );
 
   const shelves = buildShelves(resolved);
   assert.deepEqual(
@@ -112,77 +108,9 @@ test("every hand-written corner makes a call the UI can show", () => {
   }
 });
 
-// A storage that can be written to, for the pitch round trip
-function memoryStorage(entries = {}) {
-  const map = new Map(Object.entries(entries));
-  return {
-    get length() {
-      return map.size;
-    },
-    key: (i) => [...map.keys()][i] ?? null,
-    getItem: (key) => (map.has(key) ? map.get(key) : null),
-    setItem: (key, value) => map.set(key, String(value)),
-    removeItem: (key) => map.delete(key),
-    entries: () => Object.fromEntries(map),
-  };
-}
-
-test("a pitch is one line, trimmed, and capped", () => {
-  assert.equal(
-    cleanPitch("  the  cold open\nof a heist  "),
-    "the cold open of a heist",
-  );
-  assert.equal(cleanPitch("   "), "");
-  assert.equal(cleanPitch(null), "");
-  assert.equal(cleanPitch("x".repeat(PITCH_MAX + 40)).length, PITCH_MAX);
-  // Cut at the cap, then trimmed again so it never ends on a space
-  assert.equal(
-    cleanPitch(`${"a".repeat(PITCH_MAX - 1)} b`),
-    "a".repeat(PITCH_MAX - 1),
-  );
-});
-
-test("a pitch saves under its own key, and saving it empty removes it", () => {
-  const storage = memoryStorage({ "aotd_soundtrack_2026-10-21": "film" });
-  assert.equal(pitchKey("2026-10-21"), "aotd_cue_pitch_2026-10-21");
-
-  assert.equal(
-    savePitch(storage, "2026-10-21", " a  rooftop chase "),
-    "a rooftop chase",
-  );
-  assert.equal(readPitch(storage, "2026-10-21"), "a rooftop chase");
-  // The cue it sits beside is untouched, and the cue reader never sees a pitch
-  assert.deepEqual(readStoredCues(storage), [
-    { date: "2026-10-21", pick: "film" },
-  ]);
-
-  assert.equal(savePitch(storage, "2026-10-21", "   "), "");
-  assert.deepEqual(storage.entries(), { "aotd_soundtrack_2026-10-21": "film" });
-  assert.equal(readPitch(storage, "2026-10-20"), "");
-});
-
-test("a storage that refuses a write throws, so the box can say it was not kept", () => {
-  const full = memoryStorage();
-  full.setItem = () => {
-    throw new Error("QuotaExceededError");
-  };
-  assert.throws(() => savePitch(full, "2026-10-21", "a montage"));
-  assert.equal(
-    readPitch(
-      {
-        getItem: () => {
-          throw new Error("SecurityError");
-        },
-      },
-      "2026-10-21",
-    ),
-    "",
-  );
-});
-
 test("stored pitches are read newest first, and nothing malformed gets in", () => {
   const pitches = readStoredPitches(
-    memoryStorage({
+    fakeStorage({
       "aotd_cue_pitch_2026-10-01": "the opening titles",
       "aotd_cue_pitch_2026-10-03": "a heist going wrong",
       "aotd_cue_pitch_2026-10-02": "   ",

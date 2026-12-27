@@ -30,6 +30,7 @@ const KNOWN = [
   "aotd_milestones_celebrated",
   "aotd_needle",
   "aotd_playlist_",
+  "aotd_projects",
   "aotd_rated_",
   "aotd_runout_seen",
   "aotd_scramble_",

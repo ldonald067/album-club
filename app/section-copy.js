@@ -15,7 +15,7 @@ const COPY = {
   }),
   soundtrack: (album) => ({
     title: `Soundtrack Corner: ${album.title} — Album Of The Day Club`,
-    description: `Where does ${album.title} by ${album.artist} belong tonight — a game, a film, or a TV show? Cast today's cue, then read the club's case.`,
+    description: `Soundtrack your own film, game or TV show, one album a day. Today's is ${album.title} by ${album.artist}: which scene does it go under?`,
   }),
   cozy: () => ({
     title: "Cozy Vibes — Album Of The Day Club",
@@ -30,7 +30,7 @@ const COPY = {
   archive: () => ({
     title: "Archive — Album Of The Day Club",
     description:
-      "The last 30 days of the club: every album that has aired, and the cues cast for them.",
+      "The last 30 days of the club: every album that has aired, and where you put it.",
   }),
   stats: () => ({
     title: "Club Stats — Album Of The Day Club",

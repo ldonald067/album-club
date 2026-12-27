@@ -63,15 +63,15 @@ Aggregate site statistics (total ratings, avg rating, albums rated, top vibes, p
 
 ### POST/GET `/api/soundtrack`
 
-Soundtrack Corner's "where does this cue belong" vote. POST body: `{ pick }` where pick is `"game"`, `"film"`, or `"tv"`. Returns `{ game, film, tv, total }` counts for today's album. GET returns the same distribution (30s in-memory cache, busted on POST). Daily limit per IP as above (`soundtrack` endpoint key). DB table: `soundtrack_votes` keyed by the daily `album_key`.
+**Nothing on the site has called this since 2026-12-27**, when the vote gave way to the scene board (`docs/components.md`), which keeps everything in the browser. The route and its table stay for the votes already cast. POST body: `{ pick }` where pick is `"game"`, `"film"`, or `"tv"`. Returns `{ game, film, tv, total }` counts for today's album. GET returns the same distribution (30s in-memory cache, busted on POST). Daily limit per IP as above (`soundtrack` endpoint key). DB table: `soundtrack_votes` keyed by the daily `album_key`.
 
 ### GET `/api/soundtrack/history`
 
-The Archive's cue log. Returns `{ days: { "YYYY-MM-DD": { game, film, tv, total } } }` for the last 30 days — the same window the Archive table lists. Read-only (the vote itself still goes to `/api/soundtrack`), 60s in-memory cache keyed by the UTC date. The `Room` column derives a winner client-side and shows nothing below two votes or on a tie; the raw counts are returned so that floor stays a UI decision rather than something baked into the payload.
+The Archive's cue log. Returns `{ days: { "YYYY-MM-DD": { game, film, tv, total } } }` for the last 30 days — the same window the Archive table lists. Read-only, and nothing new is cast since the vote was retired. 60s in-memory cache keyed by the UTC date. The `Room` column derives a winner client-side and shows nothing below two votes or on a tie; the raw counts are returned so that floor stays a UI decision rather than something baked into the payload.
 
 ### GET `/api/soundtrack/days`
 
-Which album aired on each day, for Soundtrack Corner's cue sheet: `{ days: [{ date, artist, title, year, image }] }`, oldest first, from `?since=YYYY-MM-DD` (optional, validated by `isValidDateKey`, so a future date is a `400`) through today. Never past today — that would give away what is coming — and never before the schedule's first recorded day, before which a computed album may not be what aired (`getAiredAlbums` in `lib/daily-picks.js`). Read-only, rate-limited, 60s in-memory cache keyed by the UTC date.
+Which album aired on each day, for Soundtrack Corner's old cue sheet: `{ days: [{ date, artist, title, year, image }] }`, oldest first, from `?since=YYYY-MM-DD` (optional, validated by `isValidDateKey`, so a future date is a `400`) through today. Never past today — that would give away what is coming — and never before the schedule's first recorded day, before which a computed album may not be what aired (`getAiredAlbums` in `lib/daily-picks.js`). Read-only, rate-limited, 60s in-memory cache keyed by the UTC date.
 
 ### GET `/api/health`
 

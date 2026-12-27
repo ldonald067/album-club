@@ -1,25 +1,18 @@
 "use client";
 
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { buildSoundtrackCorner } from "@/lib/soundtrack-corner";
 import {
   buildShelves,
-  clubTally,
   CUE_PICKS,
-  PITCH_MAX,
-  readPitch,
   readStoredCues,
   readStoredPitches,
   resolveCues,
   resolvePitches,
-  savePitch,
 } from "@/lib/cue-sheet";
 import { getGameType, getTodayKey, VIBES } from "@/lib/albums";
-import { loadJson, postJson } from "@/lib/safe-fetch";
-import { readStoredVote } from "@/lib/stored-vote";
-import { isTemporary } from "@/lib/storage-fallback";
-import { getRoomCue } from "@/lib/tallies";
-import { useResultFocus } from "./use-result-focus";
+import { loadJson } from "@/lib/safe-fetch";
+import SceneBoard from "./SceneBoard";
 
 const GAME_LABELS = {
   guess: "Guess the Album",
@@ -27,24 +20,6 @@ const GAME_LABELS = {
   lyric: "Lyric Challenge",
   heardle: "Heardle",
   scramble: "Artist Scramble",
-};
-
-const CUE_STREAK_LINES = {
-  game: (n) =>
-    `That's ${n} game cues running — the club suspects you're building a level.`,
-  film: (n) =>
-    `That's ${n} film cues running — the club suspects you're location scouting.`,
-  tv: (n) =>
-    `That's ${n} TV cues running — the club suspects you're pitching a limited series.`,
-};
-
-const CUE_LEAN_LINES = {
-  game: (count, total) =>
-    `${count} of your last ${total} cues went to a game. The club has you filed under level designer.`,
-  film: (count, total) =>
-    `${count} of your last ${total} cues went to film. You are, on the record, a needle-drop person.`,
-  tv: (count, total) =>
-    `${count} of your last ${total} cues went to TV. Somewhere there is a very well-scored pilot with your name on it.`,
 };
 
 const CUE_NAMES = { game: "game", film: "film", tv: "TV" };
@@ -58,452 +33,6 @@ const SHELF_NAMES = {
 // would otherwise be a wall
 const SHELF_PREVIEW = 12;
 const PITCH_PREVIEW = 5;
-
-// An example in the box, matched to the medium you just voted for
-const PITCH_PLACEHOLDERS = {
-  game: "the last level, with the lights off",
-  film: "the long drive out of town in the final reel",
-  tv: "the closing montage of a season finale",
-};
-
-/* Read the picks once and let the streak and the lean both derive from it.
-   The keys are never written here — renaming an aotd_* key silently discards
-   everyone's history and looks identical to working on a fresh profile. */
-function readCuePicks(days = 30) {
-  const today = new Date();
-  const entries = [];
-  try {
-    for (let i = 0; i < days; i++) {
-      const key = new Date(today.getTime() - i * 86400000)
-        .toISOString()
-        .slice(0, 10);
-      entries.push({
-        key,
-        pick: localStorage.getItem(`aotd_soundtrack_${key}`),
-      });
-    }
-  } catch {
-    /* No storage to read: a browser blocking site data, or the server, which
-       renders this component now that /soundtrack is a route. Its only callers
-       are the streak and the lean, and both treat an empty history as "no
-       memory line to show" — which is the right answer when there is no
-       history to read. */
-    return [];
-  }
-  return entries;
-}
-
-/** Consecutive days (ending today) the same medium was picked */
-function getCueStreak() {
-  let streakPick = null;
-  let streak = 0;
-  for (const { pick } of readCuePicks()) {
-    if (!pick || (streakPick && pick !== streakPick)) break;
-    streakPick = pick;
-    streak++;
-  }
-  return { pick: streakPick, streak };
-}
-
-/** Your lean across the last 30 days. Null until there is enough to be a lean
-    rather than a coincidence, and null on a tie — a "lean" that flips daily
-    reads as the site guessing. */
-function getCueLean() {
-  const counts = { game: 0, film: 0, tv: 0 };
-  let total = 0;
-
-  for (const { pick } of readCuePicks()) {
-    if (pick && pick in counts) {
-      counts[pick] += 1;
-      total += 1;
-    }
-  }
-
-  if (total < 5) return null;
-
-  const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
-  if (counts[ranked[0]] === counts[ranked[1]]) return null;
-
-  return { pick: ranked[0], count: counts[ranked[0]], total };
-}
-
-/** Your record against the club, or null before there is one to report */
-function tallyLine(tally) {
-  if (!tally || tally.total === 0) return null;
-  if (tally.total === 1) {
-    return tally.agree
-      ? "First call on the record: you and the club agree."
-      : "First call on the record: you and the club split.";
-  }
-  return `You and the club agree on ${tally.agree} of ${tally.total} calls so far.`;
-}
-
-/* Your turn on a day the club made no call: one line of where you would put
-   it, kept in this browser under its own key (lib/cue-sheet.js) and shown back
-   once saved. Never sent to the server, rendered only as React text, and no
-   copy or share control, ever (CLAUDE.md). */
-function PitchBox({ pitch, myPick, onSave }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [error, setError] = useState(null);
-  const inputRef = useRef(null);
-  const editRef = useRef(null);
-  // Saving and editing swap the control that was pressed for another, so
-  // focus is handed on rather than dropped to the body
-  const focusNext = useRef(null);
-  const noteId = useId();
-  const showForm = editing || !pitch;
-
-  useEffect(() => {
-    const target = { input: inputRef, edit: editRef }[focusNext.current];
-    focusNext.current = null;
-    target?.current?.focus();
-  });
-
-  const save = (event) => {
-    event.preventDefault();
-    const kept = onSave(draft);
-    if (kept === null) {
-      setError(
-        "This browser is not keeping site data, so it could not be saved.",
-      );
-      return;
-    }
-    setError(null);
-    setEditing(false);
-    setDraft("");
-    focusNext.current = kept ? "edit" : "input";
-  };
-
-  if (!showForm) {
-    return (
-      <div className="cue-pitch">
-        So today the call is yours:
-        <div className="cue-pitch-saved">
-          <strong>I&apos;d cue it under {pitch}</strong>{" "}
-          <button
-            ref={editRef}
-            type="button"
-            className="cue-pitch-btn"
-            onClick={() => {
-              setDraft(pitch);
-              setEditing(true);
-              focusNext.current = "input";
-            }}
-          >
-            Edit
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  const empty = !draft.trim();
-  return (
-    <form className="cue-pitch" onSubmit={save}>
-      <label htmlFor={`${noteId}-input`} className="cue-pitch-label">
-        Your turn, then. I&apos;d cue it under…
-      </label>
-      <div className="cue-pitch-row">
-        <input
-          ref={inputRef}
-          id={`${noteId}-input`}
-          type="text"
-          className="form-input cue-pitch-input"
-          maxLength={PITCH_MAX}
-          value={draft}
-          placeholder={PITCH_PLACEHOLDERS[myPick] || PITCH_PLACEHOLDERS.film}
-          autoComplete="off"
-          aria-describedby={noteId}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <button
-          type="submit"
-          className="cue-pitch-btn"
-          disabled={empty && !pitch}
-        >
-          {empty && pitch ? "Remove" : "Save"}
-        </button>
-        {pitch && (
-          <button
-            type="button"
-            className="cue-pitch-btn"
-            onClick={() => {
-              setEditing(false);
-              setError(null);
-              focusNext.current = "edit";
-            }}
-          >
-            Cancel
-          </button>
-        )}
-      </div>
-      {error && (
-        <p className="submit-error" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="cue-pitch-note" id={noteId}>
-        {/* Only ever rendered after a vote, so never on the server */}
-        {isTemporary(window.localStorage)
-          ? "One line. Your browser is blocking site data, so it goes when this page does."
-          : "One line, kept in this browser only."}{" "}
-        {/* Not announced keystroke by keystroke inside the live region */}
-        <span aria-live="off">
-          {draft.length}/{PITCH_MAX}
-        </span>
-      </div>
-    </form>
-  );
-}
-
-/* The club's own call, the opponent a visitor has whether or not anyone else
-   is on the site. Hand-written corners carry one (lib/soundtrack-corner-data.js);
-   a generated corner says it has none rather than inventing an opinion, and
-   hands the call to you instead. The tally waits for the past days to resolve,
-   so it never counts short. */
-function ClubCallLine({ clubCall, myPick, tally, pitch, onPitch }) {
-  const record = tallyLine(tally);
-  return (
-    <div className="soundtrack-club-call">
-      {clubCall ? (
-        <>
-          <strong>
-            {clubCall.pick === myPick
-              ? `The club went ${CUE_NAMES[clubCall.pick]} too.`
-              : `The club went ${CUE_NAMES[clubCall.pick]}. You went ${CUE_NAMES[myPick]}.`}
-          </strong>{" "}
-          {clubCall.why}
-        </>
-      ) : (
-        <>
-          The club hasn&apos;t written this one up, so there is no club call to
-          argue with today.
-          <PitchBox pitch={pitch} myPick={myPick} onSave={onPitch} />
-        </>
-      )}
-      {record && <div className="soundtrack-club-tally">{record}</div>}
-    </div>
-  );
-}
-
-/* What the vote leaves behind: today's disagreements, then one line of memory.
-   Only one memory line ever shows — a streak and a lean are the same fact told
-   twice, and the pair read like the site was padding. */
-function CueAftermath({ myPick, results, clubCall, tally, pitch, onPitch }) {
-  const room = getRoomCue(results);
-  const { pick: streakPick, streak } = getCueStreak();
-  const lean = getCueLean();
-
-  const memory =
-    streak >= 3 && CUE_STREAK_LINES[streakPick]
-      ? CUE_STREAK_LINES[streakPick](streak)
-      : lean && CUE_LEAN_LINES[lean.pick]
-        ? CUE_LEAN_LINES[lean.pick](lean.count, lean.total)
-        : null;
-
-  return (
-    <>
-      {room && (
-        <div className="soundtrack-vote-verdict">
-          {room === myPick
-            ? `The room is with you — ${CUE_NAMES[room]} it is.`
-            : `The room went ${CUE_NAMES[room]}. You went ${CUE_NAMES[myPick]}. Hold your position.`}
-        </div>
-      )}
-      <ClubCallLine
-        clubCall={clubCall}
-        myPick={myPick}
-        tally={tally}
-        pitch={pitch}
-        onPitch={onPitch}
-      />
-      {memory && <div className="soundtrack-vote-streak">{memory}</div>}
-    </>
-  );
-}
-
-/** One-tap "where does this cue belong" vote with a community reveal */
-function CueVote({
-  cards,
-  onPick,
-  onSkip,
-  skipped,
-  clubCall,
-  tally,
-  pitch,
-  onPitch,
-}) {
-  // Keyed by the live UTC date (not the render-frozen album prop) so the
-  // storage key, SoundtrackMini, and the API's album_key always agree —
-  // including in the window right after UTC midnight before a reload.
-  const storageKey = `aotd_soundtrack_${getTodayKey()}`;
-  const [myPick, setMyPick] = useState(null);
-  const [results, setResults] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [justRevealed, setJustRevealed] = useState(false);
-  const [error, setError] = useState(null);
-  const submittingRef = useRef(false);
-  const [resultRef, focusResult] = useResultFocus();
-
-  const loadResults = () => {
-    loadJson("/api/soundtrack")
-      .then(setResults)
-      .catch(() => setResults(null));
-  };
-
-  useEffect(() => {
-    const saved = localStorage.getItem(storageKey);
-    if (saved) {
-      setMyPick(saved);
-      onPick(saved);
-      loadResults();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storageKey]);
-
-  const submit = async (pick) => {
-    if (submittingRef.current) return;
-    // Voted in another tab since this one loaded? Show that vote instead of
-    // casting a second one (lib/stored-vote.js).
-    const alreadyPicked = readStoredVote(storageKey);
-    if (alreadyPicked) {
-      setMyPick(alreadyPicked);
-      onPick(alreadyPicked);
-      focusResult();
-      loadResults();
-      return;
-    }
-    submittingRef.current = true;
-    setSubmitting(true);
-    setError(null);
-    try {
-      const data = await postJson("/api/soundtrack", { pick });
-      localStorage.setItem(storageKey, pick);
-      window.dispatchEvent(new Event("aotd-activity"));
-      setMyPick(pick);
-      onPick(pick);
-      setResults(data);
-      setJustRevealed(true);
-      focusResult();
-    } catch (err) {
-      setError(err.message || "Something went wrong.");
-      submittingRef.current = false;
-      setSubmitting(false);
-    }
-  };
-
-  if (myPick && !results) {
-    return (
-      <div className="soundtrack-vote" role="status">
-        Vote&apos;s in — fetching the room...{" "}
-        <button
-          type="button"
-          className="results-pending-retry"
-          onClick={loadResults}
-        >
-          Try again
-        </button>
-      </div>
-    );
-  }
-
-  if (myPick && results) {
-    const pickedCard = cards.find((card) => card.key === myPick);
-    return (
-      <div
-        className={`soundtrack-vote${justRevealed ? " animate-reveal" : ""}`}
-        role="status"
-        aria-live="polite"
-      >
-        <div className="soundtrack-vote-prompt" ref={resultRef} tabIndex={-1}>
-          You&apos;d cue it in a{" "}
-          <strong>
-            {pickedCard ? pickedCard.label.toLowerCase() : myPick}
-          </strong>{" "}
-          scene.{results.total > 1 && " The room so far:"}
-        </div>
-        {/* One vote is your own: no split to draw until there is a second */}
-        {results.total > 1 && (
-          <div className="soundtrack-vote-results">
-            {cards.map((card) => {
-              const count = results[card.key] || 0;
-              const pct =
-                results.total > 0
-                  ? Math.round((count / results.total) * 100)
-                  : 0;
-              return (
-                <div
-                  key={card.key}
-                  className={`soundtrack-vote-row${card.key === myPick ? " mine" : ""}`}
-                >
-                  <span className="soundtrack-vote-label">
-                    <span aria-hidden="true">{card.icon}</span> {card.label}
-                  </span>
-                  <span className="soundtrack-vote-bar-wrap">
-                    <span
-                      className={`soundtrack-vote-bar${justRevealed ? " animate-bar" : ""}`}
-                      style={{ width: `${Math.max(pct, 2)}%` }}
-                    />
-                  </span>
-                  <span className="soundtrack-vote-count">
-                    {pct}% ({count})
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        )}
-        <CueAftermath
-          myPick={myPick}
-          results={results}
-          clubCall={clubCall}
-          tally={tally}
-          pitch={pitch}
-          onPitch={onPitch}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="soundtrack-vote">
-      <div className="soundtrack-vote-prompt">
-        {skipped ? (
-          <>Pitches are open, but it&apos;s still worth calling it.</>
-        ) : (
-          <>
-            Where does this one belong tonight? Call it first, then read the
-            club&apos;s case.
-          </>
-        )}
-      </div>
-      {error && (
-        <p className="submit-error" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="soundtrack-vote-buttons">
-        {cards.map((card) => (
-          <button
-            key={card.key}
-            type="button"
-            className="playlist-btn soundtrack-vote-btn"
-            disabled={submitting}
-            onClick={() => submit(card.key)}
-          >
-            <span aria-hidden="true">{card.icon}</span> {card.label}
-          </button>
-        ))}
-      </div>
-      {!skipped && (
-        <button type="button" className="soundtrack-vote-skip" onClick={onSkip}>
-          Or just read the pitches
-        </button>
-      )}
-    </div>
-  );
-}
 
 /* The corner spent its whole life ignoring what the same page collected hours
    earlier. Ratings and vibe words are the one kind of album-specific knowledge
@@ -604,12 +133,11 @@ function ClubRead() {
    club's call on it, and every pitch with the album it was written for
    (lib/cue-sheet.js). Today's album is known here; past days come from the
    server, fetched only when there are past cues or pitches to name. Null until
-   they have, so the tally and the shelves never show a partial count. */
-function useResolvedCues(album, myPick, pitch) {
+   they have, so the shelves never show a partial count. */
+function useResolvedCues(album) {
   const [stored, setStored] = useState({ cues: [], pitches: [] });
   const [pastAlbums, setPastAlbums] = useState(null);
 
-  // Re-read after a vote or a pitch, so today's files itself at once
   useEffect(() => {
     try {
       setStored({
@@ -619,7 +147,7 @@ function useResolvedCues(album, myPick, pitch) {
     } catch {
       setStored({ cues: [], pitches: [] });
     }
-  }, [myPick, pitch]);
+  }, []);
 
   const todayKey = album.key || getTodayKey();
   const oldestPast = [...stored.cues, ...stored.pitches]
@@ -648,8 +176,10 @@ function useResolvedCues(album, myPick, pitch) {
   }, [stored, pastAlbums, oldestPast, todayKey, album]);
 }
 
-/* The cue sheet: every album you have called, filed on the shelf you put it on.
-   It lives in this browser only. No copy, export or share control, ever — the
+/* The old cue sheet. Until 2026-12-27 the corner asked where each album
+   belonged, a game, a film or TV; the scene board asks something better, but
+   whatever a visitor called back then is still theirs to look through. Nothing
+   adds to it now. It lives in this browser only. No copy, export or share control, ever — the
    club is somewhere to have an opinion, not to perform one (CLAUDE.md). */
 function CueSheet({ resolved, cards }) {
   const [open, setOpen] = useState({});
@@ -662,13 +192,11 @@ function CueSheet({ resolved, cards }) {
   const shownPitches = open.pitches ? pitches : pitches.slice(0, PITCH_PREVIEW);
 
   return (
-    <div className="soundtrack-corner-section soundtrack-cue-sheet">
-      <div className="soundtrack-section-title">Your cue sheet</div>
+    <details className="corner-fold">
+      <summary>Your old cue sheet</summary>
       <p className="soundtrack-cue-sheet-intro">
-        Every album you have called, filed where you put it.{" "}
-        {isTemporary(window.localStorage)
-          ? "Your browser is blocking site data, so it goes when this page does."
-          : "It lives in this browser and nowhere else."}
+        From when the corner asked game, film or TV: every album you called,
+        filed where you put it.
         {anyMatched && " A gold edge means the club made the same call."}
       </p>
       {CUE_PICKS.map((pick) => {
@@ -682,7 +210,7 @@ function CueSheet({ resolved, cards }) {
               <span className="cue-shelf-count">{shelf.length}</span>
             </div>
             {shelf.length === 0 ? (
-              <p className="cue-shelf-empty">Nothing filed here yet.</p>
+              <p className="cue-shelf-empty">Nothing filed here.</p>
             ) : (
               <ul className="cue-shelf-covers">
                 {shown.map(({ date, album, club }) => {
@@ -776,147 +304,64 @@ function CueSheet({ resolved, cards }) {
           )}
         </div>
       )}
-    </div>
+    </details>
   );
 }
 
-export default function SoundtrackCorner({ album, onPlayToday }) {
-  const corner = useMemo(() => buildSoundtrackCorner(album), [album]);
-  const gameLabel = GAME_LABELS[getGameType()] || "today's game";
-  /* The question comes before the club's answer to it. Read three pitches
-     first and the vote turns into a review of the pitches; asked cold it is
-     an instinct, which is the thing worth arguing with. Rate & Reveal on the
-     home page already works this way round.
-
-     Only the three pitch cards wait — everything else stays visible, and the
-     skip link opens them without voting. The room's split is a reward for
-     committing; the club's own writing is not something to hold hostage. */
-  const [myPick, setMyPick] = useState(null);
-  const [skipped, setSkipped] = useState(false);
-  const revealedCase = Boolean(myPick) || skipped;
-  const leadRef = useRef(null);
-  // Today's pitch, for a day the club made no call. Keyed by the live date,
-  // like the vote it sits under.
-  const [pitch, setPitch] = useState("");
-  const resolvedCues = useResolvedCues(album, myPick, pitch);
-  const tally = useMemo(
-    () => (resolvedCues ? clubTally(resolvedCues.cues) : null),
-    [resolvedCues],
-  );
-
-  useEffect(() => {
-    try {
-      setPitch(readPitch(window.localStorage, getTodayKey()));
-    } catch {
-      setPitch("");
-    }
-  }, []);
-
-  // What was kept, or null when this browser would not store it
-  const onPitch = (text) => {
-    try {
-      const kept = savePitch(window.localStorage, getTodayKey(), text);
-      setPitch(kept);
-      return kept;
-    } catch {
-      return null;
-    }
-  };
-
-  /* Skipping unmounts the button that was just pressed, which drops keyboard
-     focus to the body — the same fault the Cozy fullscreen button was fixed
-     for. Send focus to what the press revealed instead. Voting does the
-     same for itself, in CueVote. */
-  useEffect(() => {
-    if (skipped && leadRef.current) {
-      leadRef.current.focus();
-    }
-  }, [skipped]);
-
+/* The club's writing on today's album: three pitches, two more angles, what to
+   listen for and where to go next. It used to be the page, and for one person
+   that was a lot of reading with nothing to do. Now it folds away under the
+   scene board. A <details>, so it is in the HTML for a crawler and for find in
+   page, and opens without JavaScript. */
+function ClubNotes({ album, corner }) {
+  const { clubCall } = corner;
   return (
-    <div className="soundtrack-corner">
-      {/* Was a 58-word table of contents, written when the vote sat below three
-          pitch cards and needed announcing. The vote is the first thing on the
-          page now and asks the question itself, so this had the page stating
-          its premise four times — explainer, intro, kicker, prompt — across 123
-          words before anyone could answer. */}
-      <div className="soundtrack-corner-explainer">
-        <strong>How this works: </strong>every day the club treats today&apos;s
-        album as cue music. You call it first, we make our case after, and you
-        argue with all of it.
-      </div>
+    <details className="corner-fold">
+      <summary>Read the club&apos;s notes on {album.title}</summary>
       <p className="soundtrack-intro">{corner.intro}</p>
-      <div className="soundtrack-corner-actions">
-        <a
-          href={corner.listenNow.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="listen-btn guess-listen-btn soundtrack-listen-btn"
-        >
-          {corner.listenNow.label}
-        </a>
+      {clubCall && (
+        <p className="soundtrack-club-call">
+          <strong>
+            The club hears a{" "}
+            {clubCall.pick === "tv" ? "TV show" : clubCall.pick}.
+          </strong>{" "}
+          {clubCall.why}
+        </p>
+      )}
+      <div className="soundtrack-corner-grid">
+        {corner.cards.map((card) => (
+          <div key={card.key} className="soundtrack-card">
+            <div className="soundtrack-card-meta">
+              <span className="soundtrack-card-icon" aria-hidden="true">
+                {card.icon}
+              </span>
+              <span className="soundtrack-card-label">{card.label}</span>
+              {clubCall?.pick === card.key && (
+                <span className="soundtrack-card-club">
+                  The club&apos;s call
+                </span>
+              )}
+            </div>
+            <div className="soundtrack-card-title">{card.title}</div>
+            <p className="soundtrack-card-copy">{card.body}</p>
+          </div>
+        ))}
       </div>
-      <div className="soundtrack-corner-kicker">{corner.kicker}</div>
-      <CueVote
-        cards={corner.cards}
-        onPick={setMyPick}
-        onSkip={() => setSkipped(true)}
-        skipped={skipped}
-        clubCall={corner.clubCall}
-        tally={tally}
-        pitch={pitch}
-        onPitch={onPitch}
-      />
-      {revealedCase && (
-        <>
-          <div className="soundtrack-cards-lead" ref={leadRef} tabIndex={-1}>
-            {myPick
-              ? "Now the club's case for all three."
-              : "The club's case for all three."}
-          </div>
-          <div className="soundtrack-corner-grid">
-            {corner.cards.map((card) => (
-              <div key={card.key} className="soundtrack-card">
-                <div className="soundtrack-card-meta">
-                  <span className="soundtrack-card-icon" aria-hidden="true">
-                    {card.icon}
-                  </span>
-                  <span className="soundtrack-card-label">{card.label}</span>
-                  {/* Only once you have voted: before that it would answer
-                      the question for you */}
-                  {myPick && corner.clubCall?.pick === card.key && (
-                    <span className="soundtrack-card-club">
-                      The club&apos;s call
-                    </span>
-                  )}
-                </div>
-                <div className="soundtrack-card-title">{card.title}</div>
-                <p className="soundtrack-card-copy">{card.body}</p>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
       <div className="soundtrack-corner-note">{corner.bridgeNote}</div>
-      {/* Waits with the pitch cards: "Two more angles" is two more of the same
-          argument, and offering the sequel while the first three are still
-          behind the question read like a mistake. */}
-      {revealedCase && (
-        <div className="soundtrack-corner-section">
-          <div className="soundtrack-section-title">
-            {corner.extraAnglesHeading}
-          </div>
-          <div className="soundtrack-angle-grid">
-            {corner.extraAngles.map((angle) => (
-              <div key={angle.key} className="soundtrack-angle-card">
-                <div className="soundtrack-angle-label">{angle.label}</div>
-                <div className="soundtrack-angle-title">{angle.title}</div>
-                <p className="soundtrack-angle-copy">{angle.body}</p>
-              </div>
-            ))}
-          </div>
+      <div className="soundtrack-corner-section">
+        <div className="soundtrack-section-title">
+          {corner.extraAnglesHeading}
         </div>
-      )}
+        <div className="soundtrack-angle-grid">
+          {corner.extraAngles.map((angle) => (
+            <div key={angle.key} className="soundtrack-angle-card">
+              <div className="soundtrack-angle-label">{angle.label}</div>
+              <div className="soundtrack-angle-title">{angle.title}</div>
+              <p className="soundtrack-angle-copy">{angle.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
       <ClubRead />
       <div className="soundtrack-corner-section">
         <div className="soundtrack-section-title">
@@ -970,6 +415,19 @@ export default function SoundtrackCorner({ album, onPlayToday }) {
           ))}
         </div>
       </div>
+    </details>
+  );
+}
+
+export default function SoundtrackCorner({ album, onPlayToday }) {
+  const corner = useMemo(() => buildSoundtrackCorner(album), [album]);
+  const gameLabel = GAME_LABELS[getGameType()] || "today's game";
+  const resolvedCues = useResolvedCues(album);
+
+  return (
+    <div className="soundtrack-corner">
+      <SceneBoard album={album} listenNow={corner.listenNow} />
+      <ClubNotes album={album} corner={corner} />
       <CueSheet resolved={resolvedCues} cards={corner.cards} />
       {onPlayToday && (
         <div className="soundtrack-play-cta">

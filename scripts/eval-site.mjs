@@ -24,6 +24,7 @@ const forumPagePath = path.join(rootDir, "app", "ForumPage.js");
 const homePagePath = path.join(rootDir, "app", "page.js");
 const ogImagePath = path.join(rootDir, "app", "opengraph-image.js");
 const soundtrackCornerPath = path.join(rootDir, "app", "SoundtrackCorner.js");
+const sceneBoardPath = path.join(rootDir, "app", "SceneBoard.js");
 const sectionPagePath = path.join(rootDir, "app", "section-page.js");
 
 function readJson(filePath) {
@@ -121,6 +122,7 @@ const soundtrackSource = readText(soundtrackDataPath);
 const forumSource = readText(forumPagePath);
 const homePageSource = readText(homePagePath);
 const soundtrackCornerSource = readText(soundtrackCornerPath);
+const sceneBoardSource = readText(sceneBoardPath);
 const sectionPageSource = readText(sectionPagePath);
 // The tab titles and the per-day props moved out of section-page.js so the
 // static copy can share them (app/section-copy.js, lib/page-props.js)
@@ -511,16 +513,17 @@ failures += printGuardrail(
   "The stats board should sound like the site, not a blank admin page.",
 );
 failures += printGuardrail(
-  soundtrackCornerSource.includes("corner.listenNow.href") &&
+  sceneBoardSource.includes("listenNow.href") &&
     soundtrackCornerSource.includes("recommendation.href"),
   "Soundtrack Corner has clickable exits",
   "The corner should always give people somewhere real to go next.",
 );
 failures += printGuardrail(
-  soundtrackCornerSource.includes("Where does this one belong tonight?") &&
-    soundtrackCornerSource.includes("/api/soundtrack"),
-  "Cue vote is wired into the corner",
-  "The vote-then-see-the-room loop is the corner's daily ritual — keep it.",
+  soundtrackCornerSource.includes("<SceneBoard") &&
+    sceneBoardSource.includes("placeAlbum(") &&
+    forumSource.includes("placementOn("),
+  "The scene board is wired into the corner",
+  "Placing the day's album in a scene is the corner's daily ritual, and the home teaser says where it went. Keep both.",
 );
 /* A daily site whose shared link said the same thing every day. The title, the
    description and the social card all name today's record now, and a link
@@ -534,10 +537,10 @@ failures += printGuardrail(
    finishing touch. Checked as source text because there is no rendered symptom
    to measure: an absent button looks exactly like a button nobody clicked.
 
-   Scoped on purpose to the two client components that hold what a visitor
-   did: ForumPage.js, and SoundtrackCorner.js since its cue sheet and the
-   visitor's own written pitch (2026-10-21) — the most share-shaped thing on
-   the site. The Open Graph card and the twitter: tags in app/layout.js and
+   Scoped on purpose to the client components that hold what a visitor did:
+   ForumPage.js, SoundtrackCorner.js since its cue sheet (2026-10-21), and
+   SceneBoard.js, whose finished poster (2026-12-27) is the most share-shaped
+   thing on the site. The Open Graph card and the twitter: tags in app/layout.js and
    app/page.js are not sharing under this rule — they carry today's album and
    nothing about any visitor — so they are deliberately outside what this
    checks. */
@@ -545,6 +548,7 @@ failures += printGuardrail(
   const activitySources = [
     ["ForumPage.js", forumSource],
     ["SoundtrackCorner.js", soundtrackCornerSource],
+    ["SceneBoard.js", sceneBoardSource],
   ];
   const sharingSignals = [
     ["ShareResultButton", "the removed share-result component is back"],
@@ -639,10 +643,13 @@ failures += printGuardrail(
   "What the club is hearing must subtract the visitor's own rows before calling it a room — the vibes table stores one row per mood, not one per person.",
 );
 failures += printGuardrail(
-  soundtrackCornerSource.indexOf("<CueVote") <
-    soundtrackCornerSource.indexOf("soundtrack-corner-grid"),
-  "The corner asks before it argues",
-  "The cue vote must render above the three pitch cards. Read the pitches first and the vote becomes a review of them instead of an instinct.",
+  soundtrackCornerSource.indexOf("<SceneBoard") <
+    soundtrackCornerSource.lastIndexOf("<ClubNotes") &&
+    /<details className="corner-fold">\s*<summary>Read the club/.test(
+      soundtrackCornerSource,
+    ),
+  "The corner is something to do before it is something to read",
+  "The scene board comes first and the club's notes stay folded under it. Unfolded, they were three phone screens of reading around one tap.",
 );
 failures += printGuardrail(
   forumSource.includes("SoundtrackMini") &&
@@ -667,8 +674,7 @@ failures += printGuardrail(
 }
 failures += printGuardrail(
   !/totalPlayers > 0/.test(forumSource) &&
-    (forumSource.match(/results\.total > 1 \?/g)?.length ?? 0) >= 3 &&
-    soundtrackCornerSource.includes("results.total > 1 &&"),
+    (forumSource.match(/results\.total > 1 \?/g)?.length ?? 0) >= 3,
   "No activity reports a room of one",
   "A single vote is the visitor's own. The split bars and the solve rate wait for a second one.",
 );

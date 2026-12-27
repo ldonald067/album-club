@@ -18,7 +18,7 @@ It runs at **https://ldonald067.github.io/album-club/**, a static copy on GitHub
 - **Playlist Poll** — add today's album to the playlist, or skip it
 - **Album vs Album** — a daily head-to-head from the back catalogue
 - **Blind Taste Test** — two mystery clips, no labels, pick one
-- **Soundtrack Corner** — today's album reimagined as game / film / TV cue music, with scene cards and "listen next" picks
+- **Soundtrack Corner** — soundtrack a made-up film, game or TV show, one album a day, seven scenes to a project
 - **Cozy Vibes** — a self-hosted pixel sandbox and a small shelf of cozy games
 - **Skins** — switch the 2004 forum for a Vintage 1990s desktop
 - **Streak Tracking** — tracks your daily participation streak

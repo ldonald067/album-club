@@ -23,9 +23,22 @@ fixed: the eight bugs, the copy that promised a crowd, five bugs a review
 found in those fixes, the smaller polish (2026-12-26, with Next.js 16.5.3),
 Artist Scramble's bare answer box, and two bugs found while testing that: the
 Vintage skin dropping off the home page before the daily rebuild, and broken
-pictures for albums with no cover (all 2026-12-27). A code audit came just
+pictures for albums with no cover (2026-12-27). A code audit came just
 before (2026-12-19/20, `57e66c2..756e8d9`); what that left alone is open
 item 8.
+
+**The newest work is Soundtrack Corner (2026-12-27).** The daily game, film or
+TV vote is gone. A visitor now soundtracks a made-up project, one album a day
+into seven scenes, and the club's writing is folded underneath. How it works
+is in `docs/components.md`. Two things it left:
+
+- **The vote's server half has no caller**: `/api/soundtrack`,
+  `soundtrack_votes`, and their part of `lib/local-api.js`. Left alone because
+  the Archive's `Room` column still reads the old votes. Clear it out when the
+  server comes back, if it does.
+- **An idea the owner has seen and not asked for:** a scene that moves, pixel
+  art with the album playing under it. Only 67 of the 120 days from 2026-12-27
+  had a video that plays, so it can only ever be an extra.
 
 **If the owner has no task in mind,** the open pieces that need no server are
 item 8 (code), item 1 (needs their ruling; the first deadline is 2027-05-12)
@@ -403,8 +416,11 @@ add new ones at the end.
   its height was scenery, and it replaced real cover art with an emoji.
   Playback lives in the hero (`app/AlbumPlayback.js`); Webamp is the retro
   view. Reasoning in `docs/components.md`.
-- **Soundtrack Corner's cue vote sits above the pitch cards**, with a "just
-  read the pitches" skip link. `eval-site` fails if the order is reversed.
+- **Soundtrack Corner is something to make, not something to read
+  (2026-12-27).** The scene board comes first and the club's notes stay folded
+  under it; `eval-site` fails otherwise. An album cannot be moved once it is
+  placed, and a missed day costs nothing. Both are the owner's yes, not
+  oversights.
 - **Soundtrack Corner's curated pass over the recognizable pool is complete
   (checked 2026-10-20)** — but `recognizable` is a games flag and every
   album airs, so most days still show a generated corner (the report's

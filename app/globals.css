@@ -162,6 +162,13 @@
   --rail-warn-bar-ink: #fff;
   --rail-warn-bg: #ffee00;
   --rail-warn-ink: #000;
+  /* The scene board's frames (app/SceneBoard.js): a strip of film, a dark
+     screen. A picture of a thing, so the same in every skin. */
+  --reel: #17130f;
+  --reel-glow: #75684f; /* the lamp behind it, so a dark picture still shows */
+  --reel-hole: #cfc6b2;
+  --reel-ink: #f1e9d8;
+  --reel-dim: #b8ad98;
   --bg-page: #e8e0d0;
   --bg-main: #fff;
   --bg-dark: #1a1a2e;
@@ -222,6 +229,7 @@
   --surface-row-hover: #f0ebd5; /* table row hover */
   --surface-progress-track: #e0d8c4; /* rank progress track */
   --surface-sleeve: #e3dccc; /* empty cover sleeve */
+  --surface-picked: #fff4cf; /* the scene picked for today's album */
 
   /* ── Text palette ──
      Companion to the surface palette. Every text colour resolves here so a
@@ -1396,37 +1404,6 @@ body {
   margin-bottom: 12px;
 }
 
-.soundtrack-corner-actions {
-  margin-bottom: 10px;
-}
-
-.soundtrack-listen-btn {
-  margin-top: 0;
-}
-
-.soundtrack-corner-explainer {
-  background: var(--bg-main);
-  border: 1px dashed var(--border-panel);
-  border-radius: 6px;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1.6;
-  margin-bottom: 12px;
-  padding: 10px 12px;
-}
-
-.soundtrack-corner-explainer strong {
-  color: var(--text-primary);
-}
-
-.soundtrack-corner-kicker {
-  color: var(--text-kicker);
-  font-size: 11px;
-  font-weight: bold;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
 .soundtrack-corner-grid {
   display: grid;
   gap: 8px;
@@ -1434,80 +1411,675 @@ body {
   margin-bottom: 10px;
 }
 
-.soundtrack-vote {
-  background: var(--surface-card);
-  border: 1px solid var(--border-light);
-  border-radius: 6px;
-  margin-bottom: 10px;
-  padding: 10px 12px;
+/* ─── The scene board (app/SceneBoard.js) ─── */
+/* An album with no cover shows its emoji at whatever size the cover would be */
+.sleeve-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 48px;
+  line-height: 1;
 }
 
-.soundtrack-vote-prompt {
+.score {
+  margin-bottom: 14px;
+}
+
+.score-loading {
+  min-height: 420px;
+  color: var(--text-prompt);
+  font-style: italic;
+}
+
+.score-kind {
+  color: var(--text-kicker);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.score-title,
+.score-ask {
+  margin: 2px 0 4px;
+  color: var(--text-display);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* Focused by the page, not by the visitor, so there is nothing to outline */
+.score-title:focus,
+.score-ask:focus,
+.score-poster-title:focus,
+.score-locked-line:focus {
+  outline: none;
+}
+
+.score-plot,
+.score-how {
+  max-width: 62ch;
+  margin: 0 0 12px;
+  color: var(--text-card-copy);
+  line-height: 1.55;
+}
+
+.score-today {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--surface-card);
+}
+
+.score-today-cover {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 2px;
+  background: var(--surface-sleeve);
+  object-fit: cover;
+}
+
+.score-today-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.score-today-label {
+  color: var(--text-card-meta);
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.score-today-name {
+  margin: 2px 0 6px;
+  color: var(--text-card-title);
+  font-size: 14px;
+}
+
+.score-today-ask,
+.score-locked-line,
+.score-locked-more {
+  margin: 0 0 6px;
+  color: var(--text-card-copy);
+  line-height: 1.5;
+}
+
+.score-locked-line {
+  color: var(--text-success);
+  font-size: 13px;
+}
+
+.score-listen {
+  margin-top: 2px;
+}
+
+.score-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--text-link);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.score-small-btn {
+  flex: none;
+  padding: 4px 10px;
+  border: 1px solid var(--border-panel);
+  border-radius: 4px;
+  background: none;
   color: var(--text-primary);
+  cursor: pointer;
+  font-family: inherit;
   font-size: 11px;
   font-weight: bold;
+}
+
+.score-small-btn:hover {
+  opacity: 0.8;
+}
+
+/* Inside the edge: the card clips anything drawn outside it */
+.score-scene-body:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.score-link:focus-visible,
+.score-small-btn:focus-visible,
+.corner-fold > summary:focus-visible,
+.score-shelf-item > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.score-note {
+  margin: 0 0 6px;
+  color: var(--text-card-copy);
+  overflow-wrap: anywhere;
+}
+
+.score-note-text {
+  font-style: italic;
+}
+
+.score-note-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-card-title);
+  font-weight: bold;
+}
+
+.score-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.score-note-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+/* Four across and three below, the last of them wide: every project ends on
+   its credits, and seven does not divide any other way. */
+.score-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.score-scene:last-child {
+  grid-column: span 2;
+}
+
+.score-scene {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--border-inner);
+  border-radius: 6px;
+  background: var(--surface-card);
+}
+
+.score-scene.scored {
+  border-color: var(--border-panel);
+}
+
+.score-scene.picked {
+  border-color: var(--gold);
+  background: var(--surface-picked);
+}
+
+.score-scene-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.score-scene-body {
+  cursor: pointer;
+}
+
+.score-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 134px;
+  background: radial-gradient(
+    circle at center,
+    var(--reel-glow),
+    var(--reel) 72%
+  );
+}
+
+/* A strip of film for a film, scan lines for a show, a bezel for a game */
+.score-board.film .score-frame {
+  padding: 13px 0;
+}
+
+.score-board.film .score-frame::before,
+.score-board.film .score-frame::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 5px,
+    var(--reel-hole) 5px 12px,
+    transparent 12px 16px
+  );
+  content: "";
+}
+
+.score-board.film .score-frame::before {
+  top: 4px;
+}
+
+.score-board.film .score-frame::after {
+  bottom: 4px;
+}
+
+.score-board.game .score-frame {
+  border: 8px solid var(--reel);
+  outline: 2px solid var(--reel-dim);
+  outline-offset: -8px;
+}
+
+.score-board.tv .score-frame::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgba(0, 0, 0, 0.22) 2px 3px
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.score-frame-cover {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.score-frame-cover.sleeve-emoji {
+  background: var(--surface-sleeve);
+}
+
+.score-frame-icon {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.score-frame-number {
+  position: absolute;
+  right: 6px;
+  bottom: 14px;
+  color: var(--reel-dim);
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+button.score-scene-body:hover .score-frame-icon {
+  transform: scale(1.12);
+}
+
+.score-frame-icon {
+  transition: transform 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .score-frame-icon {
+    transition: none;
+  }
+
+  button.score-scene-body:hover .score-frame-icon {
+    transform: none;
+  }
+}
+
+.score-scene-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 9px 9px;
+}
+
+.score-scene-name {
+  color: var(--text-card-title);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.score-scene-brief,
+.score-scene-album {
+  color: var(--text-card-copy);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.score-lock {
+  margin: 2px 8px 8px;
+  padding: 7px 10px;
+}
+
+.score-scrap {
+  margin: 0 0 8px;
+  color: var(--text-card-copy);
+}
+
+.score-scrap-ask {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.score-temporary {
+  margin: 0 0 8px;
+  color: var(--text-card-copy);
+  font-style: italic;
+}
+
+/* Three to choose from */
+.score-offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.score-offer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--surface-card);
+}
+
+.score-offer-title {
+  margin: 4px 0;
+  color: var(--text-display);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.score-offer-plot {
+  margin: 0 0 10px;
+  color: var(--text-card-copy);
+  line-height: 1.5;
+}
+
+/* Its seven scenes in pictures, on one strip of film */
+.score-offer-scenes {
+  margin-top: auto;
+  margin-bottom: 10px;
+  padding: 7px 4px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    var(--reel-glow),
+    var(--reel) 72%
+  );
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.score .score-link {
   margin-bottom: 8px;
 }
 
-.soundtrack-vote-buttons {
-  display: flex;
-  gap: 8px;
+/* The poster: every cover it used, then the title */
+.score-poster {
+  margin-bottom: 20px;
+  padding: 0 0 12px;
+  border: 2px solid var(--border-panel);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-card);
 }
 
-.soundtrack-vote-btn {
-  max-width: none;
-}
-
-.soundtrack-vote-results {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.soundtrack-vote-row {
-  align-items: center;
+.score-poster-art {
   display: grid;
-  font-size: 11px;
-  gap: 8px;
-  grid-template-columns: 72px 1fr 64px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--reel);
 }
 
-.soundtrack-vote-row.mine .soundtrack-vote-label {
+.score-poster-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.score-poster-cover.sleeve-emoji {
+  display: flex;
+  background: var(--surface-sleeve);
+}
+
+.score-poster-cover:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.score-poster-bill {
+  padding: 18px 14px;
+  background: var(--reel);
+  color: var(--reel-ink);
+  text-align: center;
+}
+
+.score-poster-kind {
+  color: var(--reel-dim);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.score-poster-title {
+  margin: 6px 0;
+  color: var(--reel-ink);
+  font-family: var(--font-banner, Georgia), "Times New Roman", serif;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.score-poster-plot {
+  max-width: 52ch;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.score-poster .score-locked,
+.score-poster .score-tracks,
+.score-poster .score-span {
+  margin-right: 14px;
+  margin-left: 14px;
+}
+
+.score-tracks {
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score-tracks li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 170px) minmax(0, 1fr);
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-inner);
+  color: var(--text-card-copy);
+  line-height: 1.4;
+}
+
+.score-tracks li:first-child {
+  border-top: 0;
+}
+
+.score-track-icon {
+  text-align: center;
+}
+
+.score-track-scene {
+  color: var(--text-card-title);
+}
+
+.score-track-album {
+  overflow-wrap: anywhere;
+}
+
+.score-track-note {
+  display: block;
+  font-style: italic;
+}
+
+.score-span {
+  margin: 0 0 10px;
+  color: var(--text-card-meta);
+  font-size: 11px;
+}
+
+/* Finished ones, and everything the corner folds away */
+.score-shelf {
+  margin-top: 14px;
+}
+
+.score-shelf-item {
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--surface-card);
+}
+
+.score-shelf-item > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.score-shelf-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.score-shelf-item > summary::after {
+  margin-left: auto;
+  color: var(--text-card-meta);
+  content: "▸";
+}
+
+.score-shelf-item[open] > summary::after {
+  content: "▾";
+}
+
+.score-shelf-item[open] > summary {
+  margin-bottom: 8px;
+}
+
+.score-shelf-cover {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: var(--surface-sleeve);
+  object-fit: cover;
+}
+
+.score-shelf-cover.sleeve-emoji {
+  font-size: 24px;
+}
+
+.score-shelf-title {
+  display: block;
+  color: var(--text-card-title);
+  font-size: 13px;
   font-weight: bold;
 }
 
-.soundtrack-vote-row.mine .soundtrack-vote-bar {
-  background: #5a7a9a;
+.score-shelf-kind {
+  color: var(--text-card-meta);
+  font-size: 11px;
 }
 
-.soundtrack-vote-bar-wrap {
-  background: var(--bg-main);
+.corner-fold {
+  margin-bottom: 8px;
+  padding: 0 12px;
   border: 1px solid var(--border-light);
-  border-radius: 3px;
-  display: block;
-  height: 14px;
-  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-main);
 }
 
-.soundtrack-vote-bar {
-  background: #9a8a6a;
-  display: block;
-  height: 100%;
+.corner-fold > summary {
+  padding: 11px 0;
+  color: var(--text-link);
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.soundtrack-vote-bar.animate-bar {
-  animation: bar-grow 0.6s ease-out;
+.corner-fold[open] {
+  padding-bottom: 12px;
 }
 
-.soundtrack-vote-count {
-  color: var(--text-muted);
-  text-align: right;
-}
+@media (max-width: 640px) {
+  .score-offers {
+    grid-template-columns: 1fr;
+  }
 
-@media (max-width: 480px) {
-  .soundtrack-vote-buttons {
-    flex-direction: column;
+  /* A list on a phone: the frame beside its words, one scene to a row */
+  .score-board {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .score-scene:last-child {
+    grid-column: auto;
+  }
+
+  .score-scene-body {
+    flex-direction: row;
+  }
+
+  .score-frame {
+    flex: 0 0 112px;
+    height: auto;
+    min-height: 88px;
+  }
+
+  .score-frame-cover {
+    height: 66px;
+  }
+
+  .score-lock {
+    margin-top: 8px;
+  }
+
+  .score-frame-icon {
+    font-size: 34px;
+  }
+
+  .score-poster-title {
+    font-size: 27px;
+  }
+
+  .score-tracks li {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .score-track-album {
+    grid-column: 2;
   }
 }
 
@@ -1556,48 +2128,11 @@ body {
   margin: 4px 0 8px;
 }
 
-/* The pitches wait behind the question now, so the way past the gate has to be
-   visible without competing with the three vote buttons above it. */
-.soundtrack-vote-skip {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 11px;
-  margin-top: 10px;
-  padding: 4px 0;
-  text-decoration: underline;
-}
-
 .soundtrack-club-read {
   color: var(--text-answer);
   font-size: 11px;
   line-height: 1.6;
   margin: 0;
-}
-
-.soundtrack-cards-lead {
-  color: var(--text-prompt);
-  font-size: 11px;
-  font-weight: bold;
-  margin: 14px 0 8px;
-}
-
-/* The room's verdict reads louder than the memory line under it: it is about
-   today, and it is the half of the reveal people came back for. */
-.soundtrack-vote-verdict {
-  color: var(--text-answer);
-  font-size: 11px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-.soundtrack-vote-streak {
-  color: var(--text-muted);
-  font-size: 10px;
-  font-style: italic;
-  margin-top: 8px;
 }
 
 /* The club's own call after a vote, and your record against it
@@ -1611,72 +2146,6 @@ body {
 
 .soundtrack-club-call strong {
   color: var(--text-card-title);
-}
-
-.soundtrack-club-tally {
-  color: var(--text-card-meta);
-  font-size: 10px;
-  font-weight: bold;
-  margin-top: 4px;
-}
-
-/* Your own pitch on a day the club made no call (PitchBox), and the list of
-   them under the cue sheet's shelves. A pitch is one unbroken line at worst,
-   so its text may wrap anywhere rather than push a 375px page sideways. */
-.cue-pitch {
-  margin-top: 6px;
-}
-
-.cue-pitch-label {
-  display: block;
-  color: var(--text-card-title);
-  font-weight: bold;
-  margin-bottom: 4px;
-}
-
-.cue-pitch-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cue-pitch-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  color: var(--text-card-title);
-}
-
-.cue-pitch-btn {
-  flex: none;
-  padding: 4px 10px;
-  border: 1px solid var(--border-panel);
-  border-radius: 4px;
-  background: none;
-  color: var(--text-primary);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.cue-pitch-btn:not(:disabled):hover {
-  opacity: 0.8;
-}
-
-.cue-pitch-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.cue-pitch-saved {
-  margin-top: 4px;
-  overflow-wrap: anywhere;
-}
-
-.cue-pitch-note {
-  color: var(--text-card-meta);
-  font-size: 10px;
-  margin-top: 4px;
 }
 
 .cue-pitch-list {
@@ -5536,15 +6005,6 @@ body {
   background: var(--surface-sleeve);
 }
 
-/* An album with no cover: its emoji, in the same square sleeve */
-.versus-cover-emoji {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 48px;
-  line-height: 1;
-}
-
 /* SHARED: VersusMatchup and BlindTasteTest. */
 .versus-info {
   /* flex:1 absorbs slack so the Pick button pins to the card bottom —
@@ -5732,7 +6192,11 @@ body {
   /* Every puzzle's answer row, whether from AlbumAutocomplete or LyricGame */
   .guess-input-wrap input,
   .guess-input-wrap .btn-submit,
-  .soundtrack-vote-skip {
+  .score-link,
+  .score-note-input,
+  .score-small-btn,
+  .score-lock,
+  .corner-fold > summary {
     min-height: 44px;
   }
 
@@ -5750,12 +6214,6 @@ body {
      zoomed. */
   .form-input {
     font-size: 16px;
-  }
-
-  /* The example is a whole phrase and does not fit at 16px. Only the size of
-     what is typed sets off the zoom. */
-  .cue-pitch-input::placeholder {
-    font-size: 12px;
   }
 }
 
@@ -6070,6 +6528,22 @@ body {
   border-color: #808080 #dfdfdf #dfdfdf #808080;
 }
 
+/* On the scene board the card already has the bevel, so the button filling it
+   goes without. Unclipped, or the focus outline below is cut off. */
+:root[data-theme="vintage"] .score-scene {
+  overflow: visible;
+}
+
+:root[data-theme="vintage"] .score-scene-body {
+  border: 0;
+  background: none;
+}
+
+:root[data-theme="vintage"] .score-link {
+  padding: 4px 8px;
+  text-decoration: none;
+}
+
 /* Focus has to stay obvious on silver — teal is too weak, so use black. */
 :root[data-theme="vintage"] :focus-visible {
   outline: 2px solid #000;
@@ -6175,6 +6649,7 @@ body {
   --surface-row-hover: #a8a8a8;
   --surface-progress-track: #a8a8a8;
   --surface-sleeve: #c0c0c0;
+  --surface-picked: #dfdfdf;
 
   /* Text palette. With these set, the skin no longer needs a universal colour
      rule — every element already resolves its own colour through a token. */
@@ -6232,6 +6707,10 @@ body {
 /* Sunken bevel for the boxes that hold data, raised for the ones that act. */
 :root[data-theme="vintage"] .soundtrack-card,
 :root[data-theme="vintage"] .soundtrack-angle-card,
+:root[data-theme="vintage"] .score-offer,
+:root[data-theme="vintage"] .score-today,
+:root[data-theme="vintage"] .score-scene:not(.picked),
+:root[data-theme="vintage"] .score-small-btn,
 :root[data-theme="vintage"] .stat-card,
 :root[data-theme="vintage"] th {
   border: 2px solid;
