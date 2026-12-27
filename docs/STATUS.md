@@ -1,7 +1,7 @@
 # Project Status & Handoff
 
 Living snapshot of where the site is and what's next. Start here in a new
-session. Last updated: 2026-12-23.
+session. Last updated: 2026-12-27.
 
 This file holds **current state, open items and standing decisions** only.
 How things work lives in the topic docs; what happened and when lives in git
@@ -21,13 +21,15 @@ rebuild passes, and there are no open PRs. The site runs by itself.
 **The last work was a code, visual and UX audit (2026-12-23).** All of it is
 fixed: the eight bugs, the copy that promised a crowd, five bugs a review
 found in those fixes, the smaller polish (2026-12-26, with Next.js 16.5.3),
-and Artist Scramble's bare answer box (2026-12-27). A code audit came just
+Artist Scramble's bare answer box, and two bugs found while testing that: the
+Vintage skin dropping off the home page before the daily rebuild, and broken
+pictures for albums with no cover (all 2026-12-27). A code audit came just
 before (2026-12-19/20, `57e66c2..756e8d9`); what that left alone is open
 item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are
-items 10 and 11 (two small bugs) and 8 (code), item 1 (needs their ruling; the first
-deadline is 2027-05-12) and item 2 (needs their phone).
+item 8 (code), item 1 (needs their ruling; the first deadline is 2027-05-12)
+and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
 
@@ -369,24 +371,6 @@ add new ones at the end.
    `.github/workflows/pages.yml` would close that. The cost is that a daily
    rebuild could then fail on a check, and the site would run on its day files
    until someone looked. Not raised with the owner before 2026-12-22.
-
-10. **The Vintage skin drops off the home page until the daily rebuild.**
-    When the page was built on an earlier day, the hydration mismatch makes
-    React render the whole document again, and `<html>` loses the `data-theme`
-    that `app/layout.js` set. The visitor sees the default skin, and the
-    picker says "Default", while `aotd_theme` still says vintage. That is
-    every day from midnight UTC until the rebuild, which has been landing near
-    05:50 UTC. Reproduced 2026-12-27 on this build and on the one before
-    Next.js 16.5.3; the FAQ tab keeps its skin. Likely fix: `ThemePicker`
-    reads `aotd_theme` when it mounts and puts the attribute back before
-    paint. Not started.
-
-11. **Album vs Album and the Taste Test show a broken picture for an album
-    with no cover.** 23 mixes and sessions have none, on purpose (`NO_COVER`
-    in `scripts/eval-site.mjs`). In the 120 days from 2026-12-27 that is 14
-    Album vs Album days, the first being 12-27, and one Taste Test. The main
-    album panel falls back to the album's emoji (`cover-emoji`); these cards
-    could do the same. Not started.
 
 ## Standing decisions — do not "fix" these
 

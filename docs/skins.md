@@ -12,8 +12,13 @@ Silkscreen on display text). A `<select>` in the info bar switches them.
   script is why `<html>` carries `suppressHydrationWarning`: the server markup
   and the live DOM genuinely differ by that attribute. React still logs a
   hydration diff **in dev only** — a production build's console is clean.
-- `ThemePicker` in `app/ForumPage.js` reads the applied attribute on mount
-  (rather than assuming) and writes both the attribute and the key on change.
+- `ThemePicker` in `app/ForumPage.js` writes both the attribute and the key on
+  change. On mount it reads the key and puts the attribute back if it is
+  missing, in a layout effect so the wrong skin never paints. It goes missing
+  when the static copy was built on an earlier day: the render does not match
+  the HTML, React draws the whole document again, and `<html>` loses what the
+  script set. To test that, load the home page a day ahead of its build
+  (`docs/gotchas.md` → "To see another day in the static copy").
 - All styling lives in one block at the end of `app/globals.css`.
 
 ## The palette is the whole mechanism

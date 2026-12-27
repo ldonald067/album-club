@@ -676,7 +676,8 @@ the skin changes. All styling lives in one block at the end of `globals.css`.
 
 A pre-paint script in `app/layout.js` applies the saved skin before React
 hydrates, so a returning visitor never sees the wrong look flash. That is why
-`<html>` carries `suppressHydrationWarning`.
+`<html>` carries `suppressHydrationWarning`. The picker puts the skin back if
+React has redrawn the document without it (`docs/skins.md`).
 
 **Read `docs/skins.md` before touching any colour.** Every background and text
 colour resolves through a `--surface-*` / `--text-*` token, and `eval-site`

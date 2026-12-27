@@ -6,6 +6,7 @@ import React, {
   useState,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useMemo,
   useSyncExternalStore,
@@ -461,11 +462,23 @@ const THEMES = [
 function ThemePicker() {
   const [theme, setTheme] = useState("default");
 
-  useEffect(() => {
-    // layout.js already applied the saved skin before paint; read it back so
-    // the control agrees with what is on screen.
-    const applied = document.documentElement.getAttribute("data-theme");
-    setTheme(applied === "vintage" ? "vintage" : "default");
+  /* layout.js already applied the saved skin before paint, so usually this only
+     makes the control agree with what is on screen. But when the static copy
+     was built on an earlier day, the first render does not match its HTML,
+     React draws the whole document again, and <html> loses the attribute. Then
+     this puts it back, in a layout effect so the wrong skin never paints. */
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    let saved = null;
+    try {
+      saved = localStorage.getItem("aotd_theme");
+    } catch {
+      // Storage refused: whatever is on screen is the skin
+    }
+    if (saved === "vintage") root.setAttribute("data-theme", "vintage");
+    setTheme(
+      root.getAttribute("data-theme") === "vintage" ? "vintage" : "default",
+    );
   }, []);
 
   const changeTheme = (value) => {
@@ -1067,6 +1080,30 @@ function PlaylistPoll({ albumKey }) {
   );
 }
 
+/** A matchup card's cover. Some mixes and sessions have none on purpose
+    (NO_COVER in scripts/eval-site.mjs), and a link can break: either way the
+    album's emoji stands in, as it does on the main panel. The card names the
+    album in text right below, so the emoji says nothing to a screen reader. */
+function MatchupCover({ album, loading }) {
+  const [failed, setFailed] = useState(false);
+  if (!album.image || failed) {
+    return (
+      <span className="versus-cover versus-cover-emoji" aria-hidden="true">
+        {album.cover}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={album.image}
+      alt={`${album.title} by ${album.artist}`}
+      className="versus-cover"
+      loading={loading}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 /* ─── Album vs Album ─── */
 const VersusMatchup = memo(function VersusMatchup() {
   const todayKey = getTodayKey();
@@ -1130,12 +1167,7 @@ const VersusMatchup = memo(function VersusMatchup() {
       {/* Eager, not lazy: Album vs Album sits in the first screenful, and a
           lazy image there does not fetch until something makes the browser
           re-evaluate — so both covers sat as empty white squares on load. */}
-      <img
-        src={album.image}
-        alt={`${album.title} by ${album.artist}`}
-        className="versus-cover"
-        loading="eager"
-      />
+      <MatchupCover album={album} loading="eager" />
       <div className="versus-info">
         <strong>{album.title}</strong>
         <br />
@@ -1583,12 +1615,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
           <div
             className={`taste-reveal-card${myPick === "A" ? " selected" : ""}`}
           >
-            <img
-              src={albumA.image}
-              alt={`${albumA.title} by ${albumA.artist}`}
-              className="versus-cover"
-              loading="lazy"
-            />
+            <MatchupCover album={albumA} loading="lazy" />
             <div className="versus-info">
               <strong>{albumA.title}</strong>
               <br />
@@ -1598,12 +1625,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
           <div
             className={`taste-reveal-card${myPick === "B" ? " selected" : ""}`}
           >
-            <img
-              src={albumB.image}
-              alt={`${albumB.title} by ${albumB.artist}`}
-              className="versus-cover"
-              loading="lazy"
-            />
+            <MatchupCover album={albumB} loading="lazy" />
             <div className="versus-info">
               <strong>{albumB.title}</strong>
               <br />
