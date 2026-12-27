@@ -261,7 +261,7 @@
   --text-positive: #3f7a3f; /* positive */
   --text-hot: #8a5410; /* hot take */
   --text-birthday: #8a6700; /* album birthday */
-  --text-streak: #8b6914; /* streak badge */
+  --text-streak: #856411; /* streak badge — 4.82:1 on the bar, was 4.47 */
   --text-nav: #8cb4d8; /* nav items (silver toolbar in vintage) */
   --text-banner-est: #7a8fb5; /* banner est (teal in vintage) */
   --text-banner-tagline: #8899aa; /* banner tagline */
@@ -4984,6 +4984,8 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    /* Flex drops the space between the icon and its label */
+    gap: 4px;
     min-width: 0;
     text-align: center;
   }
@@ -5161,9 +5163,9 @@ body {
 }
 
 /* ─── Visit rank badge ─── */
+/* No opacity: it took the progress text to 3.73:1 on the bar. */
 .rank-badge {
   font-size: 11px;
-  opacity: 0.85;
   cursor: default;
 }
 
@@ -5720,6 +5722,29 @@ body {
   .guess-input-wrap .btn-submit,
   .soundtrack-vote-skip {
     min-height: 44px;
+  }
+
+  /* These two are links, and a link does not centre its text in a min-height
+     the way a button does: it sat at the top of the 44px. */
+  .nav-item,
+  .listen-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* iPhones zoom the page in on a focused field under 16px, and leave it
+     zoomed. */
+  .form-input,
+  .guess-input input {
+    font-size: 16px;
+  }
+
+  /* The example is a whole phrase and does not fit at 16px. Only the size of
+     what is typed sets off the zoom. */
+  .cue-pitch-input::placeholder {
+    font-size: 12px;
   }
 }
 

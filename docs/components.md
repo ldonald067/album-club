@@ -18,6 +18,9 @@ it, so adding a tab is one entry there plus a two-line `app/<key>/page.js`.
   measured: `/archive` shipped a text-only card until that file existed. The
   `dynamic` export has to be declared in each of those files rather than
   re-exported; Next parses route config statically and rejects a re-export.
+- An address that is not a tab gets `app/not-found.js`, which links home. The
+  static build writes it as `out/404.html`, the file GitHub Pages serves for a
+  missing page. Next sends it with every route, so keep it small.
 - `SectionPage` also hands `ForumPage` the day's picks — `picks`, `yesterdayAlbum`, `tomorrowAlbum` and, on `/archive` only, `archiveAlbums` — from `getPageData()` in `lib/daily-picks.js`. `ForumPage` puts them in a context and every game reads its album through `useDailyPicks()`. **Never recompute a pick in a component**: that is what let a mid-day deploy change today's contest for anyone who loaded the new bundle. See the pinned schedule in `docs/album-data.md`.
 - `ForumPage` takes `section` as a prop. It was `useState("home")` until
   2026-09-08, which is what put the whole site at one address: no tab could be
@@ -377,6 +380,10 @@ idempotent and were already safe. The one thing that had to change is
 tab-away title is showing, and it never used to be cleared, so the unmount
 cleanup would paint the previous tab's title over the one the new route had just
 set. `restoreTitle()` clears it on every restore.
+
+### `useResultFocus()`
+
+In `app/use-result-focus.js`. A vote, or a puzzle's last guess, replaces the control that was pressed with the result, and a focused control that leaves the page drops keyboard focus to the top of it. The hook returns `[resultRef, focusResult]`: put the ref and `tabIndex={-1}` on the line that says what happened, and call `focusResult()` when the press succeeds. All six votes and all five puzzles use it. **A new activity that swaps its controls for a result needs it too.** It waits for the result to render, never scrolls, and leaves focus alone if the visitor has moved it.
 
 ## Shared Components
 

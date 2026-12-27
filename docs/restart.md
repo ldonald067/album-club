@@ -117,7 +117,7 @@ Starting with an empty database loses only the rows above. The app creates
    npm run eval-site
    ```
 
-   The dependency ranges are caret ranges (`next ^16.3.0`, `react ^19.0.0`).
+   The dependency ranges are caret ranges (`next ^16.5.3`, `react ^19.0.0`).
    `npm ci` installs exactly the versions in `package-lock.json`, so it
    builds what shipped. Only run `npm install` when choosing to upgrade.
 
@@ -137,10 +137,15 @@ Starting with an empty database loses only the rows above. The app creates
    the file into the mount path. **This step has not been tried here.**
    Afterwards, read a rating back on the site to confirm it worked.
 
-4. **The domain.** littlealbumclub.net, and the footer's contact address on
-   it, depend on its registration. The registrar is not recorded in this repo.
-   If it lapses, change the live domain in `app/layout.js`, set `SITE_URL`,
-   and update the address in `docs/project.md`.
+4. **The domain.** littlealbumclub.net depends on its registration. The
+   registrar is not recorded in this repo. If it lapses, change the live domain
+   in `app/layout.js` and set `SITE_URL`.
+   - **The contact address.** The footer used to link to rainbowpudding at this
+     domain. The domain has no MX record (checked 2026-12-23 and 12-26), so
+     that mail was lost and the link came out. To put one back, set up mail for
+     the domain, send a test, then restore the footer line from git history
+     (`app/ForumPage.js`, before 2026-12-26). Its envelope icon is still in the
+     icon font.
 
 5. **The tabs that frame other deploys.** The Dead Air tab frames
    `https://dead-air-2dx.pages.dev/`, from the separate `dead-air` repo

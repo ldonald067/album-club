@@ -8,26 +8,25 @@ How things work lives in the topic docs; what happened and when lives in git
 history (`git log`, and this file's own history for the long-form narrative
 it used to carry).
 
-## Handoff — read this first (2026-12-23)
+## Handoff — read this first (2026-12-26)
 
 **The site is a free static copy on GitHub Pages:
 https://ldonald067.github.io/album-club/.** The owner works on it as a hobby,
 at no cost. The Railway server at littlealbumclub.net has been offline since
 2026-11-03.
 
-**Nothing is in flight.** Checked 2026-12-23: `master` is deployed, the daily
+**Nothing is in flight.** Checked 2026-12-26: `master` is deployed, the daily
 rebuild passes, and there are no open PRs. The site runs by itself.
 
-**The last work was a code, visual and UX audit (2026-12-23).** Its eight bugs
-and the copy that promised a crowd are fixed; the smaller polish the owner did
-not pick is open item 10. A review of that work found five bugs in it, in
-Lyric Challenge, the midnight rollover and blocked storage, fixed 2026-12-26.
-A code audit came just before (2026-12-19/20,
+**The last work was a code, visual and UX audit (2026-12-23).** All of it is
+fixed: the eight bugs, the copy that promised a crowd, five bugs a review
+found in those fixes, and on 2026-12-26 the smaller polish, which included
+Next.js 16.5.3. A code audit came just before (2026-12-19/20,
 `57e66c2..756e8d9`); what that left alone is open item 8.
 
 **If the owner has no task in mind,** the open pieces that need no server are
-items 8 (code) and 10 (polish), item 1 (needs their ruling; the first deadline is 2027-05-12)
-and item 2 (needs their phone).
+items 8 (code) and 10 (one puzzle's looks), item 1 (needs their ruling; the
+first deadline is 2027-05-12) and item 2 (needs their phone).
 
 **How it works.** Details are in `docs/restart.md` → the static copy.
 
@@ -370,20 +369,11 @@ add new ones at the end.
    rebuild could then fail on a check, and the site would run on its day files
    until someone looked. Not raised with the owner before 2026-12-22.
 
-10. **Polish left from the 2026-12-23 audit.** The owner chose "bugs and copy"
-    and was shown these; ask before starting one.
-    - No 404 page of the site's own (`app/not-found.js`), so a bad address has
-      no way home.
-    - The footer's email domain had no mail records, so mail to it is probably
-      lost.
-    - On phones, puzzle inputs are 12px, which makes iPhones zoom in; the red
-      button's text sits off centre; menu icons touch their labels.
-    - Default skin, measured: the visit rank text is 3.73:1 and the streak
-      badge 4.47:1, both under 4.5:1. Vintage passes.
-    - Keyboard focus drops to the top of the page after a rating or vibes are
-      submitted.
-    - Next.js 16.3.0 has security advisories fixed by 16.5.3. They matter for
-      a server, not the static copy: upgrade before Railway returns.
+10. **Artist Scramble's answer row is unstyled.** Its box and button carry
+    none of the shared classes (`form-input`, `btn-submit`), so beside the
+    other four puzzles they look like bare browser controls, and on a phone
+    the box is about half the width of the panel. Seen 2026-12-26, not
+    started.
 
 ## Standing decisions — do not "fix" these
 

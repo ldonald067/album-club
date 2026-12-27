@@ -19,6 +19,7 @@ import { loadJson, postJson } from "@/lib/safe-fetch";
 import { readStoredVote } from "@/lib/stored-vote";
 import { isTemporary } from "@/lib/storage-fallback";
 import { getRoomCue } from "@/lib/tallies";
+import { useResultFocus } from "./use-result-focus";
 
 const GAME_LABELS = {
   guess: "Guess the Album",
@@ -343,6 +344,7 @@ function CueVote({
   const [justRevealed, setJustRevealed] = useState(false);
   const [error, setError] = useState(null);
   const submittingRef = useRef(false);
+  const [resultRef, focusResult] = useResultFocus();
 
   const loadResults = () => {
     loadJson("/api/soundtrack")
@@ -368,6 +370,7 @@ function CueVote({
     if (alreadyPicked) {
       setMyPick(alreadyPicked);
       onPick(alreadyPicked);
+      focusResult();
       loadResults();
       return;
     }
@@ -382,6 +385,7 @@ function CueVote({
       onPick(pick);
       setResults(data);
       setJustRevealed(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong.");
       submittingRef.current = false;
@@ -412,7 +416,7 @@ function CueVote({
         role="status"
         aria-live="polite"
       >
-        <div className="soundtrack-vote-prompt">
+        <div className="soundtrack-vote-prompt" ref={resultRef} tabIndex={-1}>
           You&apos;d cue it in a{" "}
           <strong>
             {pickedCard ? pickedCard.label.toLowerCase() : myPick}
@@ -821,8 +825,8 @@ export default function SoundtrackCorner({ album, onPlayToday }) {
 
   /* Skipping unmounts the button that was just pressed, which drops keyboard
      focus to the body — the same fault the Cozy fullscreen button was fixed
-     for. Send focus to what the press revealed instead. Voting does not need
-     this: the results block is the live region and it stays put. */
+     for. Send focus to what the press revealed instead. Voting does the
+     same for itself, in CueVote. */
   useEffect(() => {
     if (skipped && leadRef.current) {
       leadRef.current.focus();

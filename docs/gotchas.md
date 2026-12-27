@@ -86,6 +86,17 @@ the composited background**, not the declared one. Every trap above is the same
 mistake wearing a different hat — trusting a declared value over a rendered
 pixel.
 
+## Touch screens
+
+- **A field under 16px makes an iPhone zoom the page in when it is tapped**, and
+  the page stays zoomed. The `(pointer: coarse)` block in `globals.css` sets the
+  fields to 16px. Seen in Safari on the iOS 26.5 simulator, before and after.
+  A `<select>` at 11px did not zoom.
+- **`min-height` centres the text of a button, but not of a link.** A link given
+  a 44px tap target needs `inline-flex` and `align-items: center`, or its text
+  sits at the top. Flex then drops the space between an icon and its label, so
+  it needs a `gap` as well.
+
 ## Verifying with browser automation: the instrument lies too
 
 Same shape as the colour traps above, one layer up — the tool doing the

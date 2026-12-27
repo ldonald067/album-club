@@ -40,6 +40,7 @@ import {
 } from "@/lib/lyric-puzzle";
 import { CHECK_MS, pageTurner, PAUSE_HOLD_MINUTES } from "@/lib/day-over";
 import { songBandGradient, trackBandsGradient } from "@/lib/vinyl-bands";
+import { useResultFocus } from "./use-result-focus";
 import {
   albumToSong,
   armAngle,
@@ -593,6 +594,7 @@ function RateReveal({ albumKey }) {
   const [justRevealed, setJustRevealed] = useState(false);
   const [locking, setLocking] = useState(false);
   const [error, setError] = useState(null);
+  const [resultRef, focusResult] = useResultFocus();
 
   const loadResults = () => {
     loadJson("/api/rate")
@@ -616,6 +618,7 @@ function RateReveal({ albumKey }) {
     const alreadyRated = readStoredVote(`aotd_rated_${albumKey}`);
     if (alreadyRated) {
       setMyRating(parseInt(alreadyRated));
+      focusResult();
       setRevealed(true);
       loadResults();
       return;
@@ -633,6 +636,7 @@ function RateReveal({ albumKey }) {
       setResults(data);
       setRevealed(true);
       setJustRevealed(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong. Try again.");
     }
@@ -720,7 +724,7 @@ function RateReveal({ albumKey }) {
         aria-live="polite"
       >
         <div className="panel-header">
-          <h2 className="panel-title">
+          <h2 className="panel-title" ref={resultRef} tabIndex={-1}>
             <i className="hn hn-star" aria-hidden="true" /> RATE &amp; REVEAL —
             YOUR RESULTS
           </h2>
@@ -903,6 +907,7 @@ function PlaylistPoll({ albumKey }) {
   const [locking, setLocking] = useState(false);
   const [justRevealed, setJustRevealed] = useState(false);
   const [error, setError] = useState(null);
+  const [resultRef, focusResult] = useResultFocus();
 
   const loadResults = () => {
     loadJson("/api/playlist")
@@ -926,6 +931,7 @@ function PlaylistPoll({ albumKey }) {
     const alreadyVoted = readStoredVote(`aotd_playlist_${albumKey}`);
     if (alreadyVoted) {
       setMyVote(alreadyVoted === "yes");
+      focusResult();
       setSubmitted(true);
       loadResults();
       return;
@@ -945,6 +951,7 @@ function PlaylistPoll({ albumKey }) {
       setResults(data);
       setSubmitted(true);
       setJustRevealed(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong. Try again.");
       setMyVote(null);
@@ -981,7 +988,7 @@ function PlaylistPoll({ albumKey }) {
         role="status"
         aria-live="polite"
       >
-        <div className="playlist-question">
+        <div className="playlist-question" ref={resultRef} tabIndex={-1}>
           {myVote ? "\ud83c\udfa7" : "\ud83d\udeab"} You voted{" "}
           <strong>{myVote ? "Yes" : "Nah"}</strong>
         </div>
@@ -1070,6 +1077,7 @@ const VersusMatchup = memo(function VersusMatchup() {
   const [submitting, setSubmitting] = useState(false);
   const [justRevealed, setJustRevealed] = useState(false);
   const [error, setError] = useState(null);
+  const [resultRef, focusResult] = useResultFocus();
 
   const loadResults = () => {
     loadJson("/api/matchup?type=versus")
@@ -1093,6 +1101,7 @@ const VersusMatchup = memo(function VersusMatchup() {
     const alreadyPicked = readStoredVote(`aotd_versus_${todayKey}`);
     if (alreadyPicked) {
       setMyPick(alreadyPicked);
+      focusResult();
       setSubmitted(true);
       loadResults();
       return;
@@ -1108,6 +1117,7 @@ const VersusMatchup = memo(function VersusMatchup() {
       setResults(data);
       setSubmitted(true);
       setJustRevealed(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong.");
       setMyPick(null);
@@ -1160,7 +1170,7 @@ const VersusMatchup = memo(function VersusMatchup() {
         role="status"
         aria-live="polite"
       >
-        <div className="versus-header">
+        <div className="versus-header" ref={resultRef} tabIndex={-1}>
           &#x2694;&#xFE0F; You picked{" "}
           <strong>{myPick === "A" ? albumA.title : albumB.title}</strong>
         </div>
@@ -1254,6 +1264,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
   const [submitting, setSubmitting] = useState(false);
   const [justRevealed, setJustRevealed] = useState(false);
   const [error, setError] = useState(null);
+  const [resultRef, focusResult] = useResultFocus();
 
   const [listenedA, setListenedA] = useState(false);
   const [listenedB, setListenedB] = useState(false);
@@ -1508,6 +1519,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
     const alreadyPicked = readStoredVote(`aotd_taste_${todayKey}`);
     if (alreadyPicked) {
       setMyPick(alreadyPicked);
+      focusResult();
       setSubmitted(true);
       loadResults();
       return;
@@ -1531,6 +1543,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
       setResults(data);
       setSubmitted(true);
       setJustRevealed(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong.");
       setMyPick(null);
@@ -1559,7 +1572,7 @@ const BlindTasteTest = memo(function BlindTasteTest() {
         role="status"
         aria-live="polite"
       >
-        <div className="taste-header">
+        <div className="taste-header" ref={resultRef} tabIndex={-1}>
           &#x1F3A7; The reveal &mdash; you picked{" "}
           <strong>
             {myPick === "A" ? "Clip A" : "Clip B"} (
@@ -1756,6 +1769,7 @@ function VibeCheck({ albumKey }) {
   const [justToggledVibe, setJustToggledVibe] = useState(null);
   const [atLimit, setAtLimit] = useState(false);
   const [error, setError] = useState(null);
+  const [resultRef, focusResult] = useResultFocus();
 
   const loadResults = () => {
     loadJson("/api/vibe")
@@ -1862,6 +1876,7 @@ function VibeCheck({ albumKey }) {
     );
     if (alreadyVibed) {
       setSelected(alreadyVibed);
+      focusResult();
       setSubmitted(true);
       loadResults();
       return;
@@ -1877,6 +1892,7 @@ function VibeCheck({ albumKey }) {
       setResults(data);
       setSubmitted(true);
       setJustSubmitted(true);
+      focusResult();
     } catch (err) {
       setError(err.message || "Something went wrong. Try again.");
     }
@@ -1932,7 +1948,11 @@ function VibeCheck({ albumKey }) {
   return (
     <div className={`panel${justSubmitted ? " animate-reveal" : ""}`}>
       <div className="panel-header">
-        <h2 className="panel-title">
+        <h2
+          className="panel-title"
+          ref={submitted ? resultRef : undefined}
+          tabIndex={submitted ? -1 : undefined}
+        >
           <i className="hn hn-headphones" aria-hidden="true" />{" "}
           {submitted ? "VIBE CHECK — RESULTS" : "VIBE CHECK"}
         </h2>
@@ -2132,6 +2152,7 @@ function GuessGame() {
     !gameOver,
   );
   const [solved, setSolved] = useState(false);
+  const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
   const [shaking, setShaking] = useState(false);
   const [justRevealedClue, setJustRevealedClue] = useState(-1);
@@ -2187,11 +2208,13 @@ function GuessGame() {
     if (isCorrect) {
       setSolved(true);
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, true);
       postResult(newGuesses.length, true);
       fireConfetti({ particleCount: 120, spread: 90, startVelocity: 30 });
     } else if (newGuesses.length >= 6) {
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, false);
       postResult(6, false);
       setShaking(true);
@@ -2271,6 +2294,8 @@ function GuessGame() {
         {/* Game over */}
         {gameOver && (
           <div
+            ref={resultRef}
+            tabIndex={-1}
             className={`guess-result ${solved ? "solved" : "failed"}`}
             role="status"
             aria-live="polite"
@@ -2354,6 +2379,7 @@ function CoverChallenge({ fallbackNote = null }) {
     !gameOver,
   );
   const [solved, setSolved] = useState(false);
+  const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
   const [shaking, setShaking] = useState(false);
   const inputRef = useRef(null);
@@ -2407,11 +2433,13 @@ function CoverChallenge({ fallbackNote = null }) {
     if (isCorrect) {
       setSolved(true);
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, true);
       postResult(newGuesses.length, true);
       fireConfetti({ particleCount: 120, spread: 90, startVelocity: 30 });
     } else if (newGuesses.length >= 5) {
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, false);
       postResult(5, false);
       setShaking(true);
@@ -2496,6 +2524,8 @@ function CoverChallenge({ fallbackNote = null }) {
         {/* Game over */}
         {gameOver && (
           <div
+            ref={resultRef}
+            tabIndex={-1}
             className={`guess-result ${solved ? "solved" : "failed"}`}
             role="status"
             aria-live="polite"
@@ -2555,6 +2585,7 @@ function HeardleGame() {
     !gameOver,
   );
   const [solved, setSolved] = useState(false);
+  const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
   const [shaking, setShaking] = useState(false);
   /* Asked to play, not yet heard — the same two states, for the same reason,
@@ -2725,12 +2756,14 @@ function HeardleGame() {
     if (isCorrect) {
       setSolved(true);
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, true);
       postResult(newGuesses.length, true);
       fireConfetti({ particleCount: 120, spread: 90, startVelocity: 30 });
       stopClip();
     } else if (newGuesses.length >= 6) {
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, false);
       postResult(6, false);
       setShaking(true);
@@ -2848,6 +2881,8 @@ function HeardleGame() {
         {/* Game over */}
         {gameOver && (
           <div
+            ref={resultRef}
+            tabIndex={-1}
             className={`guess-result ${solved ? "solved" : "failed"}`}
             role="status"
             aria-live="polite"
@@ -2899,6 +2934,7 @@ function LyricGame() {
     !gameOver,
   );
   const [solved, setSolved] = useState(false);
+  const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
   const [shaking, setShaking] = useState(false);
   const inputRef = useRef(null);
@@ -3015,11 +3051,13 @@ function LyricGame() {
     if (checkAnswer(guess)) {
       setSolved(true);
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, true);
       postResult(newGuesses.length, true);
       fireConfetti({ particleCount: 80, spread: 60 });
     } else if (newGuesses.length >= 4) {
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, false);
       postResult(4, false);
       setShaking(true);
@@ -3108,6 +3146,8 @@ function LyricGame() {
         {/* Game over */}
         {gameOver && (
           <div
+            ref={resultRef}
+            tabIndex={-1}
             className={`guess-result ${solved ? "solved" : "failed"}`}
             role="status"
             aria-live="polite"
@@ -3155,6 +3195,7 @@ function ScrambleGame() {
     !gameOver,
   );
   const [solved, setSolved] = useState(false);
+  const [resultRef, focusResult] = useResultFocus();
   const [stats, setStats] = useState(null);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [suggestionIndex, setSuggestionIndex] = useState(-1);
@@ -3226,11 +3267,13 @@ function ScrambleGame() {
     if (isCorrect) {
       setSolved(true);
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, true);
       postResult(newGuesses.length, true);
       fireConfetti({ particleCount: 120, spread: 90, startVelocity: 30 });
     } else if (newGuesses.length >= maxAttempts) {
       setGameOver(true);
+      focusResult();
       saveState(newGuesses, true, false);
       postResult(maxAttempts, false);
       setShaking(true);
@@ -3382,7 +3425,13 @@ function ScrambleGame() {
 
         {/* Game over results */}
         {gameOver && (
-          <div className="guess-result" role="status" aria-live="polite">
+          <div
+            ref={resultRef}
+            tabIndex={-1}
+            className="guess-result"
+            role="status"
+            aria-live="polite"
+          >
             {solved ? (
               <div className="guess-correct">
                 {"\ud83c\udf89"} You got it in {guesses.length}/{maxAttempts}!
@@ -5892,16 +5941,6 @@ export default function ForumPage({
               className="footer-link"
             >
               Streamline
-            </a>
-          </span>
-          <br />
-          <span className="footer-dim">
-            <i className="hn hn-envelope" aria-hidden="true" />{" "}
-            <a
-              href="mailto:rainbowpudding@littlealbumclub.net"
-              className="footer-link"
-            >
-              rainbowpudding@littlealbumclub.net
             </a>
           </span>
           {forumSig && (

@@ -5,7 +5,7 @@
 - **Live site**: https://littlealbumclub.net (Railway, auto-deploys on `git push`). **Offline since 2026-11-03**: see `docs/restart.md`.
 - **Static copy**: https://ldonald067.github.io/album-club/ (GitHub Pages, `.github/workflows/pages.yml`, rebuilt on push and daily). No server: votes stay in each browser. See `docs/restart.md` → the static copy.
 - **Analytics**: https://littlealbumclub.goatcounter.com (GoatCounter, script in `layout.js`)
-- **Contact**: rainbowpudding@littlealbumclub.net (mailto link in footer)
+- **Contact**: none on the site. The footer's address on littlealbumclub.net came out on 2026-12-26: the domain has no mail records, so mail to it was lost (`docs/restart.md` → The domain).
 
 ## Discoverability and Share Surface
 
