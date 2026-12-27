@@ -36,6 +36,9 @@ is in `docs/components.md`. Two things it left:
   `soundtrack_votes`, and their part of `lib/local-api.js`. Left alone because
   the Archive's `Room` column still reads the old votes. Clear it out when the
   server comes back, if it does.
+- **Framed, the daily guess-the-film game, plays inside the corner** (the
+  owner's call, 2026-12-27; see Standing decisions). Its owners have not been
+  asked. If they refuse frames one day, swap the frame for a plain link.
 - **An idea the owner has seen and not asked for:** a scene that moves, pixel
   art with the album playing under it. Only 67 of the 120 days from 2026-12-27
   had a video that plays, so it can only ever be an extra.
@@ -421,6 +424,12 @@ add new ones at the end.
   under it; `eval-site` fails otherwise. An album cannot be moved once it is
   placed, and a missed day costs nothing. Both are the owner's yes, not
   oversights.
+- **Framed is embedded, Share button and all (2026-12-27).** The owner was told
+  that its terms do not mention embedding, that it carries ads, and that a round
+  ends on a result grid with a Share button, and said to embed it anyway. That
+  button belongs to Framed. The no-sharing rule still stands for everything the
+  site builds itself, so this is not a precedent. For sound, the owner wants
+  finished work by other people embedded, never music made up in code.
 - **Soundtrack Corner's curated pass over the recognizable pool is complete
   (checked 2026-10-20)** — but `recognizable` is a games flag and every
   album airs, so most days still show a generated corner (the report's

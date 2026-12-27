@@ -12,6 +12,7 @@ import {
 } from "@/lib/cue-sheet";
 import { getGameType, getTodayKey, VIBES } from "@/lib/albums";
 import { loadJson } from "@/lib/safe-fetch";
+import FramedGame from "./FramedGame";
 import SceneBoard from "./SceneBoard";
 
 const GAME_LABELS = {
@@ -427,6 +428,7 @@ export default function SoundtrackCorner({ album, onPlayToday }) {
   return (
     <div className="soundtrack-corner">
       <SceneBoard album={album} listenNow={corner.listenNow} />
+      <FramedGame />
       <ClubNotes album={album} corner={corner} />
       <CueSheet resolved={resolvedCues} cards={corner.cards} />
       {onPlayToday && (

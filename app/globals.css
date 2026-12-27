@@ -2014,6 +2014,55 @@ button.score-scene-body:hover .score-frame-icon {
   font-size: 11px;
 }
 
+/* Framed, someone else's game, on the corner's own dark screen
+   (app/FramedGame.js). The still, the guess box and the first guesses fit at
+   620px; after that Framed scrolls inside its frame, as it does on its site. */
+.framed-game {
+  margin-bottom: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-inner);
+}
+
+.framed-screen {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  padding: 10px;
+  border-radius: 6px;
+  background: radial-gradient(circle, var(--reel-glow), var(--reel) 72%);
+}
+
+.framed-screen.open {
+  background: var(--reel);
+}
+
+.framed-screen iframe {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--reel);
+}
+
+.framed-credit {
+  margin: 8px 0 0;
+  color: var(--text-card-copy);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.framed-credit a {
+  color: var(--text-link);
+}
+
+@media (max-width: 640px) {
+  .framed-screen.open {
+    padding: 4px;
+  }
+}
+
 .corner-fold {
   margin-bottom: 8px;
   padding: 0 12px;
