@@ -2104,6 +2104,30 @@ button.score-scene-body:hover .score-frame-picture {
   padding-bottom: 12px;
 }
 
+/* Four across is too narrow here: it cut the pictures down to 133px, less
+   than a phone shows. Three across, each frame the shape of its picture, and
+   the last scene gets a row to itself. */
+@media (min-width: 641px) and (max-width: 830px) {
+  .score-board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .score-scene:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .score-frame {
+    flex: none;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 214 / 134;
+  }
+
+  .score-scene:last-child .score-frame {
+    aspect-ratio: 440 / 134;
+  }
+}
+
 @media (max-width: 640px) {
   .score-offers {
     grid-template-columns: 1fr;
