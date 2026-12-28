@@ -26,7 +26,8 @@ import {
   startProject,
   writeNote,
 } from "@/lib/scoring";
-import { PROJECTS } from "@/lib/scoring-projects";
+import { withBase } from "@/lib/base-path";
+import { PROJECTS, scenePicture } from "@/lib/scoring-projects";
 import { isTemporary } from "@/lib/storage-fallback";
 
 /* Soundtrack Corner's activity: soundtrack a film, a game or a show, one album
@@ -188,8 +189,38 @@ function Locked({ placement, note, onNote, resultRef, children }) {
   );
 }
 
+/** What an empty frame shows: the scene's picture, or its emoji where there is
+    none or it will not load. The name and brief beside it say the same. */
+function SceneArt({ picture, icon }) {
+  const [failed, setFailed] = useState(false);
+  if (picture && !failed) {
+    return (
+      <img
+        src={withBase(picture)}
+        alt=""
+        className="score-frame-picture"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+  return (
+    <span className="score-frame-icon" aria-hidden="true">
+      {icon}
+    </span>
+  );
+}
+
 /** A scene on the board: scored, waiting for an album, or picked for today's */
-function Scene({ scene, number, album, canPlace, picked, onPick, onLock }) {
+function Scene({
+  scene,
+  picture,
+  number,
+  album,
+  canPlace,
+  picked,
+  onPick,
+  onLock,
+}) {
   const { cue } = scene;
   const shown = cue || (picked ? album : null);
   const body = (
@@ -198,9 +229,7 @@ function Scene({ scene, number, album, canPlace, picked, onPick, onLock }) {
         {shown ? (
           <AlbumSleeve album={shown} className="score-frame-cover" alt="" />
         ) : (
-          <span className="score-frame-icon" aria-hidden="true">
-            {scene.icon}
-          </span>
+          <SceneArt picture={picture} icon={scene.icon} />
         )}
         <span className="score-frame-number" aria-hidden="true">
           {number}
@@ -313,6 +342,7 @@ function Board({ project, album, canPlace, picked, onPick, onLock }) {
         <Scene
           key={scene.name}
           scene={scene}
+          picture={scenePicture(project, scene)}
           number={index + 1}
           album={album}
           canPlace={canPlace}

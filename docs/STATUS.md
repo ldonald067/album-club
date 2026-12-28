@@ -30,7 +30,7 @@ item 8.
 **The newest work is Soundtrack Corner (2026-12-27).** The daily game, film or
 TV vote is gone. A visitor now soundtracks a made-up project, one album a day
 into seven scenes, and the club's writing is folded underneath. How it works
-is in `docs/components.md`. Two things it left:
+is in `docs/components.md`. What it left:
 
 - **The vote's server half has no caller**: `/api/soundtrack`,
   `soundtrack_votes`, and their part of `lib/local-api.js`. Left alone because
@@ -39,6 +39,9 @@ is in `docs/components.md`. Two things it left:
 - **Framed, the daily guess-the-film game, plays inside the corner** (the
   owner's call, 2026-12-27; see Standing decisions). Its owners have not been
   asked. If they refuse frames one day, swap the frame for a plain link.
+- **One title of 24 has pictures instead of emojis** (Crew of the
+  Unremarkable, 2026-12-28, the owner's call). The rest wait on the owner; how
+  to add a set is in `docs/components.md` → Scene pictures.
 - **An idea the owner has seen and not asked for:** a scene that moves, pixel
   art with the album playing under it. Only 67 of the 120 days from 2026-12-27
   had a video that plays, so it can only ever be an extra.

@@ -839,6 +839,8 @@ An album is filed under its own date (`album.key`), not the clock, so a page lef
 
 **The projects (`lib/scoring-projects.js`)** are written by hand, eight per medium. Each has the seven beats once (`open`, `warm`, `uneasy`, `rush`, `low`, `win`, `end`), starting on `open` and finishing on `end`; the test holds that and the lengths. To add one, append it. Never reuse an `id`. The file loads with the corner and must stay off the home page, which imports `lib/scoring.js` only.
 
+**Scene pictures (2026-12-28).** An empty frame shows the scene's picture if there is one, otherwise its emoji. Only Crew of the Unremarkable has them so far. To add a set, put seven PNGs in `public/scenes/<id>/`, named by beat (`open.png` to `end.png`), and add the id to `PICTURED`; the test fails if one is missing. They are looked up by id and beat, not copied into the visitor's project, so a board already under way gets them too. Draw at 214 by 134, or 440 by 134 for `end`, which is twice as wide. A phone shows only about the middle 170 pixels of the width, so keep the joke inside that. The owner's brief: hand-placed pixel art in one small palette, a real joke in each, and no people.
+
 **No copy, export or share control on any of it, ever** (CLAUDE.md). A finished poster is the most share-shaped thing on the site, so `eval-site`'s no-sharing guard scans `SceneBoard.js` as well.
 
 **Guess today's film (`app/FramedGame.js`, 2026-12-27).** [Framed](https://framed.wtf/), somebody else's daily game, in a frame under the scene board. Why it is here despite its Share button is in `docs/STATUS.md` → standing decisions. How it is framed:

@@ -22,7 +22,7 @@ import {
   startProject,
   writeNote,
 } from "../lib/scoring.js";
-import { PROJECTS } from "../lib/scoring-projects.js";
+import { PICTURED, PROJECTS, scenePicture } from "../lib/scoring-projects.js";
 
 const EMPTY = { current: null, shelf: [] };
 const day = (n) => `2026-12-${String(n).padStart(2, "0")}`;
@@ -85,6 +85,19 @@ test("every project has all seven beats, opening first and ending last", () => {
   for (const medium of MEDIUMS) {
     const count = PROJECTS.filter((p) => p.medium === medium).length;
     assert.ok(count >= 8, `${medium}: ${count}`);
+  }
+});
+
+test("a pictured project has a picture for every scene, started or not", () => {
+  const ids = PROJECTS.map((project) => project.id);
+  for (const id of PICTURED) assert.ok(ids.includes(id), id);
+  for (const project of PROJECTS) {
+    const started = startProject(EMPTY, project, day(1)).current;
+    for (const scene of started.scenes) {
+      const picture = scenePicture(started, scene);
+      assert.equal(Boolean(picture), PICTURED.includes(project.id));
+      if (picture) assert.ok(fs.existsSync(`public${picture}`), picture);
+    }
   }
 });
 
