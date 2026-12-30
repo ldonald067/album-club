@@ -39,9 +39,10 @@ is in `docs/components.md`. What it left:
 - **Framed, the daily guess-the-film game, plays inside the corner** (the
   owner's call, 2026-12-27; see Standing decisions). Its owners have not been
   asked. If they refuse frames one day, swap the frame for a plain link.
-- **One title of 24 has pictures instead of emojis** (Crew of the
-  Unremarkable, 2026-12-28, the owner's call). The rest wait on the owner; how
-  to add a set is in `docs/components.md` → Scene pictures.
+- **Three titles of 24 have pictures instead of emojis** (Crew of the
+  Unremarkable, 2026-12-28; Soft Serve and Postal Route Nine, 2026-12-29; the
+  owner's call). The rest wait on the owner; how to add a set is in
+  `docs/components.md` → Scene pictures.
 - **An idea the owner has seen and not asked for:** a scene that moves, pixel
   art with the album playing under it. Only 67 of the 120 days from 2026-12-27
   had a video that plays, so it can only ever be an extra.

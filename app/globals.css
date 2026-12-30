@@ -1725,6 +1725,45 @@ button.score-scene-body {
   image-rendering: pixelated;
 }
 
+/* A film's holes sit on a dark edge when there is a picture, so they frame it
+   instead of landing on it */
+.score-board.film .score-frame:has(.score-frame-picture)::before,
+.score-board.film .score-frame:has(.score-frame-picture)::after {
+  z-index: 1;
+  height: 8px;
+  background:
+    repeating-linear-gradient(
+        to right,
+        transparent 0 5px,
+        var(--reel-hole) 5px 12px,
+        transparent 12px 16px
+      )
+      center / 100% 4px no-repeat,
+    var(--reel);
+}
+
+.score-board.film .score-frame:has(.score-frame-picture)::before {
+  top: 0;
+}
+
+.score-board.film .score-frame:has(.score-frame-picture)::after {
+  bottom: 0;
+}
+
+/* A game's bezel crops the picture. Shrinking it to fit drops whole rows of
+   pixels, and the lettering goes with them. A phone is too small to crop. */
+@media (min-width: 641px) {
+  .score-board.game .score-frame {
+    overflow: hidden;
+  }
+
+  .score-board.game .score-frame-picture {
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+  }
+}
+
 .score-frame-number {
   position: absolute;
   right: 6px;
@@ -1741,6 +1780,10 @@ button.score-scene-body {
   bottom: 4px;
   padding: 1px 4px;
   background: var(--reel);
+}
+
+.score-board.film .score-frame-picture + .score-frame-number {
+  bottom: 12px;
 }
 
 button.score-scene-body:hover .score-frame-icon {
@@ -2171,6 +2214,18 @@ button.score-scene-body:hover .score-frame-picture {
     bottom: 0;
     padding: 0 3px;
     font-size: 10px;
+  }
+
+  .score-board.film .score-frame-picture + .score-frame-number {
+    bottom: 6px;
+  }
+
+  .score-board.film .score-frame:has(.score-frame-picture)::before,
+  .score-board.film .score-frame:has(.score-frame-picture)::after {
+    height: 6px;
+    background-size:
+      100% 3px,
+      auto;
   }
 
   .score-poster-title {
