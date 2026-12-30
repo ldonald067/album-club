@@ -290,9 +290,9 @@ add new ones at the end.
      the record and watch it spin.
    - **Dead Air** (`/dead-air`): start the game in the frame; Full screen and
      Esc on Android with a real tap (iOS Safari should offer Play in New Tab
-     instead); in Safari, a save made in the frame should show on a direct
-     visit; and a 360px phone, whose 314px frame is under the 323px the game
-     was tested at.
+     instead); and a 360px phone, whose 314px frame is under the 323px the
+     game was tested at. The frame and a direct visit keep separate saves, as
+     expected since 2026-12-10 (`docs/components.md` → Dead Air).
 
    After a catalog or video edit those dates move. `days/<date>.json` on the
    site has each day's `album.youtubeId`, `playsWholeAlbum` and `albumSong`.

@@ -4108,7 +4108,8 @@ function CozyMini() {
 // rather than a poster page, as Cozy's sandbox needs: the whole game, Three.js
 // included, is ~250 kB on the wire. It saves in its own origin's storage. Since
 // 2026-12-10 it lives on Cloudflare Pages, a different site from this one, so
-// browsers keep the frame's save apart from a direct visit's.
+// browsers keep the frame's save apart from a direct visit's, and Safari drops
+// the frame's when it closes. The save note above the frame says so.
 const DEAD_AIR_URL = "https://dead-air-2dx.pages.dev/";
 
 /* A dark game on a cream page, dressed as a dead radio set — the game's own
@@ -4135,6 +4136,14 @@ function DeadAirSection() {
         <p className="deadair-note">
           Content note: an abandoned station, low drones, unsettling crew logs
           and blood running down the walls. No jump scares or timers.
+        </p>
+        <p className="deadair-note">
+          A game started here is saved on this page only. On an iPhone or in
+          Safari, closing the browser erases it, so start on{" "}
+          <a href={DEAD_AIR_URL} target="_blank" rel="noopener noreferrer">
+            Dead Air’s own site
+          </a>
+          .
         </p>
         <div className="deadair-set">
           <iframe

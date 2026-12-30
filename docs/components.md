@@ -486,6 +486,13 @@ before).
   browsers that partition third-party storage (Chrome, Safari, Firefox) keep
   the frame's save apart from a direct visit's. Until 2026-12-10 the subdomain
   was the same site, and in Chrome the two shared one save.
+- **Safari erases the frame's save when it closes** (WebKit keeps a framed
+  site's storage in memory only). Seen on the live tab in the iOS 27.2
+  simulator, 2026-12-30: a game started in the frame survived leaving the page
+  and coming back, and was gone after quitting Safari; the same test on the
+  game's own site kept it. So the save note sits above the frame, where it is
+  read before starting, and links to the game's own site in every browser:
+  desktop Safari has full screen, so it never shows Play in New Tab.
 
 ## Margin rails (`app/MarginRails.js`, 2026-10-19)
 

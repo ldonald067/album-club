@@ -3946,6 +3946,10 @@ button.score-scene-body:hover .score-frame-picture {
   max-width: 460px;
 }
 
+.deadair-note a {
+  color: var(--text-link);
+}
+
 .deadair-set {
   max-width: 720px;
   margin: 0 auto;
