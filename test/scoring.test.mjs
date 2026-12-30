@@ -260,6 +260,31 @@ test("three offers: one of each, steady all day, nothing already made", () => {
   assert.equal(offerProjects(PROJECTS, films, day(1))[0].medium, "film");
 });
 
+test("titles with pictures are offered before the rest, until they are made", () => {
+  const offer = (shelf, date, turn) =>
+    offerProjects(PROJECTS, shelf, date, turn, PICTURED);
+  const pictured = PROJECTS.filter((project) => PICTURED.includes(project.id));
+
+  for (const medium of MEDIUMS) {
+    const ids = (list) =>
+      list.filter((p) => p.medium === medium).map((p) => p.id);
+    const lead = ids(pictured);
+    for (let d = 1; d <= 8; d++) {
+      const order = [];
+      for (let turn = 0; turn < 8; turn++) {
+        order.push(...ids(offer([], day(d), turn)));
+      }
+      assert.deepEqual(order.slice(0, lead.length).sort(), [...lead].sort());
+      assert.equal(new Set(order).size, 8, "and every title still comes up");
+    }
+  }
+
+  // Made ones step aside for the unmade, pictures or not
+  for (const project of offer(pictured, day(1), 0)) {
+    assert.ok(!PICTURED.includes(project.id), project.id);
+  }
+});
+
 test("a finished project knows its days and its years", () => {
   const [project] = finish(EMPTY, PROJECTS[0], 1).shelf;
   assert.deepEqual(projectSpan(project), {

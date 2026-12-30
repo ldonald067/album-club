@@ -1590,8 +1590,11 @@ body {
 }
 
 /* Four across and three below, the last of them wide: every project ends on
-   its credits, and seven does not divide any other way. */
+   its credits. Tablets get three across and phones two, further down, with the
+   last on a row of its own. */
 .score-board {
+  --bezel: 8px;
+
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
@@ -1682,9 +1685,9 @@ button.score-scene-body {
 }
 
 .score-board.game .score-frame {
-  border: 8px solid var(--reel);
+  border: var(--bezel) solid var(--reel);
   outline: 2px solid var(--reel-dim);
-  outline-offset: -8px;
+  outline-offset: calc(var(--bezel) * -1);
 }
 
 .score-board.tv .score-frame::after {
@@ -1751,17 +1754,34 @@ button.score-scene-body {
 }
 
 /* A game's bezel crops the picture. Shrinking it to fit drops whole rows of
-   pixels, and the lettering goes with them. A phone is too small to crop. */
-@media (min-width: 641px) {
-  .score-board.game .score-frame {
-    overflow: hidden;
-  }
+   pixels, and the lettering goes with them. */
+.score-board.game .score-frame {
+  overflow: hidden;
+}
 
-  .score-board.game .score-frame-picture {
-    inset: -8px;
-    width: calc(100% + 16px);
-    height: calc(100% + 16px);
-  }
+.score-board.game .score-frame-picture {
+  inset: calc(var(--bezel) * -1);
+  width: calc(100% + var(--bezel) * 2);
+  height: calc(100% + var(--bezel) * 2);
+}
+
+/* The scene stays in view once an album is under it, with the cover tucked
+   into the corner the number does not use */
+.score-frame-picture ~ .score-frame-cover {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  height: 44%;
+  border: 2px solid var(--reel-ink);
+  box-shadow: 0 1px 5px var(--reel);
+}
+
+.score-board.film .score-frame-picture ~ .score-frame-cover {
+  bottom: 13px;
+}
+
+.score-frame-picture ~ .score-frame-cover.sleeve-emoji {
+  font-size: 28px;
 }
 
 .score-frame-number {
@@ -1775,14 +1795,14 @@ button.score-scene-body {
 }
 
 /* Over a picture the number needs something dark behind it */
-.score-frame-picture + .score-frame-number {
+.score-frame-picture ~ .score-frame-number {
   right: 4px;
   bottom: 4px;
   padding: 1px 4px;
   background: var(--reel);
 }
 
-.score-board.film .score-frame-picture + .score-frame-number {
+.score-board.film .score-frame-picture ~ .score-frame-number {
   bottom: 12px;
 }
 
@@ -1899,6 +1919,25 @@ button.score-scene-body:hover .score-frame-picture {
   white-space: nowrap;
 }
 
+/* Its opening scene, for the ones that have pictures */
+.score-offer-picture {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 10px;
+  aspect-ratio: 214 / 134;
+  background: var(--reel);
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+/* Beside a picture, a strip of emojis grows to match it */
+.score-offers:has(.score-offer-picture) .score-offer-scenes {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
 .score .score-link {
   margin-bottom: 8px;
 }
@@ -1991,6 +2030,18 @@ button.score-scene-body:hover .score-frame-picture {
 
 .score-tracks li:first-child {
   border-top: 0;
+}
+
+/* Half the size it was drawn, so it stays sharp */
+.score-tracks li:has(.score-track-picture) {
+  grid-template-columns: 107px minmax(0, 170px) minmax(0, 1fr);
+  align-items: center;
+}
+
+.score-track-picture {
+  width: 107px;
+  height: 67px;
+  object-fit: cover;
 }
 
 .score-track-icon {
@@ -2147,10 +2198,10 @@ button.score-scene-body:hover .score-frame-picture {
   padding-bottom: 12px;
 }
 
-/* Four across is too narrow here: it cut the pictures down to 133px, less
-   than a phone shows. Three across, each frame the shape of its picture, and
-   the last scene gets a row to itself. */
-@media (min-width: 641px) and (max-width: 830px) {
+/* Four across is too narrow here and cuts the sides off the pictures. Three
+   across, each frame the shape of its picture, and the last scene gets a row
+   to itself. */
+@media (max-width: 830px) {
   .score-board {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2176,32 +2227,12 @@ button.score-scene-body:hover .score-frame-picture {
     grid-template-columns: 1fr;
   }
 
-  /* A list on a phone: the frame beside its words, one scene to a row */
+  /* Two across on a phone, which shows each picture whole */
   .score-board {
-    grid-template-columns: 1fr;
+    --bezel: 5px;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-  }
-
-  .score-scene:last-child {
-    grid-column: auto;
-  }
-
-  .score-scene-body {
-    flex-direction: row;
-  }
-
-  .score-frame {
-    flex: 0 0 112px;
-    height: auto;
-    min-height: 88px;
-  }
-
-  .score-frame-cover {
-    height: 66px;
-  }
-
-  .score-lock {
-    margin-top: 8px;
   }
 
   .score-frame-icon {
@@ -2209,15 +2240,28 @@ button.score-scene-body:hover .score-frame-picture {
   }
 
   /* Tight into the corner: the pictures are small here */
-  .score-frame-picture + .score-frame-number {
+  .score-frame-picture ~ .score-frame-number {
     right: 0;
     bottom: 0;
     padding: 0 3px;
     font-size: 10px;
   }
 
-  .score-board.film .score-frame-picture + .score-frame-number {
+  .score-board.film .score-frame-picture ~ .score-frame-number {
     bottom: 6px;
+  }
+
+  .score-frame-picture ~ .score-frame-cover {
+    bottom: 4px;
+    left: 4px;
+  }
+
+  .score-board.film .score-frame-picture ~ .score-frame-cover {
+    bottom: 9px;
+  }
+
+  .score-frame-picture ~ .score-frame-cover.sleeve-emoji {
+    font-size: 20px;
   }
 
   .score-board.film .score-frame:has(.score-frame-picture)::before,
@@ -2234,6 +2278,24 @@ button.score-scene-body:hover .score-frame-picture {
 
   .score-tracks li {
     grid-template-columns: 22px minmax(0, 1fr);
+  }
+
+  .score-tracks li:has(.score-track-picture) {
+    grid-template-columns: 107px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+
+  .score-track-picture {
+    grid-row: span 2;
+  }
+
+  /* The picture is taller than the two lines, so they meet in the middle */
+  .score-track-picture ~ .score-track-scene {
+    align-self: end;
+  }
+
+  .score-track-picture ~ .score-track-album {
+    align-self: start;
   }
 
   .score-track-album {

@@ -27,7 +27,7 @@ import {
   writeNote,
 } from "@/lib/scoring";
 import { withBase } from "@/lib/base-path";
-import { PROJECTS, scenePicture } from "@/lib/scoring-projects";
+import { PICTURED, PROJECTS, scenePicture } from "@/lib/scoring-projects";
 import { isTemporary } from "@/lib/storage-fallback";
 
 /* Soundtrack Corner's activity: soundtrack a film, a game or a show, one album
@@ -189,24 +189,19 @@ function Locked({ placement, note, onNote, resultRef, children }) {
   );
 }
 
-/** What an empty frame shows: the scene's picture, or its emoji where there is
-    none or it will not load. The name and brief beside it say the same. */
-function SceneArt({ picture, icon }) {
+/** A scene's picture, or `children` where there is none or it will not load.
+    The words beside it say the same, so its alt is empty. */
+function ScenePicture({ src, className, loading, children }) {
   const [failed, setFailed] = useState(false);
-  if (picture && !failed) {
-    return (
-      <img
-        src={withBase(picture)}
-        alt=""
-        className="score-frame-picture"
-        onError={() => setFailed(true)}
-      />
-    );
-  }
+  if (!src || failed) return children;
   return (
-    <span className="score-frame-icon" aria-hidden="true">
-      {icon}
-    </span>
+    <img
+      src={withBase(src)}
+      alt=""
+      className={className}
+      loading={loading}
+      onError={() => setFailed(true)}
+    />
   );
 }
 
@@ -226,10 +221,17 @@ function Scene({
   const body = (
     <>
       <span className="score-frame">
-        {shown ? (
+        {/* A picture stays when an album goes in, with the cover tucked into
+            its corner. Without one, the cover takes the emoji's place. */}
+        <ScenePicture src={picture} className="score-frame-picture">
+          {!shown && (
+            <span className="score-frame-icon" aria-hidden="true">
+              {scene.icon}
+            </span>
+          )}
+        </ScenePicture>
+        {shown && (
           <AlbumSleeve album={shown} className="score-frame-cover" alt="" />
-        ) : (
-          <SceneArt picture={picture} icon={scene.icon} />
         )}
         <span className="score-frame-number" aria-hidden="true">
           {number}
@@ -378,9 +380,15 @@ function TrackList({ project }) {
       <ol className="score-tracks">
         {project.scenes.map((scene) => (
           <li key={scene.name}>
-            <span className="score-track-icon" aria-hidden="true">
-              {scene.icon}
-            </span>
+            <ScenePicture
+              src={scenePicture(project, scene)}
+              className="score-track-picture"
+              loading="lazy"
+            >
+              <span className="score-track-icon" aria-hidden="true">
+                {scene.icon}
+              </span>
+            </ScenePicture>
             <span className="score-track-scene">{scene.name}</span>
             <span className="score-track-album">
               <strong>{scene.cue.title}</strong> by {scene.cue.artist}
@@ -474,9 +482,14 @@ function Offers({ offers, onStart, onMore }) {
             </div>
             <h4 className="score-offer-title">{project.title}</h4>
             <p className="score-offer-plot">{project.plot}</p>
-            <div className="score-offer-scenes" aria-hidden="true">
-              {project.scenes.map((scene) => scene.icon).join(" ")}
-            </div>
+            <ScenePicture
+              src={scenePicture(project, project.scenes[0])}
+              className="score-offer-picture"
+            >
+              <div className="score-offer-scenes" aria-hidden="true">
+                {project.scenes.map((scene) => scene.icon).join(" ")}
+              </div>
+            </ScenePicture>
             <button
               type="button"
               className="btn-submit score-offer-btn"
@@ -649,7 +662,7 @@ export default function SceneBoard({ album, listenNow }) {
       </p>
       {problem}
       <Offers
-        offers={offerProjects(PROJECTS, shelf, date, turn)}
+        offers={offerProjects(PROJECTS, shelf, date, turn, PICTURED)}
         onStart={start}
         onMore={() => setTurn(turn + 1)}
       />
