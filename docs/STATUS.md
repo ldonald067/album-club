@@ -39,13 +39,14 @@ is in `docs/components.md`. What it left:
 - **Framed, the daily guess-the-film game, plays inside the corner** (the
   owner's call, 2026-12-27; see Standing decisions). Its owners have not been
   asked. If they refuse frames one day, swap the frame for a plain link.
-- **Twelve titles of 24 have pictures instead of emojis** (Crew of the
+- **Fifteen titles of 24 have pictures instead of emojis** (Crew of the
   Unremarkable, 2026-12-28; Soft Serve and Postal Route Nine, 2026-12-29;
   Grandma Drives Stick, The Eighth Chosen One, Both Maps Are Wrong, Late Fees,
   Moss Kingdom, Maple Close, Keeper of the Far Side, Soup of the Day and
-  "Big Lake, Small Boat", 2026-12-30; the owner's call). They are offered
-  first, and the pictures stay once an album is placed (2026-12-30). The rest
-  wait on the owner; how to add a set is in
+  "Big Lake, Small Boat", 2026-12-30; Nine Miles to Water, Overdue and
+  Regional Finals, 2026-12-31; the owner's call). They are offered first, and
+  the pictures stay once an album is placed (2026-12-30). The rest wait on the
+  owner; how to add a set is in
   `docs/components.md` → Scene pictures.
 - **An idea the owner has seen and not asked for:** a scene that moves, pixel
   art with the album playing under it. Only 67 of the 120 days from 2026-12-27
